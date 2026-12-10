@@ -6,7 +6,7 @@ import type {
   Section,
   ContractCategory,
 } from "../types";
-import { CONTRACT_DETECTORS } from "../detectors/registry";
+import { ACTIVE_CONTRACT_DETECTORS } from "../detectors/registry";
 
 export type AffectedSection = {
   section: Section;
@@ -159,7 +159,7 @@ export function analyzeChangeSafety(
     changedCategories.add("structural");
   }
 
-  const affectedDetectors = CONTRACT_DETECTORS.filter(
+  const affectedDetectors = ACTIVE_CONTRACT_DETECTORS.filter(
     (d) => changedCategories.has(d.category) || d.category === "super"
   ).map((d) => d.reasonCode);
 
