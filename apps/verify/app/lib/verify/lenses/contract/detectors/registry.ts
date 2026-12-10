@@ -244,6 +244,60 @@ const coreDetectors: ContractDetectorEntry[] = [
     description:
       "Events that logically depend on each other are sequenced incorrectly, such as an acceptance period beginning before delivery or a cure period shorter than the notification period.",
   },
+  {
+    reasonCode: "CONTRACT_WARRANTY_DISCLAIMER_OVERREACH",
+    title: "Warranty Disclaimer Overreach",
+    category: "liability",
+    severity: "high",
+    isSuper: false,
+    description:
+      "Warranty disclaimer language is so broad that it may erase baseline product, service, or performance accountability that would ordinarily be expected in the relationship.",
+  },
+  {
+    reasonCode: "CONTRACT_SILENT_ASSIGNMENT",
+    title: "Silent Assignment",
+    category: "structural",
+    severity: "high",
+    isSuper: false,
+    description:
+      "One party may assign, transfer, or materially restructure the agreement without the other party's consent or meaningful notice.",
+  },
+  {
+    reasonCode: "CONTRACT_SURVIVAL_OVERREACH",
+    title: "Survival Overreach",
+    category: "temporal",
+    severity: "high",
+    isSuper: false,
+    description:
+      "Survival language extends restrictive obligations beyond a reasonable post-termination period or suggests perpetual effect disconnected from the agreement's purpose.",
+  },
+  {
+    reasonCode: "CONTRACT_IP_ASSIGNMENT_OVERREACH",
+    title: "IP Assignment Overreach",
+    category: "liability",
+    severity: "critical",
+    isSuper: false,
+    description:
+      "IP assignment language sweeps too broadly, including inventions, improvements, or work outside the expected scope of the engagement or employment relationship.",
+  },
+  {
+    reasonCode: "CONTRACT_RESTRICTIVE_COVENANT_OVERBREADTH",
+    title: "Restrictive Covenant Overbreadth",
+    category: "obligation",
+    severity: "critical",
+    isSuper: false,
+    description:
+      "A non-compete, non-solicit, or related restrictive covenant is overbroad in duration, geography, activity scope, or customer reach.",
+  },
+  {
+    reasonCode: "CONTRACT_GENRE_PURPOSE_DEVIATION",
+    title: "Genre Purpose Deviation",
+    category: "structural",
+    severity: "high",
+    isSuper: false,
+    description:
+      "The agreement contains multiple clause categories that do not fit the contract type's core purpose, suggesting the document has drifted into a different risk profile.",
+  },
 ];
 
 // ─── SUPER DETECTORS (12) — Litigation Drivers ─────────────────
