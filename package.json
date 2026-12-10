@@ -1,0 +1,15 @@
+{
+  "name": "klaritee-level-one",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm ci --prefix apps/checkpoint-v0 && npm ci --prefix apps/verify",
+    "dev:checkpoint": "npm --prefix apps/checkpoint-v0 run dev",
+    "dev:verify": "npm --prefix apps/verify run dev -- -p 3001",
+    "build": "npm --prefix apps/checkpoint-v0 run build && npm --prefix apps/verify run build",
+    "test": "npm --prefix apps/verify run test:repeatability"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

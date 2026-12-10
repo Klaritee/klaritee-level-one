@@ -1,0 +1,39 @@
+{
+  "name": "klaritee-level-one-verify",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "jest",
+    "test:repeatability": "jest tests/repeatability.test.ts --runInBand"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^6.38.1",
+    "@neondatabase/serverless": "^1.0.2",
+    "docx": "^9.5.3",
+    "katex": "0.19.1",
+    "lucide-react": "^0.575.0",
+    "mammoth": "^1.11.0",
+    "next": "^15.5.11",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^3.7.0",
+    "three": "^0.185.1",
+    "unpdf": "^1.4.0",
+    "zustand": "^5.0.11"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.6",
+    "@types/react-dom": "^19.0.3",
+    "@types/three": "^0.185.4",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "5.9.3"
+  },
+  "private": true
+}

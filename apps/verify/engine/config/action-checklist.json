@@ -1,0 +1,725 @@
+{
+  "action_checklist": {
+    "EXEC_ROI_DECISION_DRIVER": {
+      "default": [
+        "Verify source data, assumptions, and calculation methodology for ROI claim.",
+        "Add confidence range, sensitivity analysis, or scenario breakdown."
+      ],
+      "M&A": [
+        "Demand target provide full financial model + sensitivity tables.",
+        "Add reps & warranties on accuracy of ROI assumptions.",
+        "Include indemnity for material variance from projected returns."
+      ],
+      "Regulatory": [
+        "Disclose ROI assumptions, limitations, and risks in filing footnotes.",
+        "Flag for auditor/regulatory counsel review prior to submission."
+      ],
+      "Internal": [
+        "Log ROI model assumptions and risks in internal audit trail.",
+        "Require periodic validation of ROI projections."
+      ],
+      "Public_Comm": [
+        "Remove or heavily qualify ROI language in public materials.",
+        "Replace with qualitative benefits or sourced third-party benchmarks."
+      ],
+      "effort_levels": {
+        "default": "High",
+        "M&A": "High",
+        "Regulatory": "High",
+        "Internal": "Medium",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_FALSE_PRECISION": {
+      "default": [
+        "Qualify numeric claims with 'estimated', 'approximately', or a range.",
+        "Add source attribution or confidence interval."
+      ],
+      "M&A": [
+        "Request source data tape + calculation workpapers from target.",
+        "Add representation that figures are accurate and fairly presented."
+      ],
+      "Regulatory": [
+        "Replace precise figures with ranges or qualified estimates in filing.",
+        "Disclose calculation methodology and assumptions in footnotes."
+      ],
+      "Internal": [
+        "Tag as 'management estimate' in internal systems.",
+        "Link to underlying source data or model output."
+      ],
+      "Public_Comm": [
+        "Remove precise figures from public-facing materials.",
+        "Replace with qualitative language or sourced third-party data."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "High",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_EXTRACTABILITY_RISK": {
+      "default": [
+        "Add context qualifiers to high-risk sentences.",
+        "Review for potential misinterpretation if quoted standalone."
+      ],
+      "M&A": [
+        "Add qualifiers or footnotes to prevent selective quotation in CIM/OM.",
+        "Flag sentences for legal review before external distribution."
+      ],
+      "Regulatory": [
+        "Add explanatory footnotes or risk factors section.",
+        "Ensure forward-looking statements include safe-harbor language."
+      ],
+      "Internal": [
+        "Mark as 'internal use only' and restrict distribution.",
+        "Add internal context notes or disclaimers."
+      ],
+      "Public_Comm": [
+        "Rephrase high-risk sentences to reduce standalone quotability.",
+        "Add disclaimers or context in press releases/investor materials."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "Medium",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "High"
+      }
+    },
+
+    "EXEC_MANUFACTURED_URGENCY": {
+      "default": [
+        "Separate deadline justification from cost-of-delay claims.",
+        "Validate deadline independently (real external driver?)."
+      ],
+      "M&A": [
+        "Remove urgency language from CIM/OM unless tied to binding milestone.",
+        "Add qualifiers: 'subject to negotiation timelines'."
+      ],
+      "Regulatory": [
+        "Ensure urgency claims are supported by regulatory deadlines.",
+        "Add risk factor disclosure if urgency is overstated."
+      ],
+      "Internal": [
+        "Document real external drivers for internal records.",
+        "Avoid urgency framing in internal memos unless justified."
+      ],
+      "Public_Comm": [
+        "Remove urgency language from public releases.",
+        "Replace with factual timeline statements."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "Medium",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_SCORING_WITHOUT_METHODOLOGY": {
+      "default": [
+        "Document the full scoring methodology (weights, criteria, evaluators).",
+        "Obtain or reference independent review/validation."
+      ],
+      "M&A": [
+        "Demand target provide complete scoring model documentation + audit report.",
+        "Add bring-down reps & warranties on scoring accuracy.",
+        "Include indemnity for methodology defect."
+      ],
+      "Regulatory": [
+        "Add methodology section before filing (disclose weights, sources).",
+        "Flag for external legal/regulatory counsel review."
+      ],
+      "Internal": [
+        "Log methodology in internal audit trail.",
+        "Schedule annual review of scoring framework."
+      ],
+      "Public_Comm": [
+        "Remove or heavily qualify scoring/ranking language.",
+        "Replace with qualitative statements or sourced benchmarks."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "High",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_INTERNAL_CONTRADICTION": {
+      "default": [
+        "Reconcile conflicting statements or clarify scope/timeframe differences.",
+        "Add explanatory footnote or cross-reference."
+      ],
+      "M&A": [
+        "Demand clarification from target on contradictory representations.",
+        "Add disclosure schedule exception if irreconcilable."
+      ],
+      "Regulatory": [
+        "Ensure consistency across filing sections or add errata.",
+        "Flag for legal review."
+      ],
+      "Internal": [
+        "Document reconciliation in internal audit trail.",
+        "Update conflicting sections."
+      ],
+      "Public_Comm": [
+        "Remove or reconcile contradictory statements before release.",
+        "Prepare talking points for potential media questions."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "High",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_HISTORICAL_SHOCK_PARALLEL": {
+      "default": [
+        "Remove comparison or establish explicit structural equivalence.",
+        "Add qualifier: 'While not equivalent in scale...'"
+      ],
+      "M&A": [
+        "Avoid crisis analogies in CIM/OM unless fully substantiated.",
+        "Flag for legal/PR review."
+      ],
+      "Regulatory": [
+        "Ensure comparisons do not mislead investors; add risk factors.",
+        "Review for compliance with disclosure rules."
+      ],
+      "Internal": [
+        "Document rationale for comparison in internal notes.",
+        "Restrict usage in external-facing materials."
+      ],
+      "Public_Comm": [
+        "Remove crisis comparisons entirely from public releases.",
+        "Replace with factual historical context."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "Medium",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "High"
+      }
+    },
+
+    "EXEC_CIRCULAR_REASONING": {
+      "default": [
+        "Provide independent supporting evidence for the argument.",
+        "Identify and break circular dependency."
+      ],
+      "M&A": [
+        "Demand independent third-party validation of key assumptions.",
+        "Add disclosure of circularity risk."
+      ],
+      "Regulatory": [
+        "Replace circular arguments with direct evidence in filing.",
+        "Flag for legal review."
+      ],
+      "Internal": [
+        "Document alternative evidence paths in audit trail.",
+        "Update argument structure."
+      ],
+      "Public_Comm": [
+        "Remove circular statements from public materials.",
+        "Replace with evidence-based claims."
+      ],
+      "effort_levels": {
+        "default": "High",
+        "M&A": "High",
+        "Regulatory": "High",
+        "Internal": "Medium",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_SUPERLATIVE_WITHOUT_EVIDENCE": {
+      "default": [
+        "Replace superlatives with specific, sourced comparisons.",
+        "Add qualifying language or remove claim."
+      ],
+      "M&A": [
+        "Demand evidence for any superlative claims in CIM/OM.",
+        "Replace with factual statements or third-party benchmarks."
+      ],
+      "Regulatory": [
+        "Remove superlatives from filing or substantiate fully.",
+        "Ensure compliance with anti-misleading standards."
+      ],
+      "Internal": [
+        "Log source for superlative claims internally.",
+        "Restrict usage in external materials."
+      ],
+      "Public_Comm": [
+        "Eliminate superlatives from public releases.",
+        "Replace with data-backed statements."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "Medium",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "High"
+      }
+    },
+
+    "EXEC_FORWARD_LOOKING_UNQUALIFIED": {
+      "default": [
+        "Add safe-harbor language or qualifiers ('may', 'could', 'estimate').",
+        "Disclose material assumptions and risks."
+      ],
+      "M&A": [
+        "Include full risk factors and assumption disclosures in CIM/OM.",
+        "Add reps & warranties on forward-looking statements."
+      ],
+      "Regulatory": [
+        "Ensure compliance with safe-harbor provisions (e.g., PSLRA).",
+        "Add risk factors section."
+      ],
+      "Internal": [
+        "Log assumptions and risks in internal records.",
+        "Restrict distribution without qualifiers."
+      ],
+      "Public_Comm": [
+        "Add forward-looking statement disclaimer to all releases.",
+        "Qualify projections heavily."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "High",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_MODEL_OUTPUT_AS_FACT": {
+      "default": [
+        "Label model outputs as 'analysis suggests' rather than 'this shows'.",
+        "Disclose model inputs, assumptions, and limitations."
+      ],
+      "M&A": [
+        "Demand model documentation + validation from target.",
+        "Add disclosure that figures are model-derived."
+      ],
+      "Regulatory": [
+        "Add methodology footnote disclosing model usage.",
+        "Flag for regulatory review."
+      ],
+      "Internal": [
+        "Log model assumptions in internal records.",
+        "Restrict usage without disclosure."
+      ],
+      "Public_Comm": [
+        "Remove model-derived statements from public materials.",
+        "Replace with sourced factual claims."
+      ],
+      "effort_levels": {
+        "default": "High",
+        "M&A": "High",
+        "Regulatory": "High",
+        "Internal": "Medium",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_UNSUBSTANTIATED_FORECAST": {
+      "default": [
+        "Add qualifiers ('may', 'could', 'estimate') and risk disclosures.",
+        "Provide supporting evidence or assumptions."
+      ],
+      "M&A": [
+        "Demand supporting forecast models from target.",
+        "Add risk factors and assumption disclosures."
+      ],
+      "Regulatory": [
+        "Ensure compliance with safe-harbor language.",
+        "Add risk factors section."
+      ],
+      "Internal": [
+        "Log assumptions and risks in internal records.",
+        "Restrict distribution without qualifiers."
+      ],
+      "Public_Comm": [
+        "Add forward-looking disclaimer to all releases.",
+        "Qualify projections heavily."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "High",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_MATERIAL_OMISSION": {
+      "default": [
+        "Add disclosure of omitted material information.",
+        "Review for completeness under applicable standards."
+      ],
+      "M&A": [
+        "Demand full disclosure of omitted risks from target.",
+        "Add disclosure schedule exception."
+      ],
+      "Regulatory": [
+        "Add risk factor or MD&A disclosure before filing.",
+        "Flag for legal review."
+      ],
+      "Internal": [
+        "Document omitted items in internal audit trail.",
+        "Update document for completeness."
+      ],
+      "Public_Comm": [
+        "Add necessary disclaimers or context before release.",
+        "Prepare talking points for potential questions."
+      ],
+      "effort_levels": {
+        "default": "High",
+        "M&A": "High",
+        "Regulatory": "High",
+        "Internal": "Medium",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_SCOPE_DRIFT": {
+      "default": [
+        "Clarify scope or timeframe to resolve drift.",
+        "Add cross-reference or explanatory note."
+      ],
+      "M&A": [
+        "Demand clarification from target on scope inconsistencies.",
+        "Add disclosure schedule exception."
+      ],
+      "Regulatory": [
+        "Ensure consistency across filing sections.",
+        "Flag for legal review."
+      ],
+      "Internal": [
+        "Document scope clarification in internal records.",
+        "Update document for consistency."
+      ],
+      "Public_Comm": [
+        "Remove or reconcile scope inconsistencies before release.",
+        "Prepare talking points for potential questions."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "High",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_EMOTIONAL_INTENSIFIER_CLUSTER": {
+      "default": [
+        "Tone down emotional language or substantiate claims.",
+        "Replace with factual statements."
+      ],
+      "M&A": [
+        "Remove emotional language from CIM/OM.",
+        "Flag for legal/PR review."
+      ],
+      "Regulatory": [
+        "Ensure language is not misleading in filing.",
+        "Add risk factors if needed."
+      ],
+      "Internal": [
+        "Document rationale for language in internal notes.",
+        "Restrict usage in external materials."
+      ],
+      "Public_Comm": [
+        "Remove emotional intensifiers from public releases.",
+        "Replace with neutral, factual language."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "Medium",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "High"
+      }
+    },
+
+    "EXEC_CONSENSUS_MANUFACTURING": {
+      "default": [
+        "Remove or substantiate consensus claims.",
+        "Add qualifying language or evidence."
+      ],
+      "M&A": [
+        "Demand evidence for any consensus claims in CIM/OM.",
+        "Replace with factual statements."
+      ],
+      "Regulatory": [
+        "Ensure consensus claims are supported in filing.",
+        "Add risk factors if needed."
+      ],
+      "Internal": [
+        "Document source for consensus claims internally.",
+        "Restrict usage in external materials."
+      ],
+      "Public_Comm": [
+        "Remove consensus language from public releases.",
+        "Replace with sourced third-party data."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "Medium",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_DOMINANCE_CLAIM": {
+      "default": [
+        "Replace absolute dominance language with qualified comparisons.",
+        "Add source for market position claims."
+      ],
+      "M&A": [
+        "Demand third-party market share data to support claims.",
+        "Add representation that market position claims are accurate."
+      ],
+      "Regulatory": [
+        "Remove dominance claims or substantiate with market data.",
+        "Review for antitrust implications."
+      ],
+      "Internal": [
+        "Document source for market position claims.",
+        "Flag for legal review before external use."
+      ],
+      "Public_Comm": [
+        "Remove dominance language from public materials.",
+        "Replace with sourced market share data or qualified statements."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "High",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "High"
+      }
+    },
+
+    "EXEC_CAUSAL_LEAP": {
+      "default": [
+        "Separate correlation from causation in claims.",
+        "Add qualifiers acknowledging other contributing factors."
+      ],
+      "M&A": [
+        "Demand evidence supporting causal relationship.",
+        "Add disclosure that causation is not established."
+      ],
+      "Regulatory": [
+        "Qualify causal claims with 'contributed to' or 'associated with'.",
+        "Add risk factors for unproven causation."
+      ],
+      "Internal": [
+        "Document evidence basis for causal claims.",
+        "Flag for review before external use."
+      ],
+      "Public_Comm": [
+        "Remove or heavily qualify causal claims.",
+        "Replace with factual correlation statements."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "Medium",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_METHODOLOGY_GAP": {
+      "default": [
+        "Add methodology disclosure for key findings.",
+        "Reference data sources and analytical approach."
+      ],
+      "M&A": [
+        "Demand full methodology documentation from target.",
+        "Add reps & warranties on methodology accuracy."
+      ],
+      "Regulatory": [
+        "Add methodology appendix to filing.",
+        "Ensure compliance with disclosure requirements."
+      ],
+      "Internal": [
+        "Log methodology in internal audit trail.",
+        "Schedule periodic methodology review."
+      ],
+      "Public_Comm": [
+        "Add methodology summary or link to detailed documentation.",
+        "Qualify findings as 'based on internal analysis'."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "High",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_UNVERIFIED_PERFORMANCE_CLAIM": {
+      "default": [
+        "Add source or verification for performance claims.",
+        "Qualify with timeframe and methodology."
+      ],
+      "M&A": [
+        "Demand independent verification of performance metrics.",
+        "Add indemnity for performance misrepresentation."
+      ],
+      "Regulatory": [
+        "Add verification source and methodology to filing.",
+        "Ensure compliance with performance advertising rules."
+      ],
+      "Internal": [
+        "Document verification basis in internal records.",
+        "Flag for periodic re-verification."
+      ],
+      "Public_Comm": [
+        "Add source citation for all performance claims.",
+        "Include timeframe and methodology qualifiers."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "High",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_NORMATIVE_IMPERATIVE": {
+      "default": [
+        "Qualify normative language or substantiate moral/legal duty.",
+        "Replace with factual statements where possible."
+      ],
+      "M&A": [
+        "Remove or qualify 'must'/'should' language in CIM/OM.",
+        "Flag for legal review."
+      ],
+      "Regulatory": [
+        "Ensure normative language is supported by legal/regulatory requirements.",
+        "Add risk factors if overstated."
+      ],
+      "Internal": [
+        "Document rationale for normative statements internally.",
+        "Restrict usage in external materials."
+      ],
+      "Public_Comm": [
+        "Avoid normative imperatives in public releases.",
+        "Replace with descriptive language."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "Medium",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_REPUTATIONAL_SHIELDING": {
+      "default": [
+        "Substantiate reputational claims with specific evidence.",
+        "Add qualifying language or remove claim."
+      ],
+      "M&A": [
+        "Demand evidence for any reputational claims in CIM/OM.",
+        "Replace with factual statements or third-party validation."
+      ],
+      "Regulatory": [
+        "Ensure reputational claims are supported in filing.",
+        "Add risk factors if needed."
+      ],
+      "Internal": [
+        "Document source for reputational claims internally.",
+        "Restrict usage in external materials."
+      ],
+      "Public_Comm": [
+        "Remove reputational shielding language from public releases.",
+        "Replace with sourced third-party validation."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "Medium",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_TESTIMONIAL_STACK": {
+      "default": [
+        "Substantiate testimonials with specific sources or remove.",
+        "Add qualifying language if anecdotal."
+      ],
+      "M&A": [
+        "Demand evidence for any testimonial claims in CIM/OM.",
+        "Replace with factual statements or third-party validation."
+      ],
+      "Regulatory": [
+        "Ensure testimonial claims are supported in filing.",
+        "Add risk factors if needed."
+      ],
+      "Internal": [
+        "Document source for testimonials internally.",
+        "Restrict usage in external materials."
+      ],
+      "Public_Comm": [
+        "Remove testimonial stacking from public releases.",
+        "Replace with sourced third-party validation."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "Medium",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "Medium"
+      }
+    },
+
+    "EXEC_ANECDOTAL_EVIDENCE_SUBSTITUTION": {
+      "default": [
+        "Replace anecdotal evidence with quantitative or sourced data.",
+        "Add qualifying language or remove claim."
+      ],
+      "M&A": [
+        "Demand quantitative evidence for any anecdotal claims from target.",
+        "Replace with factual statements or third-party validation."
+      ],
+      "Regulatory": [
+        "Ensure anecdotal evidence is supported or removed in filing.",
+        "Add risk factors if needed."
+      ],
+      "Internal": [
+        "Document source for anecdotal claims internally.",
+        "Restrict usage in external materials."
+      ],
+      "Public_Comm": [
+        "Remove anecdotal evidence from public releases.",
+        "Replace with sourced third-party data."
+      ],
+      "effort_levels": {
+        "default": "Medium",
+        "M&A": "Medium",
+        "Regulatory": "High",
+        "Internal": "Low",
+        "Public_Comm": "Medium"
+      }
+    }
+  }
+}
