@@ -37,7 +37,6 @@
   "include": [
     "app/**/*",
     "engine/**/*",
-    "lib/**/*",
     "tests/**/*",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
