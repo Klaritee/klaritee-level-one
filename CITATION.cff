@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "Klaritee Level One"
+type: software
+authors:
+  - family-names: "Akpan"
+    given-names: "Victor"
+    affiliation: "Klaritee"
+version: 1.0.0
+date-released: 2026-12-10
+url: "https://github.com/Klaritee/klaritee-level-one"
+repository-code: "https://github.com/Klaritee/klaritee-level-one"
+license: Apache-2.0
