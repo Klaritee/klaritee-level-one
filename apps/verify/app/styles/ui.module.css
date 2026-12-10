@@ -1,0 +1,110 @@
+.surfaceCard {
+  border: 1px solid var(--card-border, rgba(255,255,255,0.08));
+  background: var(--card-bg, rgba(17,17,19,0.92));
+  border-radius: 18px;
+  box-shadow: var(--card-shadow, 0 10px 30px rgba(0,0,0,0.18));
+}
+
+.surfaceCardDense {
+  padding: 16px;
+}
+
+.surfaceCardNormal {
+  padding: 20px;
+}
+
+.surfaceCardSpacious {
+  padding: 24px;
+}
+
+.pageSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pageSection + .pageSection {
+  margin-top: 28px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.sectionEyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim, #8b8b96);
+  margin-bottom: 6px;
+}
+
+.sectionDescription {
+  color: var(--text-muted, #a1a1aa);
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.statCardValue {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.toolbarSpacer {
+  flex: 1 1 auto;
+}
+
+.emptyState {
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px dashed var(--card-border, rgba(255,255,255,0.1));
+  color: var(--text-muted, #a1a1aa);
+}
+
+.splitPane {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.95fr) minmax(420px, 1.05fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1180px) {
+  .splitPane {
+    grid-template-columns: 1fr;
+  }
+}

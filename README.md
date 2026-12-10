@@ -1,3 +1,63 @@
 # Klaritee Level One
 
-Private staging repository for the Level One reference release.
+Klaritee Level One is an open-source historical reference release containing three stages of the early Klaritee system:
+
+1. **Checkpoint V0** — the earliest local geometric text-analysis prototype.
+2. **Verify Reference** — the early document-verification application with selectable document types.
+3. **Contracts Reference** — the original 37-detector Contract Lens inside Verify, with contract profiles, findings, maps, negotiation planning, and receipt output.
+
+These are intentionally early, uncalibrated systems. They are not the current Klaritee architecture, product tier, detector inventory, or calibration stack.
+
+## Run locally
+
+Requirements: Node.js 22+ and npm.
+
+```bash
+npm run install:all
+npm run dev:checkpoint
+```
+
+Checkpoint V0 opens at [http://localhost:3000](http://localhost:3000).
+
+In a separate terminal:
+
+```bash
+npm run dev:verify
+```
+
+Verify opens at [http://localhost:3001](http://localhost:3001). Select **Contracts** in the lens switcher to open the Contract Lens, or go directly to [http://localhost:3001/verify/lens/contract](http://localhost:3001/verify/lens/contract).
+
+No account, database, API key, hosted service, or LLM is required for the included analysis paths.
+
+## Repeatability
+
+The Level One analysis paths are content-addressed and stateless. Identical normalized input and identical options produce identical serialized Verify and Contracts outputs, including stable run identifiers and receipt hashes. Runtime clock and timing values are deliberately fixed in this historical reference release so operational metadata cannot alter the bytes.
+
+Run the repeatability checks:
+
+```bash
+npm test
+```
+
+Changing the input changes the content hash and may change the findings. Restoring the exact input restores the exact output for the same engine version and options.
+
+## Structure
+
+| Path | Purpose |
+| --- | --- |
+| `apps/checkpoint-v0` | Earliest local prototype |
+| `apps/verify` | Verify Reference and 37-detector Contracts Reference |
+| `KNOWN_LIMITATIONS.md` | Known constraints and starting points |
+| `ORIGINS.md` | Exact source snapshots and release changes |
+
+## Build
+
+```bash
+npm run build
+```
+
+Both applications are built independently. For deployment, configure the project root as either `apps/checkpoint-v0` or `apps/verify`.
+
+## License
+
+Apache License 2.0. You may use, modify, and redistribute this code under the license terms. Klaritee names and marks are not granted for use as branding or endorsement.

@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+:root {
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-dm-sans: "DM Sans", Inter, system-ui, sans-serif;
+  --font-dm-mono: "DM Mono", "SFMono-Regular", Consolas, monospace;
+  --verdict-green: #1e4d35;
+  --verdict-green-light: #e6f0eb;
+  --caution: #8b4a0e;
+  --caution-light: #fdf0e4;
+  --caution-border: #e8c490;
+  --critical: #7a1f2e;
+  --critical-light: #fbeaec;
+  --gold: #9a7c3a;
+  --gold-light: #f7f2e6;
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface2: #efece5;
+  --border: #e2ddd4;
+  --border-strong: #c8c0b0;
+  --text-primary: #18160f;
+  --text-secondary: #5c5748;
+  --text-muted: #9c9484;
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-instrument: "Instrument Serif", "Playfair Display", Georgia, serif;
+}
+
+body {
+  font-family: var(--font-dm-sans);
+  background: var(--bg);
+  color: var(--text-primary);
+  font-size: 14px;
+  margin: 0;
+}
