@@ -22,6 +22,7 @@ Release-specific changes are intentionally narrow:
 - added `runtime.sha256`, the SHA-256 of all 632 source runtime files; `npm run runtime:hydrate` rebuilds the 42 shards and accepts each only if it matches, and `npm run runtime:verify` checks all 632 files and the manifest values;
 - moved fixture and raw-corpus builds to their own directories, required an explicit build target, and removed the automatic raw-corpus to fixture fallback;
 - removed private deployment addresses;
+- stopped the legal-baseline endpoint from accepting `runtimeRoot` in the request body, which let any caller choose the server directory the runtime was read from; such requests now return `400 INVALID_BODY`;
 - omitted five files without behavior: the empty root `.gitkeep` and `noop`, the two empty `internalBaselines` placeholders, and the `atticus-governing-law-smoke` workflow, whose smoke test runs in the Level One CI job.
 
 The underlying detector and scoring implementations otherwise retain their historical behavior.
