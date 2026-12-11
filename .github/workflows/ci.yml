@@ -38,3 +38,18 @@ jobs:
         working-directory: apps/verify
       - run: npm run build
         working-directory: apps/verify
+
+  legal-knowledge-base:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/legal-knowledge-base/package-lock.json
+      - run: npm ci
+        working-directory: apps/legal-knowledge-base
+      - run: npm run build
+        working-directory: apps/legal-knowledge-base
