@@ -6,12 +6,8 @@ import { createTapImportId, createTapFileId } from '../engine/tapFingerprint.js'
 import { buildTapCorpus } from './buildTapIndexes.js';
 import { normalizeTapDocument } from './normalizeTapText.js';
 import { validateTapCorpus } from './validateTapCorpus.js';
+import { resolveTapBuildTarget } from './tapBuildTargets.js';
 import type { RawCuadDocument, TapLookupIndex, TapSpanIndex } from '../types.js';
-
-const ROOT = process.cwd();
-const TAP_RAW_ROOT = path.join(ROOT, 'data', 'sources', 'tap', 'raw');
-const TAP_FIXTURE_ROOT = path.join(ROOT, 'data', 'sources', 'tap', 'fixtures', 'cuad');
-const TAP_NORMALIZED_ROOT = path.join(ROOT, 'data', 'sources', 'tap', 'normalized');
 
 const REQUIRED_FILES = [
   'CUAD_v1.json',
@@ -72,14 +68,10 @@ async function hasRequiredFiles(folder: string): Promise<boolean> {
   }
 }
 
-async function resolveTapRawRoot(): Promise<string> {
-  if (await hasRequiredFiles(TAP_RAW_ROOT)) {
-    return TAP_RAW_ROOT;
+async function assertRequiredFiles(inputRoot: string): Promise<void> {
+  if (!(await hasRequiredFiles(inputRoot))) {
+    throw new Error(`Missing CUAD input files in ${inputRoot}. Required: ${REQUIRED_FILES.join(', ')}.`);
   }
-  if (await hasRequiredFiles(TAP_FIXTURE_ROOT)) {
-    return TAP_FIXTURE_ROOT;
-  }
-  throw new Error(`Missing CUAD raw files. Add ${REQUIRED_FILES.join(', ')} to ${TAP_RAW_ROOT}, or keep the tiny fixture at ${TAP_FIXTURE_ROOT} for smoke tests.`);
 }
 
 async function loadRawCuad(rawRoot: string): Promise<RawCuadDocument[]> {
@@ -229,10 +221,13 @@ async function writeCanonicalLookupIndex(filePath: string, lookupIndex: TapLooku
 }
 
 async function main(): Promise<void> {
-  await ensureFolderExists(TAP_NORMALIZED_ROOT);
+  const target = resolveTapBuildTarget();
+  const rawRoot = target.inputRoot;
+  const normalizedRoot = target.normalizedRoot;
+  console.log('TAP import input:', { target: target.name, inputRoot: path.relative(process.cwd(), rawRoot) });
+  await assertRequiredFiles(rawRoot);
+  await ensureFolderExists(normalizedRoot);
 
-  const rawRoot = await resolveTapRawRoot();
-  const usingFixture = rawRoot === TAP_FIXTURE_ROOT;
   const fileHashes = await loadRequiredFiles(rawRoot);
   const rawCuad = await loadRawCuad(rawRoot);
   const textFiles = await loadTextFiles(rawRoot);
@@ -286,14 +281,14 @@ async function main(): Promise<void> {
   const validation = validateTapCorpus(corpus);
 
   const outputFiles = {
-    tapCorpusManifest: path.join(TAP_NORMALIZED_ROOT, 'tapCorpusManifest.json'),
-    tapCategories: path.join(TAP_NORMALIZED_ROOT, 'tapCategories.json'),
-    tapContracts: path.join(TAP_NORMALIZED_ROOT, 'tapContracts.json'),
-    tapReferences: path.join(TAP_NORMALIZED_ROOT, 'tapReferences.json'),
-    tapPrimitiveSeed: path.join(TAP_NORMALIZED_ROOT, 'tapPrimitiveSeed.json'),
-    tapSpanIndex: path.join(TAP_NORMALIZED_ROOT, 'tapSpanIndex.json'),
-    tapLookupIndex: path.join(TAP_NORMALIZED_ROOT, 'tapLookupIndex.json'),
-    tapValidationReport: path.join(TAP_NORMALIZED_ROOT, 'tapValidationReport.json')
+    tapCorpusManifest: path.join(normalizedRoot, 'tapCorpusManifest.json'),
+    tapCategories: path.join(normalizedRoot, 'tapCategories.json'),
+    tapContracts: path.join(normalizedRoot, 'tapContracts.json'),
+    tapReferences: path.join(normalizedRoot, 'tapReferences.json'),
+    tapPrimitiveSeed: path.join(normalizedRoot, 'tapPrimitiveSeed.json'),
+    tapSpanIndex: path.join(normalizedRoot, 'tapSpanIndex.json'),
+    tapLookupIndex: path.join(normalizedRoot, 'tapLookupIndex.json'),
+    tapValidationReport: path.join(normalizedRoot, 'tapValidationReport.json')
   };
 
   await writeCanonicalValue(outputFiles.tapCorpusManifest, corpus.manifest);
@@ -305,10 +300,7 @@ async function main(): Promise<void> {
   await writeCanonicalLookupIndex(outputFiles.tapLookupIndex, corpus.lookupIndex);
   await writeCanonicalValue(outputFiles.tapValidationReport, validation);
 
-  console.log('TAP import completed.');
-  if (usingFixture) {
-    console.log(`Used tiny CUAD fixture because full raw files were not found in ${TAP_RAW_ROOT}.`);
-  }
+  console.log('TAP import completed.', { target: target.name, normalizedRoot: path.relative(process.cwd(), normalizedRoot) });
   console.log('Import ID:', importId);
   console.log('Validation issues:', validation.issues.length);
 }

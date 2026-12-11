@@ -31,17 +31,25 @@ export interface TapRuntimeDigestMismatch {
   actualSha256: string;
 }
 
-export interface TapRuntimeVerificationResult {
-  state: TapRuntimeVerificationState;
-  runtimeRoot: string;
-  digestFile: string;
-  expectedFileCount: number;
-  verifiedFileCount: number;
-  missingFiles: string[];
-  unexpectedFiles: string[];
-  mismatchedFiles: TapRuntimeDigestMismatch[];
-  reason: string;
-}
+/** BLOCKED carries no file counts: when the runtime or its inventory cannot be read, nothing was compared. */
+export type TapRuntimeVerificationResult =
+  | {
+      state: 'PASS' | 'FAIL';
+      runtimeRoot: string;
+      digestFile: string;
+      expectedFileCount: number;
+      verifiedFileCount: number;
+      missingFiles: string[];
+      unexpectedFiles: string[];
+      mismatchedFiles: TapRuntimeDigestMismatch[];
+      reason: string;
+    }
+  | {
+      state: 'BLOCKED';
+      runtimeRoot: string;
+      digestFile: string;
+      reason: string;
+    };
 
 /** `ALREADY_HYDRATED`: every shard on disk already matches the inventory, so nothing was rewritten. */
 export type TapRuntimeHydrationResult =
@@ -148,17 +156,7 @@ export async function writeTapRuntimeDigestFile(runtimeRoot: string): Promise<{ 
 }
 
 function blocked(runtimeRoot: string, digestFile: string, reason: string): TapRuntimeVerificationResult {
-  return {
-    state: 'BLOCKED',
-    runtimeRoot,
-    digestFile,
-    expectedFileCount: 0,
-    verifiedFileCount: 0,
-    missingFiles: [],
-    unexpectedFiles: [],
-    mismatchedFiles: [],
-    reason
-  };
+  return { state: 'BLOCKED', runtimeRoot, digestFile, reason };
 }
 
 /**

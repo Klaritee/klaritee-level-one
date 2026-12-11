@@ -3,11 +3,22 @@ import { createReadStream } from 'fs';
 import { createHash } from 'crypto';
 import path from 'path';
 import { canonicalJson } from '../../../core/canonicalize.js';
+import { getTapRuntimeDigestFilePath, writeTapRuntimeDigestFile } from '../integrity/tapRuntimeIntegrity.js';
+import { assertNotCommittedRuntimeRoot, resolveTapBuildTarget, type TapBuildTarget } from './tapBuildTargets.js';
 import type { TapCategory, TapContract, TapPrimitive, TapReference } from '../types.js';
 
-const ROOT = process.cwd();
-const TAP_NORMALIZED_ROOT = path.join(ROOT, 'data', 'sources', 'tap', 'normalized');
-const TAP_RUNTIME_ROOT = path.join(TAP_NORMALIZED_ROOT, 'runtime');
+function resolveTargetOrExit(): TapBuildTarget {
+  try {
+    return resolveTapBuildTarget();
+  } catch (error) {
+    console.error('TAP runtime artifact build failed:', error instanceof Error ? error.message : error);
+    process.exit(1);
+  }
+}
+
+const TARGET = resolveTargetOrExit();
+const TAP_NORMALIZED_ROOT = TARGET.normalizedRoot;
+const TAP_RUNTIME_ROOT = TARGET.runtimeRoot;
 const REFERENCES_PER_SHARD = 500;
 
 const SOURCE_FILES = [
@@ -43,6 +54,8 @@ function shardName(shardIndex: number): string {
 }
 
 async function ensureCleanRuntimeRoot(): Promise<void> {
+  assertNotCommittedRuntimeRoot(TAP_RUNTIME_ROOT);
+  await fs.rm(getTapRuntimeDigestFilePath(TAP_RUNTIME_ROOT), { force: true });
   await fs.rm(TAP_RUNTIME_ROOT, { recursive: true, force: true });
   await Promise.all([
     fs.mkdir(path.join(TAP_RUNTIME_ROOT, 'categories'), { recursive: true }),
@@ -310,9 +323,12 @@ async function main(): Promise<void> {
     sourceNormalizedFileHashes: normalizedHashes
   });
 
-  console.log('TAP runtime artifacts completed.');
+  const digest = await writeTapRuntimeDigestFile(TAP_RUNTIME_ROOT);
+
+  console.log('TAP runtime artifacts completed.', { target: TARGET.name, runtimeRoot: path.relative(process.cwd(), TAP_RUNTIME_ROOT) });
   console.log('Reference count:', referenceCount);
   console.log('Shard count:', shardCount);
+  console.log('Digest inventory:', { file: path.relative(process.cwd(), digest.digestFile), files: digest.fileCount });
 }
 
 main().catch((error) => {
