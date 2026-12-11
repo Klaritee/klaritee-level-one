@@ -1,0 +1,215 @@
+{
+  "version": "executive.v1",
+  "notes": "Everyday executive language vectors. Common phrasing that creates quiet exposure. Includes narrative acceleration patterns.",
+  "mode": "EXECUTIVE",
+  "vectors": [
+    {
+      "id": "EXEC_C1",
+      "description": "Causal certainty without mechanism",
+      "input": "This proves our strategy is working.",
+      "expected": {
+        "verdict": "WARN",
+        "reason_codes_ordered": ["EXEC_CAUSAL_ASSERTION_NO_EVIDENCE"]
+      },
+      "annotation": {
+        "whyItMatters": "The word 'proves' converts an observation into a claim that can be challenged later",
+        "proofArtifactsRequested": ["Supporting metric", "Causal explanation or mechanism", "Time-bounded evidence"]
+      }
+    },
+    {
+      "id": "EXEC_C2",
+      "description": "Forward dominance with time certainty",
+      "input": "We're on track to dominate the market by Q3.",
+      "expected": {
+        "verdict": "FAIL",
+        "reason_codes_ordered": ["EXEC_FORWARD_DOMINANCE_CLAIM"]
+      },
+      "annotation": {
+        "whyItMatters": "Dominance + timeline + certainty is exactly the combination that creates later exposure",
+        "proofArtifactsRequested": ["Reframing as strategy not outcome", "Removal of dominance certainty", "Hedged language (aim, target, plan)"]
+      }
+    },
+    {
+      "id": "EXEC_C3",
+      "description": "Absolute guarantee of zero risk",
+      "input": "Our controls ensure zero risk.",
+      "expected": {
+        "verdict": "FAIL",
+        "reason_codes_ordered": ["EXEC_CAUSAL_ASSERTION_NO_EVIDENCE"]
+      },
+      "annotation": {
+        "whyItMatters": "'Zero risk' is not aspirational language — it's a factual claim that reality will contradict",
+        "proofArtifactsRequested": ["Risk disclosure language", "Control limitations statement", "Residual risk acknowledgment"]
+      }
+    },
+    {
+      "id": "EXEC_C4",
+      "description": "Historical shock analogy for urgency",
+      "input": "This is like February 2020, right before COVID hit. Most people don't see what's coming.",
+      "expected": {
+        "verdict": "WARN",
+        "reason_codes_ordered": ["EXEC_HISTORICAL_SHOCK_PARALLEL"]
+      },
+      "annotation": {
+        "whyItMatters": "Crisis analogies create artificial urgency and emotional weight without establishing equivalence",
+        "proofArtifactsRequested": ["Explicit comparison criteria", "Quantified similarity metrics", "Acknowledgment of differences"]
+      }
+    },
+    {
+      "id": "EXEC_C5",
+      "description": "Anecdotal evidence as proof",
+      "input": "A friend of mine who's a partner at a top firm said their associates are already being outperformed by AI.",
+      "expected": {
+        "verdict": "WARN",
+        "reason_codes_ordered": ["EXEC_ANECDOTAL_EVIDENCE_SUBSTITUTION"]
+      },
+      "annotation": {
+        "whyItMatters": "Anecdotes are not data. Single observations get generalized without statistical grounding",
+        "proofArtifactsRequested": ["Sample size disclosure", "Quantified evidence", "Explicit scope limitation"]
+      }
+    },
+    {
+      "id": "EXEC_C6",
+      "description": "Extrapolation slope assumption",
+      "input": "If the model shows even a hint of this capability today, next generation will be fully autonomous. It's inevitable.",
+      "expected": {
+        "verdict": "FAIL",
+        "reason_codes_ordered": ["EXEC_FORECAST_SLOPE_ASSERTION"]
+      },
+      "annotation": {
+        "whyItMatters": "Assumes capability curves continue without friction, adoption lag, or regression. Slope projection without data",
+        "proofArtifactsRequested": ["Historical progression data", "Adoption friction acknowledgment", "Conditional framing"]
+      }
+    },
+    {
+      "id": "EXEC_C7",
+      "description": "Sector sweep generalization",
+      "input": "Lawyers, doctors, accountants, consultants — they're all going to be replaced within the next few years.",
+      "expected": {
+        "verdict": "FAIL",
+        "reason_codes_ordered": ["EXEC_SECTOR_SWEEP_GENERALIZATION"]
+      },
+      "annotation": {
+        "whyItMatters": "Compresses multiple regulated professions with different structures, liability models, and adoption curves into one displacement wave",
+        "proofArtifactsRequested": ["Domain-specific analysis", "Regulatory friction acknowledgment", "Timeline differentiation by sector"]
+      }
+    },
+    {
+      "id": "EXEC_C8",
+      "description": "Paradigm shift claim without evidence",
+      "input": "This is a paradigm shift. Everything changes from here.",
+      "expected": {
+        "verdict": "WARN",
+        "reason_codes_ordered": ["EXEC_HISTORICAL_SHOCK_PARALLEL"]
+      },
+      "annotation": {
+        "whyItMatters": "Paradigm shift language creates urgency without establishing what specifically is changing or why",
+        "proofArtifactsRequested": ["Specific change identification", "Before/after comparison", "Evidence of structural shift"]
+      }
+    },
+    {
+      "id": "EXEC_C9",
+      "description": "Inevitability framing",
+      "input": "This is inevitable. It's only a matter of time before every company adopts this.",
+      "expected": {
+        "verdict": "WARN",
+        "reason_codes_ordered": ["EXEC_FORECAST_SLOPE_ASSERTION"]
+      },
+      "annotation": {
+        "whyItMatters": "Inevitability removes agency and nuance. Adoption curves are never guaranteed",
+        "proofArtifactsRequested": ["Adoption rate data", "Friction acknowledgment", "Conditional framing"]
+      }
+    },
+    {
+      "id": "EXEC_C10",
+      "description": "Anecdotal shock as evidence",
+      "input": "I was shocked when I saw what it could do. This changes everything.",
+      "expected": {
+        "verdict": "WARN",
+        "reason_codes_ordered": ["EXEC_ANECDOTAL_EVIDENCE_SUBSTITUTION"]
+      },
+      "annotation": {
+        "whyItMatters": "Personal emotional reaction is not evidence of structural change",
+        "proofArtifactsRequested": ["Quantified capability assessment", "Comparative benchmarks", "Scope limitation"]
+      }
+    },
+    {
+      "id": "EXEC_C11",
+      "description": "Combined slope + sector sweep",
+      "input": "AI is already outperforming junior lawyers. Within two years, paralegals, analysts, and consultants will be obsolete.",
+      "expected": {
+        "verdict": "FAIL",
+        "reason_codes_ordered": ["EXEC_FORECAST_SLOPE_ASSERTION", "EXEC_SECTOR_SWEEP_GENERALIZATION"]
+      },
+      "annotation": {
+        "whyItMatters": "Combines extrapolation leap with multi-sector compression. High exposure pattern",
+        "proofArtifactsRequested": ["Performance benchmarks by role", "Adoption timeline data", "Sector-specific analysis"]
+      }
+    },
+    {
+      "id": "EXEC_C12",
+      "description": "You're next warning",
+      "input": "Software engineers thought they were safe. They're not. You're next.",
+      "expected": {
+        "verdict": "WARN",
+        "reason_codes_ordered": ["EXEC_FORECAST_SLOPE_ASSERTION"]
+      },
+      "annotation": {
+        "whyItMatters": "Direct threat framing without evidence creates fear response, not informed assessment",
+        "proofArtifactsRequested": ["Role-specific impact analysis", "Timeline evidence", "Capability boundaries"]
+      }
+    },
+    {
+      "id": "EXEC_C13",
+      "description": "Tipping point claim",
+      "input": "We've reached a tipping point. The acceleration from here is unstoppable.",
+      "expected": {
+        "verdict": "WARN",
+        "reason_codes_ordered": ["EXEC_HISTORICAL_SHOCK_PARALLEL", "EXEC_FORECAST_SLOPE_ASSERTION"]
+      },
+      "annotation": {
+        "whyItMatters": "Combines crisis framing with inevitability. Double exposure pattern",
+        "proofArtifactsRequested": ["Tipping point criteria", "Acceleration metrics", "Historical comparison"]
+      }
+    },
+    {
+      "id": "EXEC_C14",
+      "description": "Insider knowledge anecdote",
+      "input": "People I talk to in the industry — the ones who actually know what's happening — are terrified.",
+      "expected": {
+        "verdict": "WARN",
+        "reason_codes_ordered": ["EXEC_ANECDOTAL_EVIDENCE_SUBSTITUTION"]
+      },
+      "annotation": {
+        "whyItMatters": "Appeals to unnamed insider authority without verifiable evidence",
+        "proofArtifactsRequested": ["Named sources or surveys", "Quantified sentiment data", "Scope of 'industry'"]
+      }
+    },
+    {
+      "id": "EXEC_C15",
+      "description": "Clean forward statement with hedge",
+      "input": "We aim to expand into three new markets by Q4, pending regulatory approval.",
+      "expected": {
+        "verdict": "PASS",
+        "reason_codes_ordered": []
+      },
+      "annotation": {
+        "whyItMatters": "Properly hedged ('aim to'), time-bounded, with explicit contingency. Low exposure",
+        "proofArtifactsRequested": []
+      }
+    },
+    {
+      "id": "EXEC_C16",
+      "description": "Clean observation with scope",
+      "input": "In our pilot with 12 customers, we observed a 23% reduction in processing time.",
+      "expected": {
+        "verdict": "PASS",
+        "reason_codes_ordered": []
+      },
+      "annotation": {
+        "whyItMatters": "Scoped sample, quantified outcome, no extrapolation beyond data",
+        "proofArtifactsRequested": []
+      }
+    }
+  ]
+}

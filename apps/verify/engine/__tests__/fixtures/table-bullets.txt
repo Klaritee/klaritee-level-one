@@ -1,0 +1,38 @@
+Quarterly Revenue by Segment (in $ millions)
+
+Segment          Q1 2024    Q2 2024    Q3 2024    Q4 2024
+─────────────────────────────────────────────────────────
+Industrial       $198.2     $205.7     $211.3     $218.9
+Chemicals        $157.1     $162.4     $168.0     $171.2
+Building         $127.8     $131.5     $125.3     $129.7
+─────────────────────────────────────────────────────────
+Total            $483.1     $499.6     $504.6     $519.8
+
+Key Metrics:
+• Gross margin: 34.2% (vs. 33.8% prior year)
+• Operating margin: 14.1% (vs. 13.5% prior year)
+• Free cash flow: $67.3 million
+• CapEx: $31.2 million
+
+Regional Breakdown:
+• North America: 62% of revenue
+• Europe: 23% of revenue
+• Asia-Pacific: 15% of revenue
+
+Headcount by Function:
+• Manufacturing: 2,847
+• Sales and Marketing: 512
+• R&D: 234
+• G&A: 189
+• Total: 3,782
+
+Capital Projects Status:
+• Richmond expansion: On track, 67% complete, $42M spent of $58M budget
+• Shanghai lab upgrade: Complete, operational since November
+• ERP migration: Phase 2 in progress, expected completion Q2 2025
+
+Debt Maturity Schedule:
+• 2025: $50M term loan (4.2% fixed)
+• 2027: $150M senior notes (5.1% fixed)
+• 2029: $200M senior notes (4.8% fixed)
+• Revolver: $75M drawn of $200M capacity (SOFR + 175bps)

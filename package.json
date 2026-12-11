@@ -8,7 +8,7 @@
     "dev:verify": "npm --prefix apps/verify run dev -- -p 3001",
     "dev:legal-knowledge-base": "npm --prefix apps/legal-knowledge-base run dev",
     "build": "npm --prefix apps/checkpoint-v0 run build && npm --prefix apps/verify run build && npm --prefix apps/legal-knowledge-base run build",
-    "test": "npm --prefix apps/verify run test:repeatability && npm --prefix apps/legal-knowledge-base test"
+    "test": "npm --prefix apps/verify test -- --ci && npm --prefix apps/legal-knowledge-base test"
   },
   "engines": {
     "node": ">=22"

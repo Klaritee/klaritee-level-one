@@ -1,0 +1,147 @@
+{
+  "verdict": "WARN",
+  "scores": {
+    "structural_integrity": 93,
+    "evidence_support": 86,
+    "exposure_risk": 6
+  },
+  "reasons": [
+    {
+      "code": "EXEC_FALSE_PRECISION",
+      "severity": "HIGH",
+      "severity_raw": 0.7,
+      "why": "Specific numeric claims without apparent source attribution.",
+      "tags": [
+        "evidence",
+        "credibility"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_FALSE_PRECISION-0",
+          "start": 607,
+          "end": 615,
+          "text": "14.1% of"
+        },
+        {
+          "id": "occ-EXEC_FALSE_PRECISION-1",
+          "start": 654,
+          "end": 662,
+          "text": "13.5% of"
+        },
+        {
+          "id": "occ-EXEC_FALSE_PRECISION-2",
+          "start": 1483,
+          "end": 1496,
+          "text": "7.1% increase"
+        }
+      ]
+    },
+    {
+      "code": "EXEC_SCORING_WITHOUT_METHODOLOGY",
+      "severity": "HIGH",
+      "severity_raw": 0.65,
+      "why": "Scoring/ranking used in financial or vendor selection context without disclosed methodology, weights, or evaluator credentials.",
+      "tags": [
+        "evidence",
+        "methodology",
+        "decision"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_SCORING_WITHOUT_METHODOLOGY-3",
+          "start": 1626,
+          "end": 1759,
+          "text": "consolidation of two manufacturing facilities. Excluding this item, adjusted operating income was $281 million, or 14.7% of revenue.\n"
+        }
+      ]
+    },
+    {
+      "code": "EXEC_MODEL_OUTPUT_AS_FACT",
+      "severity": "HIGH",
+      "severity_raw": 0.6,
+      "why": "Calculated financial conclusion presented as finding without disclosing model inputs or methodology. Multiple numbers chained through inferential language.",
+      "tags": [
+        "evidence",
+        "calculation",
+        "decision"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_MODEL_OUTPUT_AS_FACT-0",
+          "start": 958,
+          "end": 1121,
+          "text": "operating activities was $312 million. Capital expenditures were $124 million, resulting in free cash flow of $188 million. We returned $156 million to shareholder"
+        }
+      ]
+    },
+    {
+      "code": "EXEC_EXTRACTABILITY_RISK",
+      "severity": "MED",
+      "severity_raw": 0.3,
+      "why": "8 sentences with moderate extractability. These statements retain strong meaning when isolated from context, increasing headline distortion and selective citation risk.",
+      "tags": [
+        "exposure",
+        "narrative",
+        "quotability"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_EXTRACTABILITY_RISK-0",
+          "start": 282,
+          "end": 350,
+          "text": "Gross profit was $653 million, representing a gross margin of 34.2%."
+        },
+        {
+          "id": "occ-EXEC_EXTRACTABILITY_RISK-1",
+          "start": 351,
+          "end": 441,
+          "text": "This compares to gross profit of $598 million and gross margin of 33.6% in the prior year."
+        },
+        {
+          "id": "occ-EXEC_EXTRACTABILITY_RISK-2",
+          "start": 941,
+          "end": 996,
+          "text": "Cash provided by operating activities was $312 million."
+        },
+        {
+          "id": "occ-EXEC_EXTRACTABILITY_RISK-3",
+          "start": 997,
+          "end": 1081,
+          "text": "Capital expenditures were $124 million, resulting in free cash flow of $188 million."
+        }
+      ]
+    },
+    {
+      "code": "EXEC_CAUSAL_ASSERTION_NO_EVIDENCE",
+      "severity": "LOW",
+      "severity_raw": 0.1,
+      "why": "Causal claim present with some mechanism explanation.",
+      "tags": [
+        "structure",
+        "evidence"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_CAUSAL_ASSERTION_NO_EVIDENCE-0",
+          "start": 478,
+          "end": 487,
+          "text": "driven by"
+        },
+        {
+          "id": "occ-EXEC_CAUSAL_ASSERTION_NO_EVIDENCE-1",
+          "start": 1037,
+          "end": 1049,
+          "text": "resulting in"
+        }
+      ]
+    }
+  ],
+  "thresholds_triggered": [
+    "WARN_HIGH_REASON_PRESENT",
+    "WARN_FALSE_PRECISION",
+    "WARN_SCORING_WITHOUT_METHODOLOGY",
+    "WARN_MODEL_OUTPUT_AS_FACT",
+    "WARN_DECISION_PATTERN_STACK"
+  ],
+  "engine_version": "0.7.0"
+}

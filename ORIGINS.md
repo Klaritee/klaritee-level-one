@@ -13,7 +13,7 @@ Release-specific changes are intentionally narrow:
 - placed the applications in one repository;
 - removed account, database, and API-key requirements from the public analysis routes;
 - disabled external LLM execution in the public Contract endpoint;
-- restored the original 37 active Contract detectors;
+- included all 43 Contract detectors from the source snapshot, with the engine, Contract Lens and model test suites, golden fixtures and test vectors;
 - made run identifiers and operational metadata deterministic;
 - added repeatability checks, CI, licensing, and public-run instructions;
 - excluded unrelated current-product code, secret-bearing files, backups, and private infrastructure.

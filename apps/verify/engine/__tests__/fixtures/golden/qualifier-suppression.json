@@ -1,0 +1,26 @@
+{
+  "verdict": "WARN",
+  "scores": {
+    "structural_integrity": 96,
+    "evidence_support": 100,
+    "exposure_risk": 2
+  },
+  "reasons": [
+    {
+      "code": "EXEC_SCORING_WITHOUT_METHODOLOGY",
+      "severity": "MED",
+      "severity_raw": 0.45,
+      "why": "Scoring or ranking presented without disclosed methodology, sample size, or evaluation criteria.",
+      "tags": [
+        "evidence",
+        "methodology",
+        "decision"
+      ],
+      "occurrences": []
+    }
+  ],
+  "thresholds_triggered": [
+    "WARN_SCORING_WITHOUT_METHODOLOGY"
+  ],
+  "engine_version": "0.7.0"
+}

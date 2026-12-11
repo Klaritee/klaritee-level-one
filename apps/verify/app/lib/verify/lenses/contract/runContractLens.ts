@@ -46,6 +46,12 @@ import { detectPerformanceMetricVoid } from "./detectors/contractPerformanceMetr
 import { detectForceMajeureOverreach } from "./detectors/contractForceMajeureOverreach";
 import { detectJurisdictionAdvantage } from "./detectors/contractJurisdictionAdvantage";
 import { detectRemedyBlock } from "./detectors/contractRemedyBlock";
+import { detectWarrantyDisclaimerOverreach } from "./detectors/contractWarrantyDisclaimerOverreach";
+import { detectSilentAssignment } from "./detectors/contractSilentAssignment";
+import { detectSurvivalOverreach } from "./detectors/contractSurvivalOverreach";
+import { detectIpAssignmentOverreach } from "./detectors/contractIpAssignmentOverreach";
+import { detectRestrictiveCovenantOverbreadth } from "./detectors/contractRestrictiveCovenantOverbreadth";
+import { detectGenrePurposeDeviation } from "./detectors/contractGenrePurposeDeviation";
 
 export type ContractLensResult = {
   model: ContractModel;
@@ -96,6 +102,12 @@ const DETECTORS: Array<
   detectForceMajeureOverreach,
   detectJurisdictionAdvantage,
   detectRemedyBlock,
+  detectWarrantyDisclaimerOverreach,
+  detectSilentAssignment,
+  detectSurvivalOverreach,
+  detectIpAssignmentOverreach,
+  detectRestrictiveCovenantOverbreadth,
+  detectGenrePurposeDeviation,
 ];
 
 function normalizeSeverity(severity: ContractFinding["severity"]): "low" | "med" | "high" | "critical" {

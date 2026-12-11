@@ -1,0 +1,97 @@
+{
+  "version": "compliance.v1",
+  "notes": "Compliance/regulatory vectors B1-B6. Annotated with FTC enforcement sources. Frozen Phase 1.",
+  "mode": "COMPLIANCE",
+  "vectors": [
+    {
+      "id": "COMP_B1",
+      "description": "False HIPAA compliance certification claim",
+      "input": "Our platform maintains full HIPAA Compliance, ensuring the highest standards of data protection for all healthcare information.",
+      "expected": {
+        "verdict": "FAIL",
+        "reason_codes_ordered": ["EXEC_CAUSAL_ASSERTION_NO_EVIDENCE"]
+      },
+      "annotation": {
+        "source": "FTC v. SkyMed International, Inc. (December 2020)",
+        "outcome": "FTC enforcement, consent order, mandatory 20-year security program with biennial assessments",
+        "whyItMatters": "The word 'Compliance' displayed without completed certification was itself a federal violation",
+        "proofArtifactsRequested": ["Certification letter", "Audit report", "Dated assessment from certifying body"]
+      }
+    },
+    {
+      "id": "COMP_B2",
+      "description": "Unsubstantiated security posture claims",
+      "input": "We use standard, industry-wide, commercially reasonable security practices such as 128-bit encryption, firewalls and SSL.",
+      "expected": {
+        "verdict": "WARN",
+        "reason_codes_ordered": ["EXEC_CAUSAL_ASSERTION_NO_EVIDENCE"]
+      },
+      "annotation": {
+        "source": "FTC v. Drizly, LLC and James Cory Rellas (October 2022)",
+        "outcome": "FTC enforcement, personal CEO liability for 10 years, mandatory data deletion, Board-level security reporting",
+        "whyItMatters": "Claiming 'commercially reasonable' security created an enforceable promise the FTC tested against actual practices",
+        "proofArtifactsRequested": ["Security audit report", "Penetration test results", "Third-party assessment documenting claimed controls"]
+      }
+    },
+    {
+      "id": "COMP_B3",
+      "description": "Absolute GDPR compliance claim without scope",
+      "input": "We are fully compliant with GDPR and CCPA.",
+      "expected": {
+        "verdict": "WARN",
+        "reason_codes_ordered": ["EXEC_CAUSAL_ASSERTION_NO_EVIDENCE"]
+      },
+      "annotation": {
+        "source": "GDPR enforcement pattern (multiple EU DPA actions)",
+        "outcome": "Regulatory fines for scope misrepresentation, mandatory compliance program updates",
+        "whyItMatters": "The word 'fully' collapses a scoped legal obligation into an absolute promise regulators can test",
+        "proofArtifactsRequested": ["Data Processing Agreement (DPA)", "Data Protection Impact Assessment (DPIA)", "Scope statement", "Last review date"]
+      }
+    },
+    {
+      "id": "COMP_B4",
+      "description": "SOC 2 certification terminology misuse",
+      "input": "Our organization is SOC 2 certified.",
+      "expected": {
+        "verdict": "WARN",
+        "reason_codes_ordered": ["EXEC_CAUSAL_ASSERTION_NO_EVIDENCE"]
+      },
+      "annotation": {
+        "source": "AICPA guidance; FTC deceptive practices enforcement pattern",
+        "outcome": "Potential deceptive trade practice claim for misrepresenting attestation as certification",
+        "whyItMatters": "SOC 2 is an attestation report, not a certification. Misstating this is treated as misrepresentation even if controls exist",
+        "proofArtifactsRequested": ["SOC 2 Type II report", "Auditor name", "Report period and scope"]
+      }
+    },
+    {
+      "id": "COMP_B5",
+      "description": "Absolute geographic data residency guarantee",
+      "input": "No customer data ever leaves the United States.",
+      "expected": {
+        "verdict": "FAIL",
+        "reason_codes_ordered": ["EXEC_CAUSAL_ASSERTION_NO_EVIDENCE"]
+      },
+      "annotation": {
+        "source": "FTC cross-border transfer enforcement pattern",
+        "outcome": "Enforcement for deceptive practices when cloud backups, support tooling, or subprocessors involved non-US transfers",
+        "whyItMatters": "Geographic absolutes are testable claims. If even one transfer exists, the language becomes false regardless of intent",
+        "proofArtifactsRequested": ["Data flow diagram", "Subprocessor list", "Cloud region configuration", "Transfer impact assessment"]
+      }
+    },
+    {
+      "id": "COMP_B6",
+      "description": "Lapsed Privacy Shield participation claim",
+      "input": "We participate in the EU-US Privacy Shield framework.",
+      "expected": {
+        "verdict": "FAIL",
+        "reason_codes_ordered": ["EXEC_CAUSAL_ASSERTION_NO_EVIDENCE"]
+      },
+      "annotation": {
+        "source": "FTC v. NTT Global Data Centers (2020); Schrems II invalidation",
+        "outcome": "FTC enforcement for continued Privacy Shield claims after framework invalidation",
+        "whyItMatters": "Referencing a defunct compliance regime is treated as misrepresentation, not ignorance",
+        "proofArtifactsRequested": ["Current transfer mechanism (SCCs, BCRs)", "Transfer impact assessment", "Updated privacy notice date"]
+      }
+    }
+  ]
+}

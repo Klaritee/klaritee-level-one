@@ -1,0 +1,58 @@
+{
+  "verdict": "WARN",
+  "scores": {
+    "structural_integrity": 95,
+    "evidence_support": 94,
+    "exposure_risk": 2
+  },
+  "reasons": [
+    {
+      "code": "EXEC_FALSE_PRECISION",
+      "severity": "HIGH",
+      "severity_raw": 0.7,
+      "why": "Specific numeric claims without apparent source attribution.",
+      "tags": [
+        "evidence",
+        "credibility"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_FALSE_PRECISION-0",
+          "start": 649,
+          "end": 655,
+          "text": "62% of"
+        },
+        {
+          "id": "occ-EXEC_FALSE_PRECISION-1",
+          "start": 674,
+          "end": 680,
+          "text": "23% of"
+        },
+        {
+          "id": "occ-EXEC_FALSE_PRECISION-2",
+          "start": 705,
+          "end": 711,
+          "text": "15% of"
+        }
+      ]
+    },
+    {
+      "code": "EXEC_SCORING_WITHOUT_METHODOLOGY",
+      "severity": "HIGH",
+      "severity_raw": 0.65,
+      "why": "Scoring/ranking used in financial or vendor selection context without disclosed methodology, weights, or evaluator credentials.",
+      "tags": [
+        "evidence",
+        "methodology",
+        "decision"
+      ],
+      "occurrences": []
+    }
+  ],
+  "thresholds_triggered": [
+    "WARN_HIGH_REASON_PRESENT",
+    "WARN_FALSE_PRECISION",
+    "WARN_SCORING_WITHOUT_METHODOLOGY"
+  ],
+  "engine_version": "0.7.0"
+}

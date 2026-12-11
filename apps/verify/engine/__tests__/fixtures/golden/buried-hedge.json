@@ -1,0 +1,89 @@
+{
+  "verdict": "WARN",
+  "scores": {
+    "structural_integrity": 92,
+    "evidence_support": 99,
+    "exposure_risk": 9
+  },
+  "reasons": [
+    {
+      "code": "EXEC_FORECAST_SLOPE_ASSERTION",
+      "severity": "HIGH",
+      "severity_raw": 0.6,
+      "why": "Strong extrapolation claims without acknowledging potential friction or limits.",
+      "tags": [
+        "exposure",
+        "extrapolation"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_FORECAST_SLOPE_ASSERTION-0",
+          "start": 427,
+          "end": 598,
+          "text": " ahead of schedule. The healthcare portfolio continued its multi-year expansion trajectory, and our real estate holdings appreciated in line with broader market trends. On"
+        }
+      ]
+    },
+    {
+      "code": "EXEC_SCORING_WITHOUT_METHODOLOGY",
+      "severity": "MED",
+      "severity_raw": 0.45,
+      "why": "Scoring or ranking presented without disclosed methodology, sample size, or evaluation criteria.",
+      "tags": [
+        "evidence",
+        "methodology",
+        "decision"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_SCORING_WITHOUT_METHODOLOGY-1",
+          "start": 1212,
+          "end": 1385,
+          "text": "observed in our industrial and technology verticals.\n\nOur hiring pace has accelerated as we seek to capitalize on market dislocations, and we anticipate deploying additional"
+        }
+      ]
+    },
+    {
+      "code": "EXEC_CAUSAL_ASSERTION_NO_EVIDENCE",
+      "severity": "MED",
+      "severity_raw": 0.4,
+      "why": "Causal assertions without clear evidence or mechanism.",
+      "tags": [
+        "structure",
+        "evidence"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_CAUSAL_ASSERTION_NO_EVIDENCE-0",
+          "start": 1068,
+          "end": 1074,
+          "text": "due to"
+        }
+      ]
+    },
+    {
+      "code": "EXEC_SUPERLATIVE_WITHOUT_EVIDENCE",
+      "severity": "LOW",
+      "severity_raw": 0.2,
+      "why": "Superlative language present but supported by numeric evidence.",
+      "tags": [
+        "evidence",
+        "hype"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_SUPERLATIVE_WITHOUT_EVIDENCE-0",
+          "start": 127,
+          "end": 136,
+          "text": "the first"
+        }
+      ]
+    }
+  ],
+  "thresholds_triggered": [
+    "WARN_HIGH_REASON_PRESENT",
+    "WARN_SLOPE_PROJECTION",
+    "WARN_SCORING_WITHOUT_METHODOLOGY"
+  ],
+  "engine_version": "0.7.0"
+}

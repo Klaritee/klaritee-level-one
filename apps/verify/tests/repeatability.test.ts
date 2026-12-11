@@ -68,6 +68,6 @@ test("Changing input changes output and restoring input restores output", async 
   );
 });
 
-test("Contract Lens runs exactly 37 active detectors", () => {
-  expect(runContractLens(SAMPLE, "msa").detectorCount).toBe(37);
+test("Contract Lens runs all 43 detectors", () => {
+  expect(runContractLens(SAMPLE, "msa").detectorCount).toBe(43);
 });
