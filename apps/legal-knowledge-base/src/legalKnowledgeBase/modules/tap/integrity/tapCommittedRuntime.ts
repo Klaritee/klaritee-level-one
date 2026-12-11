@@ -21,7 +21,3 @@ export const TAP_COMMITTED_RUNTIME_MANIFEST = {
   primitiveCount: 33,
   shardCount: 42
 } as const;
-
-export function isTapCommittedRuntimeRoot(candidate: string): boolean {
-  return path.resolve(candidate) === TAP_COMMITTED_RUNTIME_ROOT;
-}

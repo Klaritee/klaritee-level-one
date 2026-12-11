@@ -4,8 +4,10 @@ export interface TapRuntimePathOptions {
   runtimeRoot?: string;
 }
 
+/** Resolution order: explicit `runtimeRoot`, then `LEGAL_KNOWLEDGE_BASE_RUNTIME_ROOT`, then the committed runtime under the working directory. */
 export function getTapRuntimeRoot(options: TapRuntimePathOptions = {}): string {
-  return options.runtimeRoot ? path.resolve(options.runtimeRoot) : path.join(process.cwd(), 'data', 'sources', 'tap', 'normalized', 'runtime');
+  const configuredRoot = options.runtimeRoot || process.env.LEGAL_KNOWLEDGE_BASE_RUNTIME_ROOT?.trim();
+  return configuredRoot ? path.resolve(configuredRoot) : path.join(process.cwd(), 'data', 'sources', 'tap', 'normalized', 'runtime');
 }
 
 export function getTapRuntimeManifestPath(options: TapRuntimePathOptions = {}): string {

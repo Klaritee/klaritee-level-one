@@ -36,16 +36,20 @@ async function main(): Promise<void> {
   const checks: Check[] = [];
 
   const integrity = await verifyTapRuntime(TAP_COMMITTED_RUNTIME_ROOT, TAP_COMMITTED_RUNTIME_DIGEST_FILE);
-  checks.push({
-    name: 'files match runtime.sha256',
-    state: integrity.state,
-    detail: `${integrity.verifiedFileCount}/${integrity.expectedFileCount} verified; ${integrity.reason}`
-  });
-  for (const mismatch of integrity.mismatchedFiles.slice(0, MAX_LISTED)) {
-    console.log('  differs', mismatch.relativePath, 'expected', mismatch.expectedSha256, 'actual', mismatch.actualSha256);
+  if (integrity.state === 'BLOCKED') {
+    checks.push({ name: 'files match runtime.sha256', state: 'BLOCKED', detail: integrity.reason });
+  } else {
+    checks.push({
+      name: 'files match runtime.sha256',
+      state: integrity.state,
+      detail: `${integrity.verifiedFileCount}/${integrity.expectedFileCount} verified; ${integrity.reason}`
+    });
+    for (const mismatch of integrity.mismatchedFiles.slice(0, MAX_LISTED)) {
+      console.log('  differs', mismatch.relativePath, 'expected', mismatch.expectedSha256, 'actual', mismatch.actualSha256);
+    }
+    for (const missing of integrity.missingFiles.slice(0, MAX_LISTED)) console.log('  missing', missing);
+    for (const unexpected of integrity.unexpectedFiles.slice(0, MAX_LISTED)) console.log('  unexpected', unexpected);
   }
-  for (const missing of integrity.missingFiles.slice(0, MAX_LISTED)) console.log('  missing', missing);
-  for (const unexpected of integrity.unexpectedFiles.slice(0, MAX_LISTED)) console.log('  unexpected', unexpected);
 
   const manifest = await readManifest();
   for (const [field, expected] of Object.entries(TAP_COMMITTED_RUNTIME_MANIFEST)) {

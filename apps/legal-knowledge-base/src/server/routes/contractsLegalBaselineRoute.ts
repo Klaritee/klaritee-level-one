@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { buildContractsLegalBaseline } from '../../legalKnowledgeBase/adapters/contracts/contractsLegalBaselineAdapter.js';
 import type { ContractsLegalBaselineInput } from '../../legalKnowledgeBase/adapters/contracts/contractsAdapterTypes.js';
+import { verifyServedTapRuntime } from '../lkbRuntimeVerification.js';
 import type { LkbApiErrorResponse, LkbRequestContext } from '../lkbServerTypes.js';
 
 function sendJson(response: ServerResponse, status: number, body: unknown): void {
@@ -49,6 +50,11 @@ export async function handleContractsLegalBaselineRoute(request: IncomingMessage
       ...(body as ContractsLegalBaselineInput),
       runtimeRoot: typeof body.runtimeRoot === 'string' && body.runtimeRoot.trim() ? body.runtimeRoot : context.config.runtimeRoot
     };
+    const verification = await verifyServedTapRuntime(input.runtimeRoot);
+    if (verification.state !== 'PASS') {
+      sendJson(response, 503, errorBody('LKB_RUNTIME_NOT_READY', `TAP runtime is not served: integrity verification ${verification.state} (${verification.reason}).`));
+      return;
+    }
     const legalBaseline = await buildContractsLegalBaseline(input);
     sendJson(response, 200, { ok: true, engine: 'legal_knowledge_base', endpoint: 'contracts_legal_baseline', authMode: context.authMode, legalBaseline });
   } catch (error) {
