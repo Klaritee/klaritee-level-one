@@ -9,4 +9,4 @@ full_contract_txt/
 full_contract_pdf/
 Excel files or spreadsheet folders if included
 
-Keep the raw files unchanged after placing them here. The import pipeline reads this folder and writes normalized deterministic JSON artifacts under `../normalized/`.
+Keep the raw files unchanged after placing them here. `npm run tap:import -- --target=raw` reads this folder and writes normalized deterministic JSON artifacts under `../build/normalized/`; `npm run tap:build-runtime -- --target=raw` builds the runtime in `../build/runtime/`.

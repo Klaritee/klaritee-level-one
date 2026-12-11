@@ -4,5 +4,28 @@ Copyright 2025-2026 Klaritee
 Created by Victor Akpan, founder of Klaritee.
 
 This distribution contains historical Klaritee reference implementations.
-The Legal Knowledge Base sample corpus is synthetic. External datasets are not included and retain their own terms.
 Klaritee names and marks are not licensed for branding or endorsement.
+
+Legal Knowledge Base data
+
+The TAP runtime in apps/legal-knowledge-base/data/sources/tap/normalized/ is a
+derived, re-serialized form of the Contract Understanding Atticus Dataset (CUAD) v1.
+
+  Dataset:   Contract Understanding Atticus Dataset (CUAD) v1
+  Creator:   The Atticus Project
+  Source:    https://doi.org/10.5281/zenodo.4595826
+  Reference: Dan Hendrycks, Collin Burns, Anya Chen, Spencer Ball. "CUAD: An
+             Expert-Annotated NLP Dataset for Legal Contract Review." 2021.
+             https://arxiv.org/abs/2103.06268
+  License:   Creative Commons Attribution 4.0 International (CC BY 4.0)
+             https://creativecommons.org/licenses/by/4.0/
+
+Changes: the CUAD records were normalized, split into category, primitive, and
+contract files, indexed, and grouped into reference shards by the Klaritee TAP
+runtime builder. The shards are distributed without their normalizedContext and
+rawContext fields, which npm run runtime:hydrate restores from the contract files.
+The Atticus Project does not endorse Klaritee or this distribution. See
+apps/legal-knowledge-base/data/sources/tap/normalized/LICENSE-DATA.md.
+
+The synthetic fixture in apps/legal-knowledge-base/data/sources/tap/fixtures/ is
+not CUAD data.
