@@ -1,0 +1,19 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies obligations to indemnify, defend, or hold harmless.",
+  "mappedTapCategoryIds": [],
+  "name": "Indemnification",
+  "optionalAnchors": [
+    "defend",
+    "hold harmless"
+  ],
+  "primitiveId": "TAP_PRIM_INDEMNIFICATION",
+  "requiredAnchors": [
+    "indemnify"
+  ],
+  "riskDimensions": [
+    "loss-allocation",
+    "third-party-claims"
+  ]
+}

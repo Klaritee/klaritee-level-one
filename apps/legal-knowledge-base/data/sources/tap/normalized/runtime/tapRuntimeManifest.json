@@ -1,0 +1,20 @@
+{
+  "categoryCount": 41,
+  "contractCount": 510,
+  "createdBy": "tap_runtime_builder_v1",
+  "deterministic": true,
+  "importId": "TAP_IMPORT_db3d6f9a2904f090076776109b7820ebce6cd687e70814d15760a3e9be22a1cf",
+  "primitiveCount": 33,
+  "referenceCount": 20910,
+  "shardCount": 42,
+  "sourceNormalizedFileHashes": {
+    "tapCategories.json": "4736fd436ce83c354615157ae7120264465aaf0e148bd0a18341958cde21a39b",
+    "tapContracts.json": "662570542cef5a61645331a754ce2fa8c4bd21fd88231096500eddd93aa658a3",
+    "tapCorpusManifest.json": "f5dec1a2f3c7e89b19356254156bb22c58626fbf2b6cba10069b3f9657b397e7",
+    "tapLookupIndex.json": "1239db106bfd35e32288cf9274d9f510a62650cbb46be85b6570538f37a441d4",
+    "tapPrimitiveSeed.json": "b30edd3862c1a66d6773fe991ab82ba075f03af487bd9ca6e3b48ffa9713e05b",
+    "tapReferences.json": "59432743f81ff7f891d9595930c40af99aa5fe77c1b99d80b42b3217d1c0222c",
+    "tapSpanIndex.json": "458723177cfd3446694f39f40ed171aa547893b837688d458d5e18a233769719",
+    "tapValidationReport.json": "2521971b3b669d061ace7b0447ae856f6a245b11395e043141aebbe2f736d1ed"
+  }
+}

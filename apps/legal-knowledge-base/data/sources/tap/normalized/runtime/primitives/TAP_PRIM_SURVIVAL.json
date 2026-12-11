@@ -1,0 +1,19 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies obligations that survive termination or expiration.",
+  "mappedTapCategoryIds": [],
+  "name": "Survival",
+  "optionalAnchors": [
+    "expiration",
+    "termination"
+  ],
+  "primitiveId": "TAP_PRIM_SURVIVAL",
+  "requiredAnchors": [
+    "survive"
+  ],
+  "riskDimensions": [
+    "continuing-obligations",
+    "post-termination"
+  ]
+}

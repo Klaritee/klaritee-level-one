@@ -1,0 +1,21 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies warranty obligations, disclaimers, or duration.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_ecb8196985514cb6fa146f7ec616d34f648acffc2aa9dae8941a177ff665fde2"
+  ],
+  "name": "Warranty",
+  "optionalAnchors": [
+    "duration",
+    "represent"
+  ],
+  "primitiveId": "TAP_PRIM_WARRANTY",
+  "requiredAnchors": [
+    "warranty"
+  ],
+  "riskDimensions": [
+    "performance",
+    "warranty"
+  ]
+}

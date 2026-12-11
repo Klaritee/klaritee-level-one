@@ -1,0 +1,8 @@
+{
+  "categoryId": "TAP_CAT_43515555a2a9a547426bade2ee95f657f28ab56755e57021c11b73e59fc89fed",
+  "mappedPrimitiveIds": [
+    "TAP_PRIM_NON_COMPETE"
+  ],
+  "name": "Non-Compete",
+  "source": "tap"
+}

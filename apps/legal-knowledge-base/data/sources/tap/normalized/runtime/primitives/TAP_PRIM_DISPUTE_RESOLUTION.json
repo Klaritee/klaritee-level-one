@@ -1,0 +1,20 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies forum, arbitration, mediation, or litigation process terms.",
+  "mappedTapCategoryIds": [],
+  "name": "Dispute Resolution",
+  "optionalAnchors": [
+    "arbitration",
+    "mediation",
+    "venue"
+  ],
+  "primitiveId": "TAP_PRIM_DISPUTE_RESOLUTION",
+  "requiredAnchors": [
+    "dispute"
+  ],
+  "riskDimensions": [
+    "forum",
+    "process"
+  ]
+}

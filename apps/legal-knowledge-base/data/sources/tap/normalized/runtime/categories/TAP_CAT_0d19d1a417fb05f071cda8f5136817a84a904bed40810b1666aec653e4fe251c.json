@@ -1,0 +1,8 @@
+{
+  "categoryId": "TAP_CAT_0d19d1a417fb05f071cda8f5136817a84a904bed40810b1666aec653e4fe251c",
+  "mappedPrimitiveIds": [
+    "TAP_PRIM_CHANGE_OF_CONTROL"
+  ],
+  "name": "Change Of Control",
+  "source": "tap"
+}

@@ -1,0 +1,22 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies liabilities excluded from liability caps.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_271974c027f250c830fda037d674c16703a3ea20375f805c586678a2f54f6570"
+  ],
+  "name": "Uncapped Liability",
+  "optionalAnchors": [
+    "exclude",
+    "not limited"
+  ],
+  "primitiveId": "TAP_PRIM_UNCAPPED_LIABILITY",
+  "requiredAnchors": [
+    "liability",
+    "uncapped"
+  ],
+  "riskDimensions": [
+    "damages",
+    "liability-exclusions"
+  ]
+}

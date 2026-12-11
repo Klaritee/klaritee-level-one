@@ -1,0 +1,21 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies required insurance coverage obligations.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_4594b737568af7e32b200a9bd671212b423ddbda362b95bbe21a39a1abe55fcc"
+  ],
+  "name": "Insurance",
+  "optionalAnchors": [
+    "coverage",
+    "policy"
+  ],
+  "primitiveId": "TAP_PRIM_INSURANCE",
+  "requiredAnchors": [
+    "insurance"
+  ],
+  "riskDimensions": [
+    "coverage",
+    "risk-transfer"
+  ]
+}

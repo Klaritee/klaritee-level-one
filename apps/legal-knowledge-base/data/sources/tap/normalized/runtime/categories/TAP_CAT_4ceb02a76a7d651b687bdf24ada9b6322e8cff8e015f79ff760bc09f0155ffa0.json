@@ -1,0 +1,8 @@
+{
+  "categoryId": "TAP_CAT_4ceb02a76a7d651b687bdf24ada9b6322e8cff8e015f79ff760bc09f0155ffa0",
+  "mappedPrimitiveIds": [
+    "TAP_PRIM_REVENUE_PROFIT_SHARING"
+  ],
+  "name": "Revenue/Profit Sharing",
+  "source": "tap"
+}

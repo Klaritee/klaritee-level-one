@@ -1,0 +1,8 @@
+{
+  "categoryId": "TAP_CAT_a1932d3092af6bffc4b132a1c85ce48d3d22e6ae402ffef095220161d7e20eb6",
+  "mappedPrimitiveIds": [
+    "TAP_PRIM_TERMINATION"
+  ],
+  "name": "Termination For Convenience",
+  "source": "tap"
+}

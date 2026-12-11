@@ -1,0 +1,8 @@
+{
+  "categoryId": "TAP_CAT_f021ac8a0c7f8f2e3808650cf1ac74f418c400e12bc8beb6375f64d82972ad30",
+  "mappedPrimitiveIds": [
+    "TAP_PRIM_NON_SOLICIT"
+  ],
+  "name": "No-Solicit Of Customers",
+  "source": "tap"
+}

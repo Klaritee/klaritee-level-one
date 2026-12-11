@@ -1,0 +1,8 @@
+{
+  "categoryId": "TAP_CAT_b7987f425e38af6785a8dc2f56db3cd5bcc382ec9f11f876f51251ca55e39c4d",
+  "mappedPrimitiveIds": [
+    "TAP_PRIM_RENEWAL"
+  ],
+  "name": "Renewal Term",
+  "source": "tap"
+}

@@ -1,0 +1,8 @@
+{
+  "categoryId": "TAP_CAT_d91c82182bf51627073fd85e837fb69cb7600b8bcdfa14fc950092f558057e59",
+  "mappedPrimitiveIds": [
+    "TAP_PRIM_POST_TERMINATION_SERVICES"
+  ],
+  "name": "Post-Termination Services",
+  "source": "tap"
+}

@@ -1,0 +1,9 @@
+{
+  "categoryId": "TAP_CAT_271974c027f250c830fda037d674c16703a3ea20375f805c586678a2f54f6570",
+  "mappedPrimitiveIds": [
+    "TAP_PRIM_LIMITATION_OF_LIABILITY",
+    "TAP_PRIM_UNCAPPED_LIABILITY"
+  ],
+  "name": "Uncapped Liability",
+  "source": "tap"
+}

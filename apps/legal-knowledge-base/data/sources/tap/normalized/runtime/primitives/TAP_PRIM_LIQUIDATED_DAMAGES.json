@@ -1,0 +1,21 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies fixed or pre-agreed damages provisions.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_9d430294ef8fe2ff25120492d0af487e6689f4b7d0da580bec0cde83c446b103"
+  ],
+  "name": "Liquidated Damages",
+  "optionalAnchors": [
+    "amount",
+    "penalty"
+  ],
+  "primitiveId": "TAP_PRIM_LIQUIDATED_DAMAGES",
+  "requiredAnchors": [
+    "liquidated damages"
+  ],
+  "riskDimensions": [
+    "damages",
+    "remedies"
+  ]
+}

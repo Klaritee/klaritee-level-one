@@ -1,0 +1,19 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies notice procedures, timing, or delivery requirements.",
+  "mappedTapCategoryIds": [],
+  "name": "Notice",
+  "optionalAnchors": [
+    "deliver",
+    "written"
+  ],
+  "primitiveId": "TAP_PRIM_NOTICE",
+  "requiredAnchors": [
+    "notice"
+  ],
+  "riskDimensions": [
+    "communications",
+    "procedure"
+  ]
+}
