@@ -1,6 +1,15 @@
 node_modules
-data/sources/tap/normalized/*
-!data/sources/tap/normalized/README.md
 .env
 .env.*
 npm-debug.log*
+
+# Raw corpora and generated output are never part of the image build context.
+data/sources/tap/raw
+data/sources/tap/build
+data/sources/tap/fixtures/normalized
+data/sources/tap/fixtures/runtime
+data/sources/tap/fixtures/runtime.sha256
+
+# The image hydrates the runtime itself from the committed normalized form.
+data/sources/tap/normalized/runtime/references
+data/sources/tap/normalized/runtime/.references-*
