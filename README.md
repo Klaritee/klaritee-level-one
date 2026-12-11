@@ -34,7 +34,7 @@ In another terminal:
 npm run dev:legal-knowledge-base
 ```
 
-The Legal Knowledge Base API opens at [http://localhost:4001](http://localhost:4001). The included synthetic fixture is imported automatically for local use.
+The Legal Knowledge Base API opens at [http://localhost:4001](http://localhost:4001). It serves the complete CUAD-derived TAP runtime. The first run rebuilds the runtime's reference shards from their committed normalized form and verifies all 632 runtime files; allow about 2.3 GB of free disk space.
 
 No account, database, hosted service, or LLM is required for the included analysis paths. The Legal Knowledge Base supports optional API-key protection for deployments.
 
@@ -71,3 +71,5 @@ The applications are built independently. For deployment, configure the project 
 ## License
 
 Apache License 2.0. You may use, modify, and redistribute this code under the license terms. Klaritee names and marks are not granted for use as branding or endorsement.
+
+The Legal Knowledge Base runtime data is derived from CUAD v1 by The Atticus Project and is licensed under CC BY 4.0. See [NOTICE](NOTICE).
