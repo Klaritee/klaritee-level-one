@@ -1,0 +1,1 @@
+TAP means The Atticus Project. TAP is a source module inside the Legal Knowledge Base. TAP currently starts with CUAD v1 contract data. TAP IDs should use TAP_ prefixes, including TAP_CAT_, TAP_CONTRACT_, TAP_REF_, TAP_PRIM_, TAP_FILE_, and TAP_IMPORT_.

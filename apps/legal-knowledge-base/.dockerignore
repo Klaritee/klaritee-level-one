@@ -1,0 +1,6 @@
+node_modules
+data/sources/tap/normalized/*
+!data/sources/tap/normalized/README.md
+.env
+.env.*
+npm-debug.log*

@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "install:all": "npm ci --prefix apps/checkpoint-v0 && npm ci --prefix apps/verify",
+    "install:all": "npm ci --prefix apps/checkpoint-v0 && npm ci --prefix apps/verify && npm ci --prefix apps/legal-knowledge-base",
     "dev:checkpoint": "npm --prefix apps/checkpoint-v0 run dev",
     "dev:verify": "npm --prefix apps/verify run dev -- -p 3001",
-    "build": "npm --prefix apps/checkpoint-v0 run build && npm --prefix apps/verify run build",
-    "test": "npm --prefix apps/verify run test:repeatability"
+    "dev:legal-knowledge-base": "npm --prefix apps/legal-knowledge-base run dev",
+    "build": "npm --prefix apps/checkpoint-v0 run build && npm --prefix apps/verify run build && npm --prefix apps/legal-knowledge-base run build",
+    "test": "npm --prefix apps/verify run test:repeatability && npm --prefix apps/legal-knowledge-base test"
   },
   "engines": {
     "node": ">=22"

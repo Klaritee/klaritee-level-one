@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+
+data/sources/tap/raw/*
+!data/sources/tap/raw/README.md
+!data/sources/tap/raw/.gitkeep
+
+data/sources/tap/normalized/*
+!data/sources/tap/normalized/README.md
+!data/sources/tap/normalized/.gitkeep
+
+.DS_Store
+.env
+.env.local

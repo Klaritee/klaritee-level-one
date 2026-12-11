@@ -1,0 +1,35 @@
+{
+  "name": "legal-knowledge-base",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run sample:prepare && npm run lkb:server",
+    "build": "npm run typecheck && npm run sample:prepare && npm run test:smoke",
+    "typecheck": "tsc --noEmit",
+    "sample:prepare": "npm run tap:import && npm run tap:build-runtime",
+    "tap:import": "node --import tsx src/legalKnowledgeBase/modules/tap/import/extractTapCuad.ts",
+    "tap:build-runtime": "node --import tsx src/legalKnowledgeBase/modules/tap/import/buildTapRuntimeArtifacts.ts",
+    "tap:query:smoke": "node --import tsx src/legalKnowledgeBase/modules/tap/query/tapQuerySmoke.ts",
+    "tap:match:smoke": "node --import tsx src/legalKnowledgeBase/modules/tap/match/tapMatchSmoke.ts",
+    "atticus:governing-law:smoke": "node --import tsx src/legalKnowledgeBase/adapters/contracts/governingLawIntegrationSmoke.ts",
+    "vercel-build": "npm run build",
+    "lkb:smoke": "node --import tsx src/legalKnowledgeBase/core/legalKnowledgeBaseSmoke.ts",
+    "contracts-adapter:smoke": "node --import tsx src/legalKnowledgeBase/adapters/contracts/contractsAdapterSmoke.ts",
+    "lkb:server": "node --import tsx src/server/lkbServer.ts",
+    "lkb:api:smoke": "node --import tsx src/server/lkbApiSmoke.ts",
+    "lkb:server:prod": "node --import tsx src/server/lkbServer.ts",
+    "start": "npm run lkb:server:prod",
+    "lkb:vercel-api:smoke": "node --import tsx src/server/lkbVercelApiSmoke.ts",
+    "test": "npm run test:smoke",
+    "test:smoke": "npm run tap:query:smoke && npm run tap:match:smoke && npm run lkb:smoke && npm run contracts-adapter:smoke && npm run atticus:governing-law:smoke && npm run lkb:api:smoke && npm run lkb:vercel-api:smoke"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "tsx": "^4.20.6",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
