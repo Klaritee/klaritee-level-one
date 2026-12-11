@@ -34,7 +34,7 @@ jobs:
           cache-dependency-path: apps/verify/package-lock.json
       - run: npm ci
         working-directory: apps/verify
-      - run: npm run test:repeatability
+      - run: npm test -- --ci
         working-directory: apps/verify
       - run: npm run build
         working-directory: apps/verify

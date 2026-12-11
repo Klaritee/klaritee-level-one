@@ -4,7 +4,7 @@ Klaritee Level One is an open-source historical release containing four early Kl
 
 1. **Checkpoint V0** — the earliest local geometric text-analysis prototype.
 2. **Verify Reference** — the early document-verification application with selectable document types.
-3. **Contracts Reference** — the original 37-detector Contract Lens inside Verify, with contract profiles, findings, maps, negotiation planning, and receipt output.
+3. **Contracts Reference** — the 43-detector Contract Lens inside Verify, with contract profiles, findings, maps, negotiation planning, and receipt output.
 4. **Legal Knowledge Base Reference** — the standalone TAP/CUAD legal-reference engine, runtime builder, query and matching APIs, and contract legal-baseline adapter.
 
 These are intentionally early, uncalibrated systems. They are not the current Klaritee architecture, product tier, detector inventory, or calibration stack.
@@ -55,7 +55,7 @@ Changing the input changes the content hash and may change the findings. Restori
 | Path | Purpose |
 | --- | --- |
 | `apps/checkpoint-v0` | Earliest local prototype |
-| `apps/verify` | Verify Reference and 37-detector Contracts Reference |
+| `apps/verify` | Verify Reference and 43-detector Contracts Reference |
 | `apps/legal-knowledge-base` | Legal-reference API, TAP runtime builder, query, and matching engine |
 | `KNOWN_LIMITATIONS.md` | Known constraints and starting points |
 | `ORIGINS.md` | Exact source snapshots and release changes |

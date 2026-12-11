@@ -420,20 +420,6 @@ export const CONTRACT_DETECTORS: readonly ContractDetectorEntry[] = [
   ...superDetectors,
 ] as const;
 
-export const INACTIVE_CONTRACT_DETECTOR_CODES: ReadonlySet<string> = new Set([
-  "CONTRACT_WARRANTY_DISCLAIMER_OVERREACH",
-  "CONTRACT_SILENT_ASSIGNMENT",
-  "CONTRACT_SURVIVAL_OVERREACH",
-  "CONTRACT_IP_ASSIGNMENT_OVERREACH",
-  "CONTRACT_RESTRICTIVE_COVENANT_OVERBREADTH",
-  "CONTRACT_GENRE_PURPOSE_DEVIATION",
-]);
-
-export const ACTIVE_CONTRACT_DETECTORS: readonly ContractDetectorEntry[] =
-  CONTRACT_DETECTORS.filter(
-    (detector) => !INACTIVE_CONTRACT_DETECTOR_CODES.has(detector.reasonCode)
-  );
-
 export const CONTRACT_DETECTOR_MAP: ReadonlyMap<string, ContractDetectorEntry> = new Map(
   CONTRACT_DETECTORS.map((d) => [d.reasonCode, d])
 );

@@ -1,0 +1,64 @@
+{
+  "verdict": "WARN",
+  "scores": {
+    "structural_integrity": 96,
+    "evidence_support": 100,
+    "exposure_risk": 5
+  },
+  "reasons": [
+    {
+      "code": "EXEC_SCORING_WITHOUT_METHODOLOGY",
+      "severity": "MED",
+      "severity_raw": 0.45,
+      "why": "Scoring or ranking presented without disclosed methodology, sample size, or evaluation criteria.",
+      "tags": [
+        "evidence",
+        "methodology",
+        "decision"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_SCORING_WITHOUT_METHODOLOGY-0",
+          "start": 0,
+          "end": 137,
+          "text": "Board Summary — March 2024\n\nThis update covers operating activity for the month of March 2024.\n\nPlant utilization at our Memphis facility"
+        }
+      ]
+    },
+    {
+      "code": "EXEC_EXTRACTABILITY_RISK",
+      "severity": "MED",
+      "severity_raw": 0.3,
+      "why": "3 sentences with moderate extractability. These statements retain strong meaning when isolated from context, increasing headline distortion and selective citation risk.",
+      "tags": [
+        "exposure",
+        "narrative",
+        "quotability"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_EXTRACTABILITY_RISK-0",
+          "start": 323,
+          "end": 381,
+          "text": "All shutdowns were completed within their planned windows."
+        },
+        {
+          "id": "occ-EXEC_EXTRACTABILITY_RISK-1",
+          "start": 0,
+          "end": 94,
+          "text": "Board Summary — March 2024\n\nThis update covers operating activity for the month of March 2024."
+        },
+        {
+          "id": "occ-EXEC_EXTRACTABILITY_RISK-2",
+          "start": 383,
+          "end": 436,
+          "text": "Headcount remained stable at 342 full-time employees."
+        }
+      ]
+    }
+  ],
+  "thresholds_triggered": [
+    "WARN_SCORING_WITHOUT_METHODOLOGY"
+  ],
+  "engine_version": "0.7.0"
+}

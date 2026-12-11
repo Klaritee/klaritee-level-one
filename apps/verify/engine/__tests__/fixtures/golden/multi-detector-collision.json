@@ -1,0 +1,174 @@
+{
+  "verdict": "FAIL",
+  "scores": {
+    "structural_integrity": 95,
+    "evidence_support": 82,
+    "exposure_risk": 35
+  },
+  "reasons": [
+    {
+      "code": "EXEC_EXTRACTABILITY_RISK",
+      "severity": "CRITICAL",
+      "severity_raw": 0.75,
+      "why": "2 sentences with high standalone quotability risk. These statements retain strong meaning when isolated from context, increasing headline distortion and selective citation risk.",
+      "tags": [
+        "exposure",
+        "narrative",
+        "quotability"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_EXTRACTABILITY_RISK-0",
+          "start": 0,
+          "end": 589,
+          "text": "Strategic Advisory — Pinnacle Ventures\n\nExecutive Summary\n\nAccording to multiple industry leaders and top analysts at premier research firms, our revolutionary AI-powered analytics platform will completely dominate the $340 billion enterprise software market within 24 months, delivering projected returns of 1,247% based on our proprietary model, which proves that every company in the sector must adopt our solution immediately or face catastrophic losses of $4,287,391.22 per quarter — a figure that leading experts unanimously agree represents the most conservative estimate available."
+        },
+        {
+          "id": "occ-EXEC_EXTRACTABILITY_RISK-1",
+          "start": 773,
+          "end": 898,
+          "text": "Investment Recommendation\n\nThe data clearly shows that our platform will eliminate all competing products within three years."
+        },
+        {
+          "id": "occ-EXEC_EXTRACTABILITY_RISK-2",
+          "start": 671,
+          "end": 771,
+          "text": "Everyone in the industry knows this is the single most transformative technology since the internet."
+        },
+        {
+          "id": "occ-EXEC_EXTRACTABILITY_RISK-3",
+          "start": 1188,
+          "end": 1265,
+          "text": "Every day of delay costs the organization irreversible competitive advantage."
+        }
+      ]
+    },
+    {
+      "code": "EXEC_MANUFACTURED_URGENCY",
+      "severity": "HIGH",
+      "severity_raw": 0.7,
+      "why": "Manufactured urgency pattern: deadline + cost of delay + action request creates artificial time pressure to force decision.",
+      "tags": [
+        "manipulation",
+        "urgency",
+        "decision"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_MANUFACTURED_URGENCY-0",
+          "start": 399,
+          "end": 404,
+          "text": "adopt"
+        },
+        {
+          "id": "occ-EXEC_MANUFACTURED_URGENCY-1",
+          "start": 418,
+          "end": 429,
+          "text": "immediately"
+        },
+        {
+          "id": "occ-EXEC_MANUFACTURED_URGENCY-2",
+          "start": 1201,
+          "end": 1212,
+          "text": "delay costs"
+        }
+      ]
+    },
+    {
+      "code": "EXEC_ROI_DECISION_DRIVER",
+      "severity": "HIGH",
+      "severity_raw": 0.7,
+      "why": "ROI/financial return claim directly supports high-value budget decision. Verify source data and calculation methodology.",
+      "tags": [
+        "evidence",
+        "financial",
+        "decision"
+      ],
+      "occurrences": []
+    },
+    {
+      "code": "EXEC_FORWARD_DOMINANCE_CLAIM",
+      "severity": "HIGH",
+      "severity_raw": 0.5,
+      "why": "Strong forward-looking claims without qualification.",
+      "tags": [
+        "exposure",
+        "forward-looking"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_FORWARD_DOMINANCE_CLAIM-0",
+          "start": 841,
+          "end": 855,
+          "text": "will eliminate"
+        }
+      ]
+    },
+    {
+      "code": "EXEC_CIRCULAR_REASONING",
+      "severity": "HIGH",
+      "severity_raw": 0.5,
+      "why": "Potential circular reasoning—argument may assume what it's trying to prove.",
+      "tags": [
+        "logic",
+        "fallacy",
+        "structure"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_CIRCULAR_REASONING-1",
+          "start": 709,
+          "end": 921,
+          "text": " the single most transformative technology since the internet.\n\nInvestment Recommendation\n\nThe data clearly shows that our platform will eliminate all competing products within three years. Several unnamed senior"
+        }
+      ]
+    },
+    {
+      "code": "EXEC_UNNAMED_EXPERT_APPEAL",
+      "severity": "MED",
+      "severity_raw": 0.3,
+      "why": "Appeals to unnamed experts or studies without specific citations.",
+      "tags": [
+        "credibility",
+        "attribution"
+      ],
+      "occurrences": []
+    },
+    {
+      "code": "EXEC_SUPERLATIVE_WITHOUT_EVIDENCE",
+      "severity": "LOW",
+      "severity_raw": 0.2,
+      "why": "Superlative language present but supported by numeric evidence.",
+      "tags": [
+        "evidence",
+        "hype"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_SUPERLATIVE_WITHOUT_EVIDENCE-0",
+          "start": 146,
+          "end": 159,
+          "text": "revolutionary"
+        },
+        {
+          "id": "occ-EXEC_SUPERLATIVE_WITHOUT_EVIDENCE-1",
+          "start": 548,
+          "end": 556,
+          "text": "the most"
+        },
+        {
+          "id": "occ-EXEC_SUPERLATIVE_WITHOUT_EVIDENCE-2",
+          "start": 1088,
+          "end": 1096,
+          "text": "the best"
+        }
+      ]
+    }
+  ],
+  "thresholds_triggered": [
+    "FAIL_CRITICAL_SEVERITY",
+    "FAIL_MANUFACTURED_URGENCY",
+    "FAIL_ROI_DECISION_DRIVER"
+  ],
+  "engine_version": "0.7.0"
+}

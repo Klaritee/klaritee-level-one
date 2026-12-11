@@ -1,0 +1,83 @@
+{
+  "verdict": "WARN",
+  "scores": {
+    "structural_integrity": 88,
+    "evidence_support": 97,
+    "exposure_risk": 2
+  },
+  "reasons": [
+    {
+      "code": "EXEC_SCORING_WITHOUT_METHODOLOGY",
+      "severity": "MED",
+      "severity_raw": 0.45,
+      "why": "Scoring or ranking presented without disclosed methodology, sample size, or evaluation criteria.",
+      "tags": [
+        "evidence",
+        "methodology",
+        "decision"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_SCORING_WITHOUT_METHODOLOGY-0",
+          "start": 0,
+          "end": 92,
+          "text": "Operating Review — Consolidated Business Units\n\nDivision Performance\n\nOur commercial lending"
+        }
+      ]
+    },
+    {
+      "code": "EXEC_CAUSAL_ASSERTION_NO_EVIDENCE",
+      "severity": "MED",
+      "severity_raw": 0.4,
+      "why": "Causal assertions without clear evidence or mechanism.",
+      "tags": [
+        "structure",
+        "evidence"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_CAUSAL_ASSERTION_NO_EVIDENCE-0",
+          "start": 492,
+          "end": 501,
+          "text": "driven by"
+        },
+        {
+          "id": "occ-EXEC_CAUSAL_ASSERTION_NO_EVIDENCE-1",
+          "start": 1109,
+          "end": 1115,
+          "text": "due to"
+        }
+      ]
+    },
+    {
+      "code": "EXEC_INTERNAL_CONTRADICTION",
+      "severity": "MED",
+      "severity_raw": 0.4,
+      "why": "Internal contradiction on \"rate\": document makes opposing claims (grew vs deteriorated) without reconciliation.",
+      "tags": [
+        "structure",
+        "credibility",
+        "consistency"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_INTERNAL_CONTRADICTION-0",
+          "start": 436,
+          "end": 579,
+          "text": "Customer deposits grew by eight percent year-over-year, driven by competitive rate offerings and expanded digital account opening capabilities."
+        },
+        {
+          "id": "occ-EXEC_INTERNAL_CONTRADICTION-1",
+          "start": 1348,
+          "end": 1468,
+          "text": "Claims activity surged following severe weather events in the Southeast, and combined ratio deteriorated to 104 percent."
+        }
+      ]
+    }
+  ],
+  "thresholds_triggered": [
+    "WARN_SCORING_WITHOUT_METHODOLOGY",
+    "WARN_INTERNAL_CONTRADICTION"
+  ],
+  "engine_version": "0.7.0"
+}

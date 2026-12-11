@@ -1,0 +1,49 @@
+{
+  "verdict": "PASS",
+  "scores": {
+    "structural_integrity": 100,
+    "evidence_support": 100,
+    "exposure_risk": 7
+  },
+  "reasons": [
+    {
+      "code": "EXEC_EXTRACTABILITY_RISK",
+      "severity": "MED",
+      "severity_raw": 0.4,
+      "why": "1 sentence with high standalone quotability risk. These statements retain strong meaning when isolated from context, increasing headline distortion and selective citation risk.",
+      "tags": [
+        "exposure",
+        "narrative",
+        "quotability"
+      ],
+      "occurrences": [
+        {
+          "id": "occ-EXEC_EXTRACTABILITY_RISK-0",
+          "start": 297,
+          "end": 352,
+          "text": "Phase 3 planning will commence upon Phase 2 completion."
+        },
+        {
+          "id": "occ-EXEC_EXTRACTABILITY_RISK-1",
+          "start": 163,
+          "end": 218,
+          "text": "Timeline\n\nPhase 1 was completed on schedule in October."
+        },
+        {
+          "id": "occ-EXEC_EXTRACTABILITY_RISK-2",
+          "start": 219,
+          "end": 296,
+          "text": "Phase 2 is currently underway with an expected completion date of March 2025."
+        },
+        {
+          "id": "occ-EXEC_EXTRACTABILITY_RISK-3",
+          "start": 827,
+          "end": 893,
+          "text": "Testing coverage has reached eighty-two percent of critical paths."
+        }
+      ]
+    }
+  ],
+  "thresholds_triggered": [],
+  "engine_version": "0.7.0"
+}

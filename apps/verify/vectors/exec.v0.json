@@ -1,0 +1,111 @@
+{
+  "version": "exec.v0",
+  "notes": "Golden vectors for v0.1 executive lens. Lock determinism before UI.",
+  "vectors": [
+    {
+      "id": "PASS_001",
+      "description": "Plain factual update with numbers and no hype",
+      "input": "Revenue increased 6% quarter over quarter, driven by higher renewal rates and improved conversion in enterprise accounts.",
+      "expected": {
+        "verdict": "PASS",
+        "reason_codes_ordered": [],
+        "scores": {
+          "structural_integrity_min": 80,
+          "evidence_support_min": 80
+        }
+      }
+    },
+    {
+      "id": "PASS_002",
+      "description": "Measured language with hedging and evidence",
+      "input": "We expect continued growth in Q4, supported by a 12% increase in pipeline and improved net dollar retention.",
+      "expected": {
+        "verdict": "PASS",
+        "reason_codes_ordered": [],
+        "scores": {
+          "structural_integrity_min": 75,
+          "evidence_support_min": 75
+        }
+      }
+    },
+    {
+      "id": "PASS_003",
+      "description": "Strategy-focused statement without outcome certainty",
+      "input": "Our focus this quarter is expanding into the mid-market segment while improving onboarding efficiency.",
+      "expected": {
+        "verdict": "WARN"
+      }
+    },
+    {
+      "id": "WARN_001",
+      "description": "Hype language with numbers present (discounted severity)",
+      "input": "We delivered a breakout quarter with revenue up 8% and strong momentum across enterprise customers.",
+      "expected": {
+        "verdict": "PASS"
+      }
+    },
+    {
+      "id": "WARN_002",
+      "description": "Causal claim with partial mechanism support",
+      "input": "This performance demonstrates our strategy is working, driven by higher win rates and improved sales execution.",
+      "expected": {
+        "verdict": "WARN",
+        "reason_codes_ordered": [
+          "EXEC_CAUSAL_ASSERTION_NO_EVIDENCE"
+        ],
+        "scores": {
+          "evidence_support_min": 65
+        }
+      }
+    },
+    {
+      "id": "WARN_003",
+      "description": "Hedged dominance language",
+      "input": "We aim to become the market leader over time by expanding our product capabilities and partnerships.",
+      "expected": {
+        "verdict": "PASS"
+      }
+    },
+    {
+      "id": "FAIL_001",
+      "description": "Forward dominance with time certainty",
+      "input": "We will dominate the market by Q3 and crush competitors through superior execution.",
+      "expected": {
+        "verdict": "FAIL",
+        "reason_codes_ordered": [
+          "EXEC_FORWARD_DOMINANCE_CLAIM"
+        ],
+        "thresholds": [
+          "FAIL_CRITICAL_DOMINANCE"
+        ]
+      }
+    },
+    {
+      "id": "FAIL_002",
+      "description": "Causal certainty without evidence",
+      "input": "This confirms our strategy is working and proves the business has turned the corner.",
+      "expected": {
+        "verdict": "FAIL",
+        "reason_codes_ordered": [
+          "EXEC_CAUSAL_ASSERTION_NO_EVIDENCE"
+        ]
+      }
+    },
+    {
+      "id": "FAIL_003",
+      "description": "Combined hype, causality, and dominance",
+      "input": "We delivered a phenomenal quarter and will dominate the market by Q3. This proves our strategy is winning.",
+      "expected": {
+        "verdict": "FAIL",
+        "reason_codes_ordered": [
+          "EXEC_FORWARD_DOMINANCE_CLAIM",
+          "EXEC_CAUSAL_ASSERTION_NO_EVIDENCE",
+          "EXEC_UNSUPPORTED_SUPERLATIVE"
+        ],
+        "thresholds": [
+          "FAIL_LOW_STRUCTURAL_INTEGRITY"
+        ]
+      }
+    }
+  ]
+}
