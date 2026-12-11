@@ -51,5 +51,13 @@ jobs:
           cache-dependency-path: apps/legal-knowledge-base/package-lock.json
       - run: npm ci
         working-directory: apps/legal-knowledge-base
-      - run: npm run build
+      - run: npm run typecheck
+        working-directory: apps/legal-knowledge-base
+      - run: npm run runtime:hydrate
+        working-directory: apps/legal-knowledge-base
+      - run: npm run runtime:verify
+        working-directory: apps/legal-knowledge-base
+      - run: npm run test:smoke
+        working-directory: apps/legal-knowledge-base
+      - run: npm run test:fixture
         working-directory: apps/legal-knowledge-base

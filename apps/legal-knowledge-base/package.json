@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npm run sample:prepare && npm run lkb:server",
-    "build": "npm run typecheck && npm run sample:prepare && npm run test:smoke",
+    "dev": "npm run runtime:hydrate && npm run runtime:verify && npm run lkb:server",
+    "build": "npm run typecheck && npm run runtime:hydrate && npm run runtime:verify && npm run test:smoke",
     "typecheck": "tsc --noEmit",
-    "sample:prepare": "npm run tap:import && npm run tap:build-runtime",
+    "runtime:hydrate": "node --import tsx scripts/hydrateRuntime.ts",
+    "runtime:verify": "node --import tsx scripts/verifyRuntime.ts",
+    "fixture:prepare": "npm run tap:import -- --target=fixture && npm run tap:build-runtime -- --target=fixture",
     "tap:import": "node --import tsx src/legalKnowledgeBase/modules/tap/import/extractTapCuad.ts",
     "tap:build-runtime": "node --import tsx src/legalKnowledgeBase/modules/tap/import/buildTapRuntimeArtifacts.ts",
     "tap:query:smoke": "node --import tsx src/legalKnowledgeBase/modules/tap/query/tapQuerySmoke.ts",
@@ -21,8 +23,9 @@
     "lkb:server:prod": "node --import tsx src/server/lkbServer.ts",
     "start": "npm run lkb:server:prod",
     "lkb:vercel-api:smoke": "node --import tsx src/server/lkbVercelApiSmoke.ts",
-    "test": "npm run test:smoke",
-    "test:smoke": "npm run tap:query:smoke && npm run tap:match:smoke && npm run lkb:smoke && npm run contracts-adapter:smoke && npm run atticus:governing-law:smoke && npm run lkb:api:smoke && npm run lkb:vercel-api:smoke"
+    "test": "npm run runtime:hydrate && npm run runtime:verify && npm run test:smoke && npm run test:fixture",
+    "test:smoke": "npm run tap:query:smoke && npm run tap:match:smoke && npm run lkb:smoke && npm run contracts-adapter:smoke && npm run atticus:governing-law:smoke && npm run lkb:api:smoke && npm run lkb:vercel-api:smoke",
+    "test:fixture": "npm run fixture:prepare && LEGAL_KNOWLEDGE_BASE_RUNTIME_ROOT=data/sources/tap/fixtures/runtime npm run test:smoke"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",
