@@ -1,0 +1,20 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies restrictions on competitive activity.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_43515555a2a9a547426bade2ee95f657f28ab56755e57021c11b73e59fc89fed"
+  ],
+  "name": "Non-Compete",
+  "optionalAnchors": [
+    "competitive"
+  ],
+  "primitiveId": "TAP_PRIM_NON_COMPETE",
+  "requiredAnchors": [
+    "compete"
+  ],
+  "riskDimensions": [
+    "competition",
+    "market-restriction"
+  ]
+}

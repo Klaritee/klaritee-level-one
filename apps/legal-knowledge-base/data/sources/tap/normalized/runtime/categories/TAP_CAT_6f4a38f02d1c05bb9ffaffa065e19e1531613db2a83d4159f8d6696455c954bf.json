@@ -1,0 +1,8 @@
+{
+  "categoryId": "TAP_CAT_6f4a38f02d1c05bb9ffaffa065e19e1531613db2a83d4159f8d6696455c954bf",
+  "mappedPrimitiveIds": [
+    "TAP_PRIM_SOURCE_CODE_ESCROW"
+  ],
+  "name": "Source Code Escrow",
+  "source": "tap"
+}

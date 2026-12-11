@@ -1,0 +1,21 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies promises not to assert claims or sue.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_66028414054992c768066f05c223aabfced635057ea5ea28cf7cea5acef21699"
+  ],
+  "name": "Covenant Not To Sue",
+  "optionalAnchors": [
+    "assert",
+    "claim"
+  ],
+  "primitiveId": "TAP_PRIM_COVENANT_NOT_TO_SUE",
+  "requiredAnchors": [
+    "covenant not to sue"
+  ],
+  "riskDimensions": [
+    "claims",
+    "enforcement"
+  ]
+}

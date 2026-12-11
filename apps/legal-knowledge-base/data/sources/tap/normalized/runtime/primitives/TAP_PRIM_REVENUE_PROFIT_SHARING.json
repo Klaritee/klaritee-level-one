@@ -1,0 +1,22 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies revenue-share or profit-share economics.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_4ceb02a76a7d651b687bdf24ada9b6322e8cff8e015f79ff760bc09f0155ffa0"
+  ],
+  "name": "Revenue/Profit Sharing",
+  "optionalAnchors": [
+    "share",
+    "sharing"
+  ],
+  "primitiveId": "TAP_PRIM_REVENUE_PROFIT_SHARING",
+  "requiredAnchors": [
+    "profit",
+    "revenue"
+  ],
+  "riskDimensions": [
+    "economics",
+    "payment"
+  ]
+}

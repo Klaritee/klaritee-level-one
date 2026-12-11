@@ -1,0 +1,8 @@
+{
+  "categoryId": "TAP_CAT_d93e003a1bcf84cf8a259a1129c54de083baf9c895b643bd068980e33964e0e9",
+  "mappedPrimitiveIds": [
+    "TAP_PRIM_TERMINATION"
+  ],
+  "name": "Expiration Date",
+  "source": "tap"
+}

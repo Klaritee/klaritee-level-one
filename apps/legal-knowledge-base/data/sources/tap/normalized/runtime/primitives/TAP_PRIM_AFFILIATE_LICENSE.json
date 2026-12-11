@@ -1,0 +1,20 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies license rights extended to or from affiliates.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_007b6cb068333b1a0159feda4d7686fe88e249bfb381319ed484d41685c84511",
+    "TAP_CAT_e4e97ef360dd08919f020889398bc2bb310b4c10c0ce5b8a1748c07d0394434e"
+  ],
+  "name": "Affiliate License",
+  "optionalAnchors": [],
+  "primitiveId": "TAP_PRIM_AFFILIATE_LICENSE",
+  "requiredAnchors": [
+    "affiliate",
+    "license"
+  ],
+  "riskDimensions": [
+    "affiliate-access",
+    "scope"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies restrictions on disparaging statements.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_02af5c90c4581ee2b52f6c669e97bb8ab236f1aba53f88aba06dbd95704830a6"
+  ],
+  "name": "Non-Disparagement",
+  "optionalAnchors": [
+    "negative statement"
+  ],
+  "primitiveId": "TAP_PRIM_NON_DISPARAGEMENT",
+  "requiredAnchors": [
+    "disparage"
+  ],
+  "riskDimensions": [
+    "reputation",
+    "speech-restriction"
+  ]
+}

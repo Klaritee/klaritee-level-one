@@ -1,0 +1,22 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [
+    "no training"
+  ],
+  "legalFunction": "Identifies contractual permission to use content, data, or outputs for AI training.",
+  "mappedTapCategoryIds": [],
+  "name": "AI Training Rights",
+  "optionalAnchors": [
+    "artificial intelligence",
+    "machine learning"
+  ],
+  "primitiveId": "TAP_PRIM_AI_TRAINING_RIGHTS",
+  "requiredAnchors": [
+    "model",
+    "training"
+  ],
+  "riskDimensions": [
+    "ai-training",
+    "data-use"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies renewal terms or renewal mechanics.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_b7987f425e38af6785a8dc2f56db3cd5bcc382ec9f11f876f51251ca55e39c4d"
+  ],
+  "name": "Renewal",
+  "optionalAnchors": [
+    "extension",
+    "renewal term"
+  ],
+  "primitiveId": "TAP_PRIM_RENEWAL",
+  "requiredAnchors": [
+    "renew"
+  ],
+  "riskDimensions": [
+    "notice",
+    "term-extension"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "categoryId": "TAP_CAT_0601611f7827bad1c69cf64f61c9811474c5787e0617a4c66bf2e6deef4e9365",
+  "mappedPrimitiveIds": [
+    "TAP_PRIM_AUDIT_RIGHTS"
+  ],
+  "name": "Audit Rights",
+  "source": "tap"
+}

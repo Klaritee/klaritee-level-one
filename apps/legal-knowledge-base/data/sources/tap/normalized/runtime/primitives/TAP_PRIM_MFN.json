@@ -1,0 +1,21 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies most-favored-nation pricing or treatment rights.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_ea9a7f90386e372164231eb37ad06219a55e4371d4e0f2034b45a6d22dbe0a7b"
+  ],
+  "name": "MFN",
+  "optionalAnchors": [
+    "favorable",
+    "mfn"
+  ],
+  "primitiveId": "TAP_PRIM_MFN",
+  "requiredAnchors": [
+    "most favored"
+  ],
+  "riskDimensions": [
+    "parity",
+    "pricing"
+  ]
+}

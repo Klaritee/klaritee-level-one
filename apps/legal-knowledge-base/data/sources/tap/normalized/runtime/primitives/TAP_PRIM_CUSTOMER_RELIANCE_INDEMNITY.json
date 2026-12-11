@@ -1,0 +1,20 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies indemnity tied to customer reliance or customer claims.",
+  "mappedTapCategoryIds": [],
+  "name": "Customer Reliance Indemnity",
+  "optionalAnchors": [
+    "claim",
+    "reliance"
+  ],
+  "primitiveId": "TAP_PRIM_CUSTOMER_RELIANCE_INDEMNITY",
+  "requiredAnchors": [
+    "customer",
+    "indemnify"
+  ],
+  "riskDimensions": [
+    "customer-claims",
+    "indemnity"
+  ]
+}

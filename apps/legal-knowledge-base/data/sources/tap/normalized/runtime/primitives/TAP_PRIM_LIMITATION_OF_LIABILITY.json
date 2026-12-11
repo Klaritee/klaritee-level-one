@@ -1,0 +1,23 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies clauses limiting or excluding liability.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_271974c027f250c830fda037d674c16703a3ea20375f805c586678a2f54f6570",
+    "TAP_CAT_de50b49cdc80417b0276ac563eb97fd78ee0ed0695f646c7c445fe076d861829"
+  ],
+  "name": "Limitation Of Liability",
+  "optionalAnchors": [
+    "cap",
+    "exclude",
+    "limit"
+  ],
+  "primitiveId": "TAP_PRIM_LIMITATION_OF_LIABILITY",
+  "requiredAnchors": [
+    "liability"
+  ],
+  "riskDimensions": [
+    "damages",
+    "liability"
+  ]
+}

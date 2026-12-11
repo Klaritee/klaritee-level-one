@@ -1,0 +1,22 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies monetary or formula-based caps on liability.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_de50b49cdc80417b0276ac563eb97fd78ee0ed0695f646c7c445fe076d861829"
+  ],
+  "name": "Cap On Liability",
+  "optionalAnchors": [
+    "aggregate",
+    "maximum"
+  ],
+  "primitiveId": "TAP_PRIM_CAP_ON_LIABILITY",
+  "requiredAnchors": [
+    "cap",
+    "liability"
+  ],
+  "riskDimensions": [
+    "damages",
+    "liability-cap"
+  ]
+}

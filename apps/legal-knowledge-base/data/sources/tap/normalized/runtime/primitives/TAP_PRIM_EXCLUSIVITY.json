@@ -1,0 +1,21 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies exclusive dealing or exclusive rights obligations.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_0895e6c860105a7575da37841003c458d7ffd866ed76ee1d4081c94ef619e5a1"
+  ],
+  "name": "Exclusivity",
+  "optionalAnchors": [
+    "only",
+    "sole"
+  ],
+  "primitiveId": "TAP_PRIM_EXCLUSIVITY",
+  "requiredAnchors": [
+    "exclusive"
+  ],
+  "riskDimensions": [
+    "competition",
+    "market-restriction"
+  ]
+}

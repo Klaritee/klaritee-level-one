@@ -1,0 +1,8 @@
+{
+  "categoryId": "TAP_CAT_0895e6c860105a7575da37841003c458d7ffd866ed76ee1d4081c94ef619e5a1",
+  "mappedPrimitiveIds": [
+    "TAP_PRIM_EXCLUSIVITY"
+  ],
+  "name": "Exclusivity",
+  "source": "tap"
+}

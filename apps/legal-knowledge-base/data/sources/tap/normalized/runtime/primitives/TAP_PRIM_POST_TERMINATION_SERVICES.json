@@ -1,0 +1,20 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies service obligations after termination or expiration.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_d91c82182bf51627073fd85e837fb69cb7600b8bcdfa14fc950092f558057e59"
+  ],
+  "name": "Post-Termination Services",
+  "optionalAnchors": [
+    "transition services"
+  ],
+  "primitiveId": "TAP_PRIM_POST_TERMINATION_SERVICES",
+  "requiredAnchors": [
+    "post-termination"
+  ],
+  "riskDimensions": [
+    "termination",
+    "transition"
+  ]
+}

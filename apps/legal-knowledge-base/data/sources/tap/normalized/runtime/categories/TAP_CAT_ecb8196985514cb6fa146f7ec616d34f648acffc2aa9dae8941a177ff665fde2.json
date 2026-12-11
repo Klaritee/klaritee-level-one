@@ -1,0 +1,8 @@
+{
+  "categoryId": "TAP_CAT_ecb8196985514cb6fa146f7ec616d34f648acffc2aa9dae8941a177ff665fde2",
+  "mappedPrimitiveIds": [
+    "TAP_PRIM_WARRANTY"
+  ],
+  "name": "Warranty Duration",
+  "source": "tap"
+}

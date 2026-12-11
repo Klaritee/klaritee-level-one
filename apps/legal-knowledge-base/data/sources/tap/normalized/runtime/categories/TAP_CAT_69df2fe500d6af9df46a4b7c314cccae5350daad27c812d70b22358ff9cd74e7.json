@@ -1,0 +1,8 @@
+{
+  "categoryId": "TAP_CAT_69df2fe500d6af9df46a4b7c314cccae5350daad27c812d70b22358ff9cd74e7",
+  "mappedPrimitiveIds": [
+    "TAP_PRIM_ASSIGNMENT"
+  ],
+  "name": "Anti-Assignment",
+  "source": "tap"
+}

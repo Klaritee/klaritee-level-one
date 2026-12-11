@@ -1,0 +1,22 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies ownership or assignment of intellectual property rights.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_69f211bb967d15ef76f681e3de680dfc9acffff124174780058b40f8434fa98e"
+  ],
+  "name": "IP Ownership",
+  "optionalAnchors": [
+    "assign",
+    "work product"
+  ],
+  "primitiveId": "TAP_PRIM_IP_OWNERSHIP",
+  "requiredAnchors": [
+    "intellectual property",
+    "ownership"
+  ],
+  "riskDimensions": [
+    "ip-rights",
+    "ownership"
+  ]
+}

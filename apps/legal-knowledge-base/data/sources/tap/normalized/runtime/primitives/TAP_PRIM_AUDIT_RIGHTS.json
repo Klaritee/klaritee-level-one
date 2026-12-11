@@ -1,0 +1,21 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies audit, inspection, or records-access rights.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_0601611f7827bad1c69cf64f61c9811474c5787e0617a4c66bf2e6deef4e9365"
+  ],
+  "name": "Audit Rights",
+  "optionalAnchors": [
+    "inspect",
+    "records"
+  ],
+  "primitiveId": "TAP_PRIM_AUDIT_RIGHTS",
+  "requiredAnchors": [
+    "audit"
+  ],
+  "riskDimensions": [
+    "oversight",
+    "records-access"
+  ]
+}

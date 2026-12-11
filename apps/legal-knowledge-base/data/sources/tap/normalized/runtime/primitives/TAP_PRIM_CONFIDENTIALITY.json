@@ -1,0 +1,19 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies obligations to protect confidential information.",
+  "mappedTapCategoryIds": [],
+  "name": "Confidentiality",
+  "optionalAnchors": [
+    "disclose",
+    "protect"
+  ],
+  "primitiveId": "TAP_PRIM_CONFIDENTIALITY",
+  "requiredAnchors": [
+    "confidential"
+  ],
+  "riskDimensions": [
+    "confidential-information",
+    "disclosure"
+  ]
+}

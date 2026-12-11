@@ -1,0 +1,19 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies the law governing the agreement.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_fa3141a378143db37921086cc12e251c42375bbe5806f796ac63bf511627bde9"
+  ],
+  "name": "Governing Law",
+  "optionalAnchors": [
+    "laws of"
+  ],
+  "primitiveId": "TAP_PRIM_GOVERNING_LAW",
+  "requiredAnchors": [
+    "governing law"
+  ],
+  "riskDimensions": [
+    "choice-of-law"
+  ]
+}

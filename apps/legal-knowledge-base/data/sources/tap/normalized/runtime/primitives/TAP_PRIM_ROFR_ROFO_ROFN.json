@@ -1,0 +1,22 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies rights of first refusal, offer, or negotiation.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_b1fc38fc30e0287120f373ec782bab33b81e3310ae90c185f6e65da82519ff6a"
+  ],
+  "name": "ROFR/ROFO/ROFN",
+  "optionalAnchors": [
+    "negotiation",
+    "offer",
+    "refusal"
+  ],
+  "primitiveId": "TAP_PRIM_ROFR_ROFO_ROFN",
+  "requiredAnchors": [
+    "right of first"
+  ],
+  "riskDimensions": [
+    "preemptive-rights",
+    "transaction-rights"
+  ]
+}

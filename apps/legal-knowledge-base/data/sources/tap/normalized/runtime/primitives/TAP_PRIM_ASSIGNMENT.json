@@ -1,0 +1,22 @@
+{
+  "deterministic": true,
+  "exclusionAnchors": [],
+  "legalFunction": "Identifies restrictions or permissions for assignment of contractual rights or obligations.",
+  "mappedTapCategoryIds": [
+    "TAP_CAT_69df2fe500d6af9df46a4b7c314cccae5350daad27c812d70b22358ff9cd74e7"
+  ],
+  "name": "Assignment",
+  "optionalAnchors": [
+    "consent",
+    "successor"
+  ],
+  "primitiveId": "TAP_PRIM_ASSIGNMENT",
+  "requiredAnchors": [
+    "assign",
+    "assignment"
+  ],
+  "riskDimensions": [
+    "consent",
+    "transferability"
+  ]
+}

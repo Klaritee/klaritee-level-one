@@ -1,0 +1,8 @@
+{
+  "categoryId": "TAP_CAT_a7415a7cff66185ffa2efd8e0af8d774f636b623a0b68c311a6f1aba7ff55fe3",
+  "mappedPrimitiveIds": [
+    "TAP_PRIM_LICENSE_GRANT"
+  ],
+  "name": "License Grant",
+  "source": "tap"
+}
