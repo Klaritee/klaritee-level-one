@@ -45,10 +45,16 @@ export async function handleContractsLegalBaselineRoute(request: IncomingMessage
     return;
   }
 
+  // The runtime directory is server configuration. A caller may not choose which server directory is read.
+  if ('runtimeRoot' in body) {
+    sendJson(response, 400, errorBody('INVALID_BODY', 'runtimeRoot is not accepted in requests; the runtime is configured on the server.'));
+    return;
+  }
+
   try {
     const input: ContractsLegalBaselineInput = {
       ...(body as ContractsLegalBaselineInput),
-      runtimeRoot: typeof body.runtimeRoot === 'string' && body.runtimeRoot.trim() ? body.runtimeRoot : context.config.runtimeRoot
+      runtimeRoot: context.config.runtimeRoot
     };
     const verification = await verifyServedTapRuntime(input.runtimeRoot);
     if (verification.state !== 'PASS') {
