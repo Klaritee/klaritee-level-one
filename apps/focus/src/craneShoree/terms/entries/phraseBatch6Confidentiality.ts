@@ -1,0 +1,166 @@
+// Crane & Shoree - phrase batch 6: confidentiality vocabulary from the
+// KLR-VCT-QA-006 external-extraction reconciliation (TC-06).
+//
+// DATA, not code. Neutral vocabulary recognized by the shared matcher. No em
+// dashes. "disclosing party" and "receiving party" are kept as separate
+// canonicals because they name distinct contractual roles.
+
+import type { ContractTermEntry } from "../types";
+
+export const phraseBatch6Confidentiality: readonly ContractTermEntry[] = [
+  // ── Confidentiality (candidates 60-69, priorities 541-550) ────────────────
+  {
+    termId: "CS_TERM_NON_PUBLIC_INFORMATION",
+    canonicalTerm: "non-public information",
+    aliases: [
+      { aliasId: "CS_ALIAS_NON_PUBLIC_INFORMATION_HYPHEN", text: "non-public information", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_NONPUBLIC_INFORMATION_ONEWORD", text: "nonpublic information", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "CONFIDENTIALITY",
+    technicalDefinition: "Information not generally available to the public, often used to frame what confidentiality protects.",
+    plainDefinition: "Information that is not already out in the open.",
+    whyItMatters: "This phrase often marks the outer edge of what counts as confidential, so its breadth sets how much is protected. Whether something is truly non-public also drives the standard exceptions, so read it against them.",
+    inspectNearby: ["confidential information", "generally available to the public", "disclosing party", "strict confidence"],
+    matchPriority: 541,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_DISCLOSING_PARTY",
+    canonicalTerm: "disclosing party",
+    aliases: [
+      { aliasId: "CS_ALIAS_DISCLOSING_PARTY_BASE", text: "disclosing party", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "CONFIDENTIALITY",
+    technicalDefinition: "The party that shares confidential information under a confidentiality clause.",
+    plainDefinition: "The side handing over the secret information.",
+    whyItMatters: "Confidentiality duties are written in terms of this role, so knowing which side you are decides which protections and burdens fall on you. In a one-way arrangement, being the disclosing party is very different from being the receiving one.",
+    inspectNearby: ["receiving party", "confidential information", "non-public information", "need to know"],
+    matchPriority: 542,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_RECEIVING_PARTY",
+    canonicalTerm: "receiving party",
+    aliases: [
+      { aliasId: "CS_ALIAS_RECEIVING_PARTY_BASE", text: "receiving party", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "CONFIDENTIALITY",
+    technicalDefinition: "The party that receives confidential information and must protect it under the clause.",
+    plainDefinition: "The side that gets the secret information and has to guard it.",
+    whyItMatters: "Most of the real obligations, such as safeguarding, limited use, and return or destruction, land on this role. If you are the receiving party, these are the duties that bind you, so read them closely.",
+    inspectNearby: ["disclosing party", "reasonable care", "need to know", "strict confidence"],
+    matchPriority: 543,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_GENERALLY_AVAILABLE_TO_THE_PUBLIC",
+    canonicalTerm: "generally available to the public",
+    aliases: [
+      { aliasId: "CS_ALIAS_GENERALLY_AVAILABLE_TO_THE_PUBLIC_BASE", text: "generally available to the public", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "CONFIDENTIALITY",
+    technicalDefinition: "A phrase describing information already public, commonly used in a confidentiality exception.",
+    plainDefinition: "Already out there for anyone to find.",
+    whyItMatters: "This is one of the standard exceptions that lets a recipient off the hook for information that is already public. How it is worded, and who has to prove it, decides how easily the exception applies.",
+    inspectNearby: ["confidential information", "non-public information", "independently developed", "exceptions"],
+    matchPriority: 544,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_INDEPENDENTLY_DEVELOPED",
+    canonicalTerm: "independently developed",
+    aliases: [
+      { aliasId: "CS_ALIAS_INDEPENDENTLY_DEVELOPED_INVERTED", text: "developed independently", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_INDEPENDENTLY_DEVELOPED_BASE", text: "independently developed", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "CONFIDENTIALITY",
+    technicalDefinition: "A phrase describing material a party created on its own, commonly used in a confidentiality exception.",
+    plainDefinition: "Built on your own, without using the other side's secrets.",
+    whyItMatters: "This exception protects work you create without relying on the other side's confidential information. Whether it requires proof of independent creation, such as written records, decides how usable the exception is.",
+    inspectNearby: ["generally available to the public", "confidential information", "exceptions", "residual knowledge"],
+    matchPriority: 545,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_STRICT_CONFIDENCE",
+    canonicalTerm: "strict confidence",
+    aliases: [
+      { aliasId: "CS_ALIAS_STRICT_CONFIDENCE_BASE", text: "strict confidence", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "CONFIDENTIALITY",
+    technicalDefinition: "A heightened standard requiring information to be held closely and shared only as permitted.",
+    plainDefinition: "Keep it tightly under wraps.",
+    whyItMatters: "The phrase signals a stronger duty than ordinary care, but the real protection depends on the concrete rules around it. Look for who may see the information and what safeguards back the promise, since strict on its own is just a label.",
+    inspectNearby: ["reasonable care", "need to know", "receiving party", "confidential information"],
+    matchPriority: 546,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_REASONABLE_CARE",
+    canonicalTerm: "reasonable care",
+    aliases: [
+      { aliasId: "CS_ALIAS_REASONABLE_CARE_BASE", text: "reasonable care", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "CONFIDENTIALITY",
+    technicalDefinition: "A protection standard requiring an ordinary reasonable level of care, often measured against how a party protects its own similar information.",
+    plainDefinition: "Guard it about as well as a careful company would, or as well as you guard your own.",
+    whyItMatters: "This is the usual yardstick for how hard a recipient must protect confidential information. When it is pegged to how you protect your own data, your own habits can quietly raise or lower the bar.",
+    inspectNearby: ["strict confidence", "receiving party", "technical safeguards", "need to know"],
+    matchPriority: 547,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_NEED_TO_KNOW",
+    canonicalTerm: "need to know",
+    aliases: [
+      { aliasId: "CS_ALIAS_NEED_TO_KNOW_BASE", text: "need to know", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "CONFIDENTIALITY",
+    technicalDefinition: "A limit restricting access to people who require the information for a legitimate purpose.",
+    plainDefinition: "Only people who actually need it for the job get to see it.",
+    whyItMatters: "This limit controls how far confidential information may spread inside a company, including to affiliates and contractors. Check who qualifies and whether they must be bound by matching confidentiality terms.",
+    inspectNearby: ["receiving party", "role-based access controls", "affiliates", "reasonable care"],
+    matchPriority: 548,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_SUBPOENA",
+    canonicalTerm: "subpoena",
+    aliases: [
+      { aliasId: "CS_ALIAS_SUBPOENA_BASE", text: "subpoena", matchMode: "BOUNDARY_TERM" },
+      { aliasId: "CS_ALIAS_SUBPOENAS_PLURAL", text: "subpoenas", matchMode: "BOUNDARY_TERM" },
+    ],
+    category: "CONFIDENTIALITY",
+    technicalDefinition: "A legal command to produce information or testimony, often addressed in a compelled-disclosure exception.",
+    plainDefinition: "A legal order forcing you to hand over information.",
+    whyItMatters: "Confidentiality clauses usually allow disclosure under a subpoena, but often only with conditions. Look for whether you must give notice to the other side first and cooperate in seeking a protective order.",
+    inspectNearby: ["protective order", "compelled disclosure", "confidential information", "prior written notice"],
+    matchPriority: 549,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_PROTECTIVE_ORDER",
+    canonicalTerm: "protective order",
+    aliases: [
+      { aliasId: "CS_ALIAS_PROTECTIVE_ORDER_BASE", text: "protective order", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_PROTECTIVE_ORDERS_PLURAL", text: "protective orders", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "CONFIDENTIALITY",
+    technicalDefinition: "A court order limiting how disclosed information may be used or seen, often sought before compelled disclosure.",
+    plainDefinition: "A court order that keeps forced-over information from spreading further.",
+    whyItMatters: "This is the safety valve when a subpoena forces disclosure: it keeps confidential information contained even once handed over. Check whether the clause requires the disclosing side to try for one, and who bears the effort.",
+    inspectNearby: ["subpoena", "compelled disclosure", "reasonable cooperation", "confidential information"],
+    matchPriority: 550,
+    enabled: true,
+    version: "1.0.0",
+  },
+];

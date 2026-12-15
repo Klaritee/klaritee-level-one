@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Klaritee</title>
+    <style>
+:root {
+  color-scheme: light;
+  font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --ink: #171513;
+  --muted: #6f6a64;
+  --paper: #f7f4ee;
+  --card: #ffffff;
+  --line: rgba(17, 16, 15, 0.08);
+  --soft: #f1eee8;
+  --blue: #dff3ff;
+  --danger-bg: #fff1f2;
+  --danger-text: #9f1239;
+  --warn-bg: #fff7ed;
+  --warn-text: #9a3412;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body { min-width: 300px; }
+
+button { font: inherit; }
+
+.panel {
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.brand-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: #111111;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.text-button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.screen {
+  padding: 20px 16px 24px;
+}
+
+.screen[hidden] { display: none !important; }
+
+.intro {
+  margin: 6px 0 20px;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.intro p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.primary-button {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 8px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+.primary-button {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.secondary-button {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.loading-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(17, 16, 15, 0.14);
+  border-top-color: var(--ink);
+  border-radius: 999px;
+  animation: spin .7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-box,
+.warning-box {
+  border-radius: 8px;
+  padding: 11px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.error-box {
+  margin-bottom: 12px;
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.warning-box {
+  margin: 0 0 12px;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.results-screen {
+  padding-top: 14px;
+}
+
+.results-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 2px 14px;
+}
+
+.eyebrow {
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .11em;
+}
+
+.result-count {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.result-count strong {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.result-count span {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.terms-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.term-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 6px;
+  align-items: start;
+}
+
+.term-number {
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.term-card {
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid rgba(17, 16, 15, 0.055);
+  box-shadow:
+    0 1px 2px rgba(17,16,15,.025),
+    0 5px 15px rgba(17,16,15,.05);
+}
+
+.term-card.expanded {
+  box-shadow:
+    0 0 0 1px rgba(23,21,19,.88),
+    0 8px 22px rgba(17,16,15,.07);
+}
+
+.term-toggle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  padding: 12px 13px;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.term-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.term-count {
+  min-width: 24px;
+  border-radius: 999px;
+  padding: 3px 7px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+.chevron {
+  width: 16px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+  transform: rotate(0deg);
+  transition: transform 120ms ease;
+}
+
+.term-card.expanded .chevron {
+  transform: rotate(90deg);
+}
+
+.term-details {
+  display: none;
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--line);
+}
+
+.term-card.expanded .term-details {
+  display: block;
+}
+
+.term-section {
+  margin-top: 14px;
+}
+
+.term-section h3 {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.term-section p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.occurrence-nav {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.occurrence-nav button {
+  min-height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  padding: 0 9px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.occurrence-nav button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.occurrence-position {
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (max-width: 340px) {
+  .screen { padding-left: 12px; padding-right: 12px; }
+  .brand-bar { padding-left: 14px; padding-right: 14px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <main class="panel">
+      <header class="brand-bar">
+        <div class="brand">Klaritee</div>
+        <button id="newRunButton" class="text-button" type="button" hidden>New Run</button>
+      </header>
+
+      <section id="readyView" class="screen">
+        <div class="intro">
+          <h1>Contract review</h1>
+          <p>Run the contract on this page.</p>
+        </div>
+        <button id="reviewButton" class="primary-button" type="button">
+          Run Contract
+        </button>
+      </section>
+
+      <section id="loadingView" class="screen" hidden>
+        <div class="loading-row">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Running contract…</span>
+        </div>
+      </section>
+
+      <section id="errorView" class="screen" hidden>
+        <div id="errorMessage" class="error-box"></div>
+        <button id="retryButton" class="primary-button" type="button">
+          Try Again
+        </button>
+      </section>
+
+      <section id="resultsView" class="screen results-screen" hidden>
+        <div class="results-header">
+          <div>
+            <div class="result-count">
+              <strong id="uniqueCount">0</strong>
+              <span>Terms</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="mappingWarning" class="warning-box" hidden></div>
+
+        <ol id="termsList" class="terms-list"></ol>
+      </section>
+    </main>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,232 @@
+.spotted {
+  padding: 24px;
+  font-family: var(--focus-ui-font);
+  color: #171513;
+}
+
+/* Overview: three figures beside the most frequent terms */
+
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 24px;
+  padding: 26px 28px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(17, 16, 15, 0.04), 0 12px 32px rgba(17, 16, 15, 0.07);
+}
+
+.figures {
+  margin: 0;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.figures div {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ece6dc;
+}
+
+.figures div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.figures dt {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8b837a;
+}
+
+.figures dd {
+  margin: 4px 0 0;
+  font-size: 34px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.heading {
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8b837a;
+}
+
+.frequentList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.frequentList li {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) 3rem;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.frequentTerm {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frequentBar,
+.shareBar {
+  position: relative;
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: #f1ece3;
+  overflow: hidden;
+}
+
+.frequentBar i,
+.shareBar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 3px;
+  background: #171513;
+}
+
+.frequentCount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #6f6a64;
+}
+
+/* Areas: each category as a section of a reading index */
+
+.areasHeading {
+  margin: 34px 4px 14px;
+}
+
+.areas {
+  columns: 2 26rem;
+  column-gap: 20px;
+}
+
+.area {
+  break-inside: avoid;
+  margin: 0 0 20px;
+  padding: 22px 24px 20px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(17, 16, 15, 0.04), 0 8px 22px rgba(17, 16, 15, 0.05);
+}
+
+.areaHead h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.areaHead p {
+  margin: 4px 0 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: #6f6a64;
+}
+
+.share {
+  font-weight: 600;
+  color: #171513;
+  font-variant-numeric: tabular-nums;
+}
+
+.shareBar {
+  height: 3px;
+}
+
+.index {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Each term wraps as one unit, so a line breaks only between terms. */
+.index li {
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.index li:not(:last-child)::after {
+  content: "·";
+  margin-left: 8px;
+  color: #c9c0b2;
+}
+
+.indexCount {
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8b837a;
+  font-variant-numeric: tabular-nums;
+  vertical-align: 1px;
+}
+
+.empty {
+  padding: 2rem 1.5rem;
+  font-family: var(--focus-ui-font);
+  font-size: 14px;
+  color: #6f6a64;
+}
+
+@media (max-width: 900px) {
+  .spotted {
+    padding: 12px;
+  }
+
+  .overview {
+    grid-template-columns: 1fr;
+    padding: 22px 20px;
+  }
+
+  .figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .figures div {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .figures dt {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .figures dd {
+    font-size: 26px;
+  }
+
+  .frequentList li {
+    grid-template-columns: minmax(0, 1fr) 4.5rem 2.5rem;
+    gap: 10px;
+  }
+
+  .areas {
+    columns: 1;
+  }
+
+  .area {
+    padding: 20px 18px 18px;
+  }
+}

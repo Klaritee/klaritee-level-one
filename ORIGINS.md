@@ -7,6 +7,7 @@ This repository was assembled from exact historical Klaritee source snapshots on
 | Checkpoint V0 | `Klaritee/Klaritee-UI` | `1e58bfff7a50646874369bd544164651cf9c2474` |
 | Verify Reference and Contracts Reference | `Klaritee/klaritee-verify` | `1ca90624d67c6bd5fa0f8267aa2807735bcc11d6` |
 | Legal Knowledge Base Reference | `Klaritee/legal-Knowledge-base` | `f1fdc3200531d2cb7373347142bba3662feb06c1` |
+| Klaritee Focus | `Klaritee/klaritee-focus` | `6fccea60e6a03a55b4ad29b9a0fd3376f94de14c` |
 
 Release-specific changes are intentionally narrow:
 
@@ -26,3 +27,23 @@ Release-specific changes are intentionally narrow:
 - omitted five files without behavior: the empty root `.gitkeep` and `noop`, the two empty `internalBaselines` placeholders, and the `atticus-governing-law-smoke` workflow, whose smoke test runs in the Level One CI job.
 
 The underlying detector and scoring implementations otherwise retain their historical behavior.
+
+## Klaritee Focus
+
+Klaritee Focus was added on December 15, 2026, as files without its Git history. The Crane & Shoree
+engine (`src/craneShoree`, 79 files) is byte-identical to the source commit. Release changes:
+
+- licensed `apps/focus` under AGPL-3.0;
+- removed billing, pricing, Stripe, usage metering, and document fingerprinting, with their routes, settings panels, and migrations 001–007;
+- removed the marketing website, the Replication Edition, the litigation engine, the Data Policy and Feedback pages, the Founding Firm application form, and the user-guide PDF, which carried pricing and personal metadata;
+- removed the packages `@vercel/analytics`, `stripe`, `katex`, `@types/katex`, `mermaid`, `playwright-core`, `class-variance-authority`, `clsx`, `tailwind-merge`, `zod`, `ts-node`, and `tsconfig-paths`, an unused seal component, and unused fonts and images;
+- declared `server-only`, which the sign-in module imports, and moved `@electric-sql/pglite` from development to runtime dependencies;
+- opened the release directly into the contract workspace;
+- made sign-in optional: with no Clerk keys, Focus runs as one local user with no sign-in;
+- stored API keys in a built-in PGlite database when `DATABASE_URL` is not set, applying migration 008 on first use;
+- built the Chrome extension download and the Word add-in manifest on request for the server's own address, replacing the production address and the production add-in ID;
+- removed the usage display from the Chrome extension;
+- moved the development and production server to port 3002;
+- required Node.js 24, whose `Promise.try` the PDF reader needs;
+- added local-mode, built-in-database, extension, and Word-manifest tests, and a repeated-run byte-identity test for the API;
+- replaced the README and added SETUP.md.

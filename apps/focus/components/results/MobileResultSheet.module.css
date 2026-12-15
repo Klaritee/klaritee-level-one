@@ -1,0 +1,194 @@
+/* Mobile-only bottom sheet + fixed term navigation.
+
+   Rendered through a portal into document.body by MobileResultSheet.tsx, so these
+   class names never depend on a result component's own scroll containers,
+   transforms, or stacking contexts. The host mounts these only at the mobile
+   breakpoint; the min-width guard at the bottom is a second line of defense so
+   nothing renders or affects layout at desktop widths.
+
+   Colors, radii, shadows and type come from the current Focus surfaces in
+   ContractResults.module.css (ink #171513, muted #6f6a64, body #3b3733, cream
+   #f7f4ee, rgba(17,16,15,...) borders and shadows) so the sheet reads as the
+   same material as the panels and term cards behind it.
+
+   z-index values are scaled to this app rather than copied from elsewhere. The
+   highest z-index anywhere else in Focus is 50 (the sidebar reopen button in
+   FocusDashboard), with the sidebar drawer at 40 and its backdrop at 30. The
+   sheet and its backdrop sit above all of them; the fixed nav sits below them,
+   for the reason noted on .fixedNav. */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: rgba(17, 16, 15, 0.45);
+  animation: sheetFade 200ms ease;
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 201; /* above its own backdrop */
+  display: flex;
+  flex-direction: column;
+  max-height: 72dvh;
+  /* The portal target is document.body, so the app's own font stack is not
+     guaranteed to reach here through a styled ancestor. Declared on the container
+     so the title, position, section headings, and all body copy passed in through
+     children inherit it; without it Safari falls back to a serif. */
+  font-family: var(--focus-ui-font);
+  background: #fff;
+  /* Matches the 14px panel radius used by the recognized/contract surfaces. */
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -18px 44px rgba(17, 16, 15, 0.16);
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+  animation: sheetSlideUp 200ms ease;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 14px 12px;
+  background: #fff;
+  border-bottom: 1px solid rgba(17, 16, 15, 0.06);
+  border-radius: 14px 14px 0 0;
+}
+
+.headerText {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: #171513;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.position {
+  display: block;
+  margin-top: 2px;
+  color: #6f6a64;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.iconButton {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(17, 16, 15, 0.13);
+  border-radius: 999px;
+  background: #fff;
+  color: #171513;
+  /* Buttons do not inherit font-family from their ancestors by default. */
+  font-family: inherit;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+
+.iconButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.iconButton:focus-visible {
+  outline: 2px solid #171513;
+  outline-offset: 2px;
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 16px 16px;
+}
+
+/* Persistent, always-visible previous/next control that stays put while the
+   analyzed document scrolls. Top-right, clear of the sidebar reopen button which
+   sits at top-left. */
+.fixedNav {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 12px);
+  right: 12px;
+  /* Above the result panels (which set no z-index) but deliberately BELOW the
+     mobile sidebar backdrop (30) and drawer (40), so an open sidebar dims and
+     covers this control instead of it floating over the drawer. */
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  /* A separate portal element — it cannot inherit from .sheet. */
+  font-family: var(--focus-ui-font);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(17, 16, 15, 0.1);
+  box-shadow: 0 8px 22px rgba(17, 16, 15, 0.14);
+}
+
+.fixedNavPosition {
+  min-width: 4.25rem;
+  padding: 0 2px;
+  text-align: center;
+  color: #171513;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes sheetFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .backdrop {
+    animation: none;
+  }
+}
+
+/* Defense in depth: never render at desktop widths above the shared mobile
+   breakpoint, even if a host ever mounts these. */
+@media (min-width: 901px) {
+  .backdrop,
+  .sheet,
+  .fixedNav {
+    display: none !important;
+  }
+}

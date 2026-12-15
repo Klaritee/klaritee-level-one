@@ -1,0 +1,241 @@
+// Crane & Shoree: foundational general term batch (batch1).
+//
+// This is DATA, not code. Each term is a registry entry; no per-term function
+// or regex module exists. Recognition applies the same deterministic matcher
+// (matching/matchTerms.ts) to every entry.
+//
+// SCOPE: foundational, contract-family-neutral vocabulary only. Genre-specific
+// vocabulary (e.g. M&A) lives in its own batch file (see entries/mnaTerms.ts);
+// additional approved phrases live in the phraseBatch2*.ts files. Purely
+// editorial candidates that are NOT active registry entries live in
+// terms/TERMS_TO_CONSIDER.md and are never imported.
+//
+// Editorial copy speaks directly to the person reading the contract: what the
+// language sounds like, what it may really mean, what it can leave undefined,
+// what that means for them, and what to ask for. It is neutral about final
+// legal conclusions: it never assigns severity, declares a clause
+// unenforceable, or claims a substantive detector fired.
+
+import type { ContractTermEntry } from "../types";
+
+export const batch1Entries: readonly ContractTermEntry[] = [
+  {
+    termId: "CS_TERM_ENTIRE_AGREEMENT",
+    canonicalTerm: "entire agreement",
+    aliases: [
+      { aliasId: "CS_ALIAS_ENTIRE_AGREEMENT_BASE", text: "entire agreement", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "BOILERPLATE_AND_INTERPRETATION",
+    technicalDefinition: "An integration clause stating that the written contract replaces prior statements, promises, negotiations, or understandings about the deal.",
+    plainDefinition: "That promise from the sales call may feel real to you. This clause may treat it as though it never happened.",
+    whyItMatters: "You may sign because someone promised a feature, delivery date, discount, or support level. If that promise never made it into the contract, the entire-agreement clause may leave you holding a memory instead of an enforceable commitment.",
+    inspectNearby: ["order form", "statement of work", "sales proposal", "written representations", "document precedence", "amendments"],
+    matchPriority: 50,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_EFFECTIVE_DATE",
+    canonicalTerm: "effective date",
+    aliases: [
+      { aliasId: "CS_ALIAS_EFFECTIVE_DATE_BASE", text: "effective date", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "CONTRACT_BASICS",
+    technicalDefinition: "The date the contract's rights and obligations begin, which can differ from the date it was signed.",
+    plainDefinition: "The day the clock actually starts: not always the day you signed.",
+    whyItMatters: "Renewal windows, deadlines, and how long you are committed are usually counted from this date. Get it wrong by a month and you can miss the one window that lets you leave. Confirm it is the date you think it is.",
+    inspectNearby: ["automatic renewal", "initial term", "notice deadlines", "the signature date"],
+    matchPriority: 26,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_MATERIAL_BREACH",
+    canonicalTerm: "material breach",
+    aliases: [
+      { aliasId: "CS_ALIAS_MATERIAL_BREACH_ADVERB", text: "materially breach", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_MATERIAL_BREACH_ADVERB_S", text: "materially breaches", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_MATERIAL_BREACH_BASE", text: "material breach", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_MATERIAL_BREACH_PLURAL", text: "material breaches", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "DISPUTES_AND_REMEDIES",
+    technicalDefinition: "A breach serious enough to defeat the essential purpose of the contract, as opposed to a minor or technical slip.",
+    plainDefinition: "The kind of broken promise big enough to actually do something about.",
+    whyItMatters: "Your right to walk away or claim damages often turns on this single word. If 'material' is undefined, you may think a failure qualifies while the other side insists it was trivial, and that argument decides whether you are stuck.",
+    inspectNearby: ["cure period", "termination for cause", "what counts as material", "limitation of liability"],
+    matchPriority: 14,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_AUTOMATIC_RENEWAL",
+    canonicalTerm: "automatic renewal",
+    aliases: [
+      { aliasId: "CS_ALIAS_AUTOMATIC_RENEWAL_BASE", text: "automatic renewal", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_AUTOMATIC_RENEWAL_PLURAL", text: "automatic renewals", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_AUTOMATIC_RENEWAL_VERB", text: "automatically renew", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_AUTOMATIC_RENEWAL_VERB_S", text: "automatically renews", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_AUTOMATIC_RENEWAL_VERB_ED", text: "automatically renewed", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_AUTOMATIC_RENEWAL_VERB_INVERTED", text: "renew automatically", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_AUTOMATIC_RENEWAL_VERB_INVERTED_S", text: "renews automatically", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_AUTOMATIC_RENEWAL_VERB_INVERTED_ED", text: "renewed automatically", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_AUTOMATIC_RENEWAL_HYPHEN_VERB", text: "auto-renew", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_AUTOMATIC_RENEWAL_HYPHEN_NOUN", text: "auto-renewal", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_AUTOMATIC_RENEWAL_AUTO", text: "auto renewal", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "TERM_AND_RENEWAL",
+    technicalDefinition: "A provision under which the term extends for successive periods unless a party gives notice of non-renewal in time.",
+    plainDefinition: "The contract re-signs you unless you remember to say no, on their schedule.",
+    whyItMatters: "Forget the notice window (often 30, 60, or 90 days before the end) and you can be locked in for another full term at a price you did not get to revisit. Put that deadline on a calendar the day you sign.",
+    inspectNearby: ["notice of non-renewal", "how many days notice", "renewal term", "then-current pricing"],
+    matchPriority: 16,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_COMMERCIALLY_REASONABLE_EFFORTS",
+    canonicalTerm: "commercially reasonable efforts",
+    aliases: [
+      { aliasId: "CS_ALIAS_CRE_BASE", text: "commercially reasonable efforts", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_CRE_SINGULAR", text: "commercially reasonable effort", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "PERFORMANCE_STANDARDS",
+    technicalDefinition: "A flexible performance standard requiring a party to take commercially reasonable action, without necessarily identifying the exact work, resources, deadlines, or result required.",
+    plainDefinition: "This sounds like a commitment, but it may not require any specific action.",
+    whyItMatters: "You may expect urgency, staffing, and real follow-through. They may send two emails, wait three weeks, and insist they tried. That is a rotten disagreement to discover after the deadline has already passed.",
+    inspectNearby: ["specific steps", "named responsibilities", "deadlines", "measurable milestones", "remedies", "termination rights"],
+    matchPriority: 12,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_SOLE_DISCRETION",
+    canonicalTerm: "sole discretion",
+    aliases: [
+      { aliasId: "CS_ALIAS_SOLE_DISCRETION_BASE", text: "sole discretion", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "DUTIES_AND_PERMISSIONS",
+    technicalDefinition: "Language giving one party unilateral authority to decide a matter, often without any obligation to be reasonable.",
+    plainDefinition: "One side gets to decide, alone, and does not have to justify it.",
+    whyItMatters: "Wherever 'sole discretion' appears, one party holds the steering wheel and you are along for the ride: on pricing, features, approvals, or termination. Notice which decisions it governs, because those are the ones you cannot count on.",
+    inspectNearby: ["what the discretion covers", "commercially reasonable efforts", "any reasonableness limit", "your approval rights"],
+    matchPriority: 24,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_INDEMNIFY",
+    canonicalTerm: "indemnify",
+    aliases: [
+      { aliasId: "CS_ALIAS_INDEMNIFY_BASE", text: "indemnify", matchMode: "BOUNDARY_TERM" },
+      { aliasId: "CS_ALIAS_INDEMNIFY_INDEMNIFIES", text: "indemnifies", matchMode: "BOUNDARY_TERM" },
+      { aliasId: "CS_ALIAS_INDEMNIFY_INDEMNIFIED", text: "indemnified", matchMode: "BOUNDARY_TERM" },
+      { aliasId: "CS_ALIAS_INDEMNIFY_INDEMNIFYING", text: "indemnifying", matchMode: "BOUNDARY_TERM" },
+      { aliasId: "CS_ALIAS_INDEMNIFY_INDEMNIFICATION", text: "indemnification", matchMode: "BOUNDARY_TERM" },
+      { aliasId: "CS_ALIAS_INDEMNIFY_INDEMNITY", text: "indemnity", matchMode: "BOUNDARY_TERM" },
+    ],
+    category: "INDEMNIFICATION",
+    technicalDefinition: "A promise by one party to cover another's specified losses or claims, and sometimes to defend against them.",
+    plainDefinition: "A promise to pay for someone else's problem: the question is which way it points.",
+    whyItMatters: "If you are the one indemnifying, you may be signing up to cover legal claims, damages, and defense costs that dwarf the value of the deal. The word is short; the exposure behind it may not be. Trace who owes whom, and how far it reaches.",
+    inspectNearby: ["hold harmless", "duty to defend", "limitation of liability", "cap on indemnity", "third-party claims"],
+    matchPriority: 40,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_HOLD_HARMLESS",
+    canonicalTerm: "hold harmless",
+    aliases: [
+      { aliasId: "CS_ALIAS_HOLD_HARMLESS_BASE", text: "hold harmless", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_HOLD_HARMLESS_HELD", text: "held harmless", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_HOLD_HARMLESS_HOLDS", text: "holds harmless", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "INDEMNIFICATION",
+    technicalDefinition: "Language by which one party agrees not to hold another responsible for specified losses, usually traveling alongside an indemnity.",
+    plainDefinition: "You agree not to blame them: even when it turns out to be their fault.",
+    whyItMatters: "Hold-harmless language quietly moves risk off one party and onto the other. If it runs against you, a loss you did not cause can become a loss you cannot pursue. Read which direction it flows before you accept it.",
+    inspectNearby: ["indemnify", "limitation of liability", "which losses are covered", "is it mutual"],
+    matchPriority: 18,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_LIMITATION_OF_LIABILITY",
+    canonicalTerm: "limitation of liability",
+    aliases: [
+      { aliasId: "CS_ALIAS_LOL_BASE", text: "limitation of liability", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_LOL_PLURAL", text: "limitations of liability", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "LIABILITY_CAPS_AND_RISK_ALLOCATION",
+    technicalDefinition: "A provision that caps or excludes the types or amount of damages a party can be required to pay.",
+    plainDefinition: "The ceiling on what they will ever owe you: often lower than you would guess.",
+    whyItMatters: "When a failure costs you a fortune and the cap is 'fees paid in the last three months,' this clause is why your recovery is a rounding error. Find the cap, find the carve-outs, and measure both against what could actually go wrong.",
+    inspectNearby: ["the cap amount", "consequential damages exclusion", "carve-outs to the cap", "liability supercap"],
+    matchPriority: 10,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_GOVERNING_LAW",
+    canonicalTerm: "governing law",
+    aliases: [
+      { aliasId: "CS_ALIAS_GOVERNING_LAW_BASE", text: "governing law", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "BOILERPLATE_AND_INTERPRETATION",
+    technicalDefinition: "A clause choosing which jurisdiction's law governs how the contract is read and enforced.",
+    plainDefinition: "Whose rulebook gets used when there is a fight: usually picked to suit them.",
+    whyItMatters: "The same words can be enforced very differently depending on the law chosen. Paired with a distant forum, an unfamiliar governing law can make a dispute costly and uncertain before you even reach the merits.",
+    inspectNearby: ["forum selection clause", "exclusive jurisdiction", "which state or country", "how it pairs with the venue"],
+    matchPriority: 22,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_ASSIGNMENT",
+    canonicalTerm: "assignment",
+    aliases: [
+      { aliasId: "CS_ALIAS_ASSIGNMENT_BASE", text: "assignment", matchMode: "BOUNDARY_TERM" },
+      { aliasId: "CS_ALIAS_ASSIGNMENT_PLURAL", text: "assignments", matchMode: "BOUNDARY_TERM" },
+    ],
+    category: "ASSIGNMENT_AND_CONTROL",
+    technicalDefinition: "The transfer of contractual rights or obligations to another party, frequently limited by consent requirements.",
+    plainDefinition: "Whether the deal (and who you actually deal with) can be handed to someone else.",
+    whyItMatters: "You chose to do business with this party, not whoever they might transfer the contract to. If they can assign freely but you cannot, you could wake up bound to a stranger while your own flexibility is locked down. Check whether consent is required, and for whom.",
+    inspectNearby: ["consent to assign", "change in control", "is the right mutual", "assignment to affiliates"],
+    matchPriority: 44,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_SEVERABILITY",
+    canonicalTerm: "severability",
+    aliases: [
+      { aliasId: "CS_ALIAS_SEVERABILITY_BASE", text: "severability", matchMode: "BOUNDARY_TERM" },
+      { aliasId: "CS_ALIAS_SEVERABILITY_SEVERABLE", text: "severable", matchMode: "BOUNDARY_TERM" },
+    ],
+    category: "BOILERPLATE_AND_INTERPRETATION",
+    technicalDefinition: "A clause providing that if one provision is found invalid, the rest of the contract stays in force.",
+    plainDefinition: "If a court strikes one part, the rest keeps running as if nothing happened.",
+    whyItMatters: "This is usually quiet housekeeping, but it has an edge: even if a one-sided clause you disliked gets struck down, everything else still binds you. Do not assume one bad provision unravels the whole deal: this clause is designed to prevent exactly that.",
+    inspectNearby: ["governing law", "which clauses could fail", "reformation language", "the rest of the boilerplate"],
+    matchPriority: 46,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_FORCE_MAJEURE",
+    canonicalTerm: "force majeure",
+    aliases: [
+      { aliasId: "CS_ALIAS_FORCE_MAJEURE_BASE", text: "force majeure", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "BOILERPLATE_AND_INTERPRETATION",
+    technicalDefinition: "A clause excusing or suspending performance when specified events beyond a party's control get in the way.",
+    plainDefinition: "The 'not our fault, so we're off the hook' clause: for the events it happens to list.",
+    whyItMatters: "When disaster strikes, whether anyone is excused depends entirely on what this clause lists and how broadly it is written. If it covers their non-performance but not your right to a refund or exit, the pain of the pause may land on you.",
+    inspectNearby: ["the listed events", "what happens to payments", "termination if it drags on", "notice requirements"],
+    matchPriority: 20,
+    enabled: true,
+    version: "1.0.0",
+  },
+];

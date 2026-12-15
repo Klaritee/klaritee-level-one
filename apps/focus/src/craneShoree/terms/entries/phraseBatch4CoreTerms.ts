@@ -1,0 +1,137 @@
+// Crane & Shoree - phrase batch 4: core cap and limitation terms.
+//
+// DATA, not code. Neutral vocabulary recognized by the shared matcher. The
+// approved bare term "limit" was too noisy as an ordinary-English single word
+// and was replaced with reserve candidate "entire relationship". No em dashes.
+
+import type { ContractTermEntry } from "../types";
+
+export const phraseBatch4CoreTerms: readonly ContractTermEntry[] = [
+  {
+    termId: "CS_TERM_CARVE_OUT",
+    canonicalTerm: "carve-out",
+    aliases: [
+      { aliasId: "CS_ALIAS_CARVE_OUT_HYPHENATED", text: "carve-out", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_CARVE_OUT_ONEWORD", text: "carveout", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_CARVE_OUTS_HYPHENATED", text: "carve-outs", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_CARVE_OUTS_ONEWORD", text: "carveouts", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "LIABILITY_CAPS_AND_RISK_ALLOCATION",
+    technicalDefinition: "An exception removing a claim, loss, or obligation from a general contractual rule.",
+    plainDefinition: "This takes something out of the normal rule, but it does not tell you where it lands next.",
+    whyItMatters: "A carved-out claim may become fully uncapped, subject to a higher cap, or governed by another clause entirely. The label is not the answer. The destination is.",
+    inspectNearby: ["standard cap", "super cap", "uncapped liability", "indemnification", "damages exclusion"],
+    matchPriority: 388,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_DISCLAIMER",
+    canonicalTerm: "disclaimer",
+    aliases: [
+      { aliasId: "CS_ALIAS_DISCLAIMER_BASE", text: "disclaimer", matchMode: "BOUNDARY_TERM" },
+      { aliasId: "CS_ALIAS_DISCLAIMERS_PLURAL", text: "disclaimers", matchMode: "BOUNDARY_TERM" },
+    ],
+    category: "LIABILITY_CAPS_AND_RISK_ALLOCATION",
+    technicalDefinition: "A statement refusing responsibility for something, such as a warranty or a category of damages.",
+    plainDefinition: "A line where they announce, up front, what they will not stand behind.",
+    whyItMatters: "A disclaimer removes a promise or a responsibility before any dispute begins. Whether it disclaims warranties, consequential damages, or accuracy, it shifts that risk to you. Read what each disclaimer refuses, because it marks the edges of what you can rely on.",
+    inspectNearby: ["disclaimer of consequential damages", "as is", "express or implied warranties", "exclusion"],
+    matchPriority: 390,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_CEILING",
+    canonicalTerm: "ceiling",
+    aliases: [
+      { aliasId: "CS_ALIAS_CEILING_BASE", text: "ceiling", matchMode: "BOUNDARY_TERM" },
+    ],
+    category: "LIABILITY_CAPS_AND_RISK_ALLOCATION",
+    technicalDefinition: "An upper limit on an amount, another word for a cap on liability or recovery.",
+    plainDefinition: "The top number, the most that can be owed or recovered.",
+    whyItMatters: "A ceiling is only as useful as its height. A low ceiling on liability can leave a large loss badly under-covered, while a high one may barely bind at all. When you see a ceiling, compare the number to the harm it is meant to cover.",
+    inspectNearby: ["liability cap", "standard cap", "super cap", "uncapped liability"],
+    matchPriority: 391,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_BUCKET",
+    canonicalTerm: "bucket",
+    aliases: [
+      { aliasId: "CS_ALIAS_BUCKET_BASE", text: "bucket", matchMode: "BOUNDARY_TERM" },
+      { aliasId: "CS_ALIAS_BUCKETS_PLURAL", text: "buckets", matchMode: "BOUNDARY_TERM" },
+    ],
+    category: "LIABILITY_CAPS_AND_RISK_ALLOCATION",
+    technicalDefinition: "A grouping of claims that share the same liability treatment, such as a standard-cap or uncapped bucket.",
+    plainDefinition: "A pile the contract sorts claims into, and each pile has its own ceiling.",
+    whyItMatters: "Liability clauses often sort claims into buckets with very different ceilings. Which bucket your claim falls into decides what it is worth. When you read a cap structure, figure out the buckets and which one each claim you care about lands in.",
+    inspectNearby: ["standard-cap bucket", "super-cap bucket", "uncapped bucket", "carve-out"],
+    matchPriority: 392,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_SUPERCAP",
+    canonicalTerm: "supercap",
+    aliases: [
+      { aliasId: "CS_ALIAS_SUPERCAP_BASE", text: "supercap", matchMode: "BOUNDARY_TERM" },
+      { aliasId: "CS_ALIAS_SUPER_CAP_SPACED", text: "super cap", matchMode: "EXACT_PHRASE" },
+      { aliasId: "CS_ALIAS_SUPER_CAP_HYPHENATED", text: "super-cap", matchMode: "EXACT_PHRASE" },
+    ],
+    category: "LIABILITY_CAPS_AND_RISK_ALLOCATION",
+    technicalDefinition: "A higher, separate liability ceiling for specified elevated-risk claims, above the standard cap.",
+    plainDefinition: "The bigger ceiling reserved for the scarier claims.",
+    whyItMatters: "A supercap sits between the standard cap and no cap at all. It sounds protective, but the higher number can still fall short of a serious loss. Find which claims get the supercap and what the actual figure is, then measure it against the real risk.",
+    inspectNearby: ["standard cap", "subject to a super cap", "uncapped liability", "insurance-linked super cap"],
+    matchPriority: 393,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_UNCAPPED",
+    canonicalTerm: "uncapped",
+    aliases: [
+      { aliasId: "CS_ALIAS_UNCAPPED_BASE", text: "uncapped", matchMode: "BOUNDARY_TERM" },
+    ],
+    category: "LIABILITY_CAPS_AND_RISK_ALLOCATION",
+    technicalDefinition: "Having no ceiling, so exposure or recovery runs to the full amount at stake.",
+    plainDefinition: "No ceiling at all, so the loss itself is the only limit.",
+    whyItMatters: "Uncapped is the most extreme setting on the liability dial, and it can run for you or against you. When your claims are uncapped, you have full recovery; when theirs are, your exposure is open-ended. Always ask which direction the word points.",
+    inspectNearby: ["uncapped liability", "fully uncapped", "carve-out", "super cap"],
+    matchPriority: 394,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_MUTUALITY",
+    canonicalTerm: "mutuality",
+    aliases: [
+      { aliasId: "CS_ALIAS_MUTUALITY_BASE", text: "mutuality", matchMode: "BOUNDARY_TERM" },
+    ],
+    category: "BOILERPLATE_AND_INTERPRETATION",
+    technicalDefinition: "Whether an obligation or protection runs equally to both parties rather than only one.",
+    plainDefinition: "Whether a term cuts both ways or only theirs.",
+    whyItMatters: "Mutuality is where one-sided deals hide in plain sight. A cap, an indemnity, or a termination right that runs only one way can look standard until you notice it protects only them. For each key term, ask whether it is mutual, and whether mutual is actually balanced for you.",
+    inspectNearby: ["mutual limitation of liability", "is the right reciprocal", "indemnify", "termination rights"],
+    matchPriority: 395,
+    enabled: true,
+    version: "1.0.0",
+  },
+  {
+    termId: "CS_TERM_EXPOSURE",
+    canonicalTerm: "exposure",
+    aliases: [
+      { aliasId: "CS_ALIAS_EXPOSURE_BASE", text: "exposure", matchMode: "BOUNDARY_TERM" },
+    ],
+    category: "LIABILITY_CAPS_AND_RISK_ALLOCATION",
+    technicalDefinition: "The amount a party could be required to pay, shaped by caps, carve-outs, and exclusions.",
+    plainDefinition: "The real number at risk once every limit is taken into account.",
+    whyItMatters: "Exposure is the bottom line of a liability clause: how much you could actually be on the hook for. Caps shrink it, carve-outs and uncapped claims blow it open. Add them up, because the true exposure is often larger or smaller than any single clause suggests.",
+    inspectNearby: ["uncapped liability", "liability cap", "carve-out", "unlimited exposure"],
+    matchPriority: 396,
+    enabled: true,
+    version: "1.0.0",
+  },
+];

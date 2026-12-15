@@ -1,0 +1,381 @@
+.page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 1.5rem;
+  background: #f7f4ee;
+  box-sizing: border-box;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(440px, 38%) minmax(0, 62%);
+  column-gap: 20px;
+  width: 100%;
+  min-width: 0;
+  align-items: start;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(17, 16, 15, 0.025), 0 10px 28px rgba(17, 16, 15, 0.06);
+}
+
+.panelHeading {
+  flex: 0 0 auto;
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid rgba(17, 16, 15, 0.06);
+  color: #6f6a64;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 900px) {
+  .panel[aria-label="Contract"] .panelHeading {
+    background: #ececec;
+  }
+}
+
+.recognizedTools,
+.termNavigation,
+.navButtons {
+  display: inline-flex;
+  align-items: center;
+}
+
+.recognizedTools {
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.termNavigation {
+  gap: 0.25rem;
+}
+
+.navButtons {
+  gap: 0.4rem;
+}
+
+.termNavButton {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #171513;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 1.15rem;
+  line-height: 1;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.termNavButton:disabled,
+.navButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.recognizedCount {
+  color: #6f6a64;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.recognizedList {
+  min-height: 0;
+  height: calc(100dvh - 7rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 0.25rem 18px 1.25rem 16px;
+  margin: 0;
+  list-style: none;
+  background: #f7f4ee;
+}
+
+.termRow {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 6px;
+  align-items: start;
+  min-width: 0;
+}
+
+.termNumber {
+  padding-top: 14px;
+  color: #6f6a64;
+  font-size: 0.82rem;
+  line-height: 1;
+  text-align: right;
+  font-weight: 800;
+}
+
+.termCard {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  border-radius: 10px;
+  background: #fff;
+  padding: 12px 14px 12px 16px;
+  box-shadow: 0 1px 2px rgba(17, 16, 15, 0.025), 0 5px 15px rgba(17, 16, 15, 0.05);
+}
+
+.termCardSelected {
+  box-shadow: 0 0 0 2px rgba(23, 21, 19, 0.9), 0 8px 22px rgba(17, 16, 15, 0.08);
+}
+
+.termCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.termSelectButton {
+  flex: 0 1 auto;
+  min-width: 0;
+  width: auto;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.termName {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #171513;
+  font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.termCategory,
+.termCount {
+  display: block;
+  color: #6f6a64;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.termCategory {
+  margin-top: 0.35rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.termCount {
+  margin-top: 0.3rem;
+  color: #5f5a54;
+  font-weight: 650;
+}
+
+.termControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+}
+
+.checkCircle {
+  margin-left: auto;
+  justify-self: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 999px;
+  border: 1.5px solid #aaa39a;
+  background: #fff;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.checkCircleChecked {
+  background: #171513;
+  border-color: #171513;
+}
+
+.termExpandButton {
+  justify-self: center;
+  width: 16px;
+  height: 1.5rem;
+  border: 0;
+  background: transparent;
+  color: #5f5a54;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.chevron {
+  display: inline-block;
+  font-size: 1.15rem;
+  line-height: 1;
+  transition: transform 140ms ease;
+}
+
+.chevronExpanded {
+  transform: rotate(90deg);
+}
+
+.termDropdown {
+  width: 100%;
+  min-width: 0;
+  margin-top: 18px;
+}
+
+.termDropdown h3 {
+  margin: 18px 0 6px;
+  color: #6f6a64;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.termDropdown p {
+  margin: 0;
+  color: #3b3733;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.termNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.navPosition {
+  color: #6f6a64;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.navButton {
+  border: 1px solid rgba(17, 16, 15, 0.13);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #171513;
+  font-size: 0.74rem;
+  font-weight: 650;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+}
+
+.contractScroll {
+  min-height: 0;
+  height: calc(100dvh - 7rem);
+  overflow: auto;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.documentText {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #202633;
+  font-family: inherit;
+  font-size: 0.94rem;
+  line-height: 1.8;
+}
+
+.termMark,
+.termMarkSelected,
+.selectedEvidence {
+  border-radius: 0.2rem;
+  color: inherit;
+}
+
+.termMark {
+  background: rgba(17, 16, 15, 0.055);
+  box-shadow: inset 0 -0.08rem 0 rgba(17, 16, 15, 0.24);
+}
+
+.termMarkSelected {
+  background: #ffe38a;
+  box-shadow: inset 0 -0.1rem 0 rgba(17, 16, 15, 0.30);
+}
+
+.selectedEvidence {
+  scroll-margin: 8rem;
+  background: #fff0a6;
+  box-shadow: 0 0 0 0.12rem #fff0a6;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 0.75rem;
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+
+  /* Keep the recognized-term list as its own bounded mobile scroller.
+     Definitions open in the viewport-level sheet; the list itself should not
+     turn into one enormous page. */
+  .recognizedList {
+    height: auto;
+    max-height: min(52dvh, 31rem);
+  }
+
+  .contractScroll {
+    height: auto;
+    max-height: 60vh;
+  }
+
+  /* Clear the home indicator on devices with a bottom inset. */
+  .page {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 480px) {
+  .recognizedList {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .termRow {
+    grid-template-columns: 20px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+
+  .termNumber {
+    padding-top: 18px;
+  }
+
+  .termCard {
+    padding: 18px 14px 16px 16px;
+  }
+}

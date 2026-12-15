@@ -1,0 +1,37 @@
+.tabBar {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  border-bottom: 1px solid rgba(17, 16, 15, 0.07);
+  background: #fff;
+  padding: 0 18px;
+  scrollbar-width: none;
+}
+
+.tabBar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab,
+.tabActive {
+  appearance: none;
+  padding: 12px 14px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #6f6a64;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: #171513;
+}
+
+.tabActive {
+  border-bottom-color: #171513;
+  color: #171513;
+  font-weight: 600;
+}

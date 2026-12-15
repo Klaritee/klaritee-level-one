@@ -1,0 +1,1929 @@
+.productLabel {
+margin: 0 0 0.25rem;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.viewToggle {
+display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.viewToggleButton {
+border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  min-height: 2.75rem;
+  background: transparent;
+  color: #0b1430;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.viewToggleButton:focus-visible {
+outline: 2px solid rgba(8, 15, 42, 0.35);
+  outline-offset: 2px;
+}
+
+.viewToggleButtonActive {
+background: #080f2a;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(8, 15, 42, 0.18);
+}
+
+.pretentiousPage {
+display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 1.5rem 2rem 2rem;
+  overflow: hidden;
+  background: #f5f7fb;
+  color: #172033;
+  font-family: var(--focus-ui-font);
+}
+
+.pretentiousHeader {
+flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.15rem;
+  width: min(1480px, 100%);
+  margin: 0 auto 1.25rem;
+}
+
+.pretentiousHeaderTop {
+display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.pretentiousHeadingBlock {
+min-width: 0;
+}
+
+.pretentiousPositionStatement {
+margin: 0;
+  width: 100%;
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: 0 0.5rem;
+  color: #334155;
+  font-size: clamp(1rem, 1.65vw, 1.12rem);
+  font-style: italic;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.pretentiousTitle {
+margin: 0;
+  color: #0b1430;
+  font-family: var(--jargonee-display-font);
+  font-size: clamp(1.65rem, 2.55vw, 2.75rem);
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.pretentiousSubtitle {
+margin: 0.45rem 0 0;
+  max-width: 42rem;
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.pretentiousActions {
+display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pretentiousNewAnalysisButton {
+border: 0;
+  border-radius: 999px;
+  padding: 0.65rem 1.1rem;
+  min-height: 2.75rem;
+  background: #080f2a;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(8, 15, 42, 0.2);
+}
+
+.pretentiousNewAnalysisButton:focus-visible {
+outline: 2px solid rgba(8, 15, 42, 0.35);
+  outline-offset: 2px;
+}
+
+.pretentiousScroll {
+flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  width: min(1480px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.categorySummary {
+background: #fff;
+  border: 0;
+  border-radius: 1rem;
+  padding: 1.5rem 1.6rem 1.35rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.08);
+  box-sizing: border-box;
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.categorySummaryMetrics {
+display: grid;
+  gap: 0.85rem;
+  padding: 1rem 1.05rem;
+  border-radius: 0.85rem;
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.categorySummaryMetricGrid {
+display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 0;
+}
+
+.categorySummaryMetricRow {
+display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.categorySummaryMetricRow dt {
+margin: 0;
+  color: #64748b;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.categorySummaryMetricRow dd {
+margin: 0;
+  color: #0b1430;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.categoryRowList {
+display: grid;
+  gap: 0.75rem;
+}
+
+.categoryRow {
+min-width: 0;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 0.85rem;
+  background: #fff;
+}
+
+.categoryDisclosure {
+min-width: 0;
+}
+
+.categoryRowButton,
+.categoryTermButton {
+width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.95rem 1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.categoryRowButton:focus-visible,
+.categoryTermButton:focus-visible {
+outline: 2px solid rgba(8, 15, 42, 0.35);
+  outline-offset: -2px;
+}
+
+.categoryRowClosedMain,
+.categoryTermClosedMain {
+display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.categoryIdentity {
+display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.categoryLabel {
+color: #0b1430;
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.categoryCode {
+color: #64748b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.categoryRowMetrics {
+display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem 0.85rem;
+  min-width: 0;
+}
+
+.categoryMetricPair {
+display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.categoryMetricLabel {
+color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.categoryMetricValue {
+color: #0b1430;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.categoryChevron {
+flex: 0 0 auto;
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1;
+  transform: rotate(0deg);
+  transition: transform 140ms ease;
+}
+
+.categoryChevronOpen {
+transform: rotate(90deg);
+}
+
+.categoryDisclosureBody {
+padding: 0 1rem 1rem;
+  min-width: 0;
+}
+
+.categoryDescription {
+margin: 0 0 0.85rem;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.categoryEmptyNote {
+margin: 0;
+  color: #64748b;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.categoryTermList {
+display: grid;
+  gap: 0.65rem;
+}
+
+.categoryTermVisibilityControl {
+margin-top: 0.65rem;
+}
+
+.categoryTermVisibilityButton {
+width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.02);
+  color: #334155;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 650;
+  text-align: center;
+  cursor: pointer;
+}
+
+.categoryTermVisibilityButton:focus-visible {
+outline: 2px solid rgba(8, 15, 42, 0.35);
+  outline-offset: 2px;
+}
+
+.categoryTermRow {
+border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.02);
+  min-width: 0;
+}
+
+.categoryTermButton {
+padding: 0.85rem 0.9rem;
+}
+
+.categoryTermName {
+color: #0b1430;
+  font-size: 0.95rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.categoryTermMeta {
+display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.45rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.categoryPill {
+display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  background: rgba(15, 23, 42, 0.06);
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.categoryDetailGrid {
+display: grid;
+  grid-template-columns: minmax(8rem, 0.32fr) minmax(0, 1fr);
+  gap: 0.55rem 0.85rem;
+  margin: 0 0 0.85rem;
+}
+
+.categoryDetailRow {
+display: contents;
+}
+
+.categoryDetailRow dt {
+margin: 0;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.categoryDetailRow dd {
+margin: 0;
+  color: #0b1430;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.categoryDefinitionBlock,
+.categoryAliasBlock {
+display: grid;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+  min-width: 0;
+}
+
+.categoryDefinitionHeading {
+margin: 0.35rem 0 0;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.categoryDefinitionCopy {
+margin: 0;
+  color: #303744;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.categoryAliasList {
+margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.categoryAliasItem {
+display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.45rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.contractOverview {
+background: #fff;
+  border: 0;
+  border-radius: 1rem;
+  padding: 1.5rem 1.6rem 1.35rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.08);
+  box-sizing: border-box;
+  display: grid;
+  gap: 1.35rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pretentiousSectionHeading {
+margin: 0;
+  color: #0b1430;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.pretentiousSectionLead {
+margin: 0;
+  color: #475569;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.pretentiousMetricsGrid {
+display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.pretentiousMetricCard {
+display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.95rem 1rem;
+  border-radius: 0.85rem;
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.pretentiousMetricLabel {
+color: #64748b;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pretentiousMetricValue {
+color: #0b1430;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.pretentiousMetricDescription {
+color: #64748b;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.pretentiousSubsection {
+display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.pretentiousSubheading {
+margin: 0;
+  color: #0b1430;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.pretentiousIdentityGrid {
+display: grid;
+  grid-template-columns: minmax(9rem, 0.34fr) minmax(0, 1fr);
+  gap: 0.65rem 1rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.pretentiousIdentityRow {
+display: contents;
+}
+
+.pretentiousIdentityLabel {
+margin: 0;
+  color: #64748b;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.pretentiousIdentityValue {
+margin: 0;
+  color: #0b1430;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.pretentiousHashList {
+display: grid;
+  gap: 0.75rem;
+}
+
+.pretentiousHashRow {
+display: grid;
+  grid-template-columns: minmax(8rem, 0.28fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.65rem 0.85rem;
+  min-width: 0;
+}
+
+.pretentiousHashLabel {
+color: #64748b;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.pretentiousHashValue {
+display: block;
+  min-width: 0;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.55rem;
+  background: rgba(15, 23, 42, 0.04);
+  color: #0b1430;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.pretentiousCopyControl,
+.pretentiousCopyAllButton {
+border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  min-height: 2.5rem;
+  background: #fff;
+  color: #0b1430;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pretentiousCopyControl:focus-visible,
+.pretentiousCopyAllButton:focus-visible {
+outline: 2px solid rgba(8, 15, 42, 0.35);
+  outline-offset: 2px;
+}
+
+.pretentiousCopyControlCopied,
+.pretentiousCopyAllButton.pretentiousCopyControlCopied {
+background: rgba(47, 102, 88, 0.12);
+  border-color: rgba(47, 102, 88, 0.35);
+  color: #2f6658;
+}
+
+.pretentiousCopyAllButton {
+justify-self: start;
+  margin-top: 0.35rem;
+}
+
+.pretentiousEmptyNote {
+margin: 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.termsLedger {
+background: #fff;
+  border: 0;
+  border-radius: 1rem;
+  padding: 1.5rem 1.6rem 1.35rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.08);
+  box-sizing: border-box;
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ledgerSummaryMetrics {
+display: grid;
+  gap: 0.85rem;
+  padding: 1rem 1.05rem;
+  border-radius: 0.85rem;
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.ledgerRowList {
+display: grid;
+  gap: 0.65rem;
+}
+
+.ledgerVisibilityControls {
+display: grid;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.ledgerVisibleCount {
+margin: 0;
+  color: #64748b;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.ledgerVisibilityButtonGroup {
+display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.ledgerVisibilityButton {
+flex: 1 1 auto;
+  min-height: 2.75rem;
+  min-width: 0;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.02);
+  color: #334155;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 650;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ledgerVisibilityButton:focus-visible {
+outline: 2px solid rgba(8, 15, 42, 0.35);
+  outline-offset: 2px;
+}
+
+.ledgerRow {
+min-width: 0;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 0.85rem;
+  background: #fff;
+}
+
+.ledgerRowButton {
+width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.95rem 1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ledgerRowButton:focus-visible {
+outline: 2px solid rgba(8, 15, 42, 0.35);
+  outline-offset: -2px;
+}
+
+.ledgerRowClosedMain {
+display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ledgerRowIdentity {
+display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.ledgerSequence {
+flex: 0 0 auto;
+  color: #64748b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ledgerTermBlock {
+display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.ledgerCanonicalTerm {
+color: #0b1430;
+  font-size: 0.98rem;
+  font-weight: 750;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.ledgerMatchedText {
+color: #475569;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ledgerMatchedQuote {
+color: #0b1430;
+  font-style: normal;
+  quotes: "\201c" "\201d" "\2018" "\2019";
+}
+
+.ledgerRowMetrics {
+display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem 0.85rem;
+  min-width: 0;
+}
+
+.ledgerMetricPair {
+display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.ledgerMetricLabel {
+color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.ledgerMetricValue {
+color: #0b1430;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ledgerDisclosureBody {
+padding: 0 1rem 1rem;
+  min-width: 0;
+}
+
+.ledgerExpandedActions {
+display: flex;
+  justify-content: flex-start;
+  margin: 0 0 0.85rem;
+}
+
+.ledgerDetailGroups {
+display: grid;
+  gap: 1rem;
+}
+
+.ledgerDetailGroup {
+min-width: 0;
+}
+
+.ledgerDetailGroupHeading {
+margin: 0 0 0.55rem;
+  color: #0b1430;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ledgerDetailGrid {
+display: grid;
+  grid-template-columns: minmax(8rem, 0.34fr) minmax(0, 1fr);
+  gap: 0.5rem 0.85rem;
+  margin: 0;
+}
+
+.ledgerDetailRow {
+display: contents;
+}
+
+.ledgerDetailRow dt {
+margin: 0;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ledgerDetailRow dd {
+margin: 0;
+  color: #0b1430;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ledgerEvidenceBlock {
+min-width: 0;
+}
+
+.ledgerEvidenceLabel {
+margin: 0 0 0.45rem;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.ledgerEvidenceExcerpt {
+margin: 0 0 0.75rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.04);
+  color: #0b1430;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ledgerEvidenceMark {
+background: rgba(59, 130, 246, 0.18);
+  color: inherit;
+  border-radius: 0.2rem;
+  padding: 0 0.05em;
+}
+
+.ledgerEvidenceEllipsis {
+color: #64748b;
+}
+
+.ledgerEvidenceMeta {
+display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.85rem;
+  margin: 0;
+}
+
+.proofIntegrity {
+background: #fff;
+  border: 0;
+  border-radius: 1rem;
+  padding: 1.5rem 1.6rem 1.35rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.08);
+  box-sizing: border-box;
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.proofIntegritySummary {
+display: grid;
+  gap: 0.85rem;
+  padding: 1rem 1.05rem;
+  border-radius: 0.85rem;
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.proofIntegrityPlane {
+display: grid;
+  gap: 1.35rem;
+  min-width: 0;
+}
+
+.proofIntegritySubsection {
+display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.proofPlaneLead {
+margin: 0;
+  color: #64748b;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.engineProofList {
+display: grid;
+  gap: 0.85rem;
+}
+
+.engineProofRow {
+border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 0.85rem;
+  padding: 0.95rem 1rem;
+  background: rgba(15, 23, 42, 0.02);
+  min-width: 0;
+}
+
+.engineProofHeader {
+display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+  min-width: 0;
+}
+
+.engineProofIdentity {
+display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.engineProofLabel {
+margin: 0;
+  color: #0b1430;
+  font-size: 0.95rem;
+  font-weight: 750;
+}
+
+.engineProofValue {
+display: block;
+  margin: 0 0 0.55rem;
+  color: #0b1430;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  user-select: all;
+}
+
+.engineProofAuthority {
+margin: 0 0 0.35rem;
+  color: #64748b;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.engineProofDescription {
+margin: 0;
+  color: #475569;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.proofMetadataGrid {
+display: grid;
+  grid-template-columns: minmax(8rem, 0.34fr) minmax(0, 1fr);
+  gap: 0.55rem 0.85rem;
+  margin: 0;
+  padding: 0.95rem 1rem;
+  border-radius: 0.85rem;
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.proofMetadataRow {
+display: contents;
+}
+
+.proofMetadataRow dt {
+margin: 0;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.proofMetadataRow dd {
+margin: 0;
+  color: #0b1430;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.proofMetadataDescription {
+grid-column: 1 / -1;
+  color: #64748b !important;
+  font-size: 0.82rem !important;
+}
+
+.integrityGroupList {
+display: grid;
+  gap: 0.65rem;
+}
+
+.integrityGroup {
+min-width: 0;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 0.85rem;
+  background: #fff;
+}
+
+.integrityGroupButton {
+width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.95rem 1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.integrityGroupButton:focus-visible {
+outline: 2px solid rgba(8, 15, 42, 0.35);
+  outline-offset: -2px;
+}
+
+.integrityGroupClosedMain {
+display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.integrityGroupTitle {
+color: #0b1430;
+  font-size: 0.95rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.integrityGroupCounts {
+display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.integrityGroupBody {
+padding: 0 1rem 1rem;
+  min-width: 0;
+}
+
+.integrityCheckList {
+display: grid;
+  gap: 0.75rem;
+}
+
+.integrityCheckRow {
+border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 0.75rem;
+  padding: 0.85rem 0.9rem;
+  background: rgba(15, 23, 42, 0.02);
+  min-width: 0;
+}
+
+.integrityCheckHeader {
+display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+  min-width: 0;
+}
+
+.integrityCheckLabel {
+margin: 0;
+  color: #0b1430;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.integrityStatus {
+flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.3;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(15, 23, 42, 0.04);
+  color: #334155;
+}
+
+.integrityStatus[data-integrity-status="agree"] {
+border-color: rgba(59, 130, 246, 0.25);
+  background: rgba(59, 130, 246, 0.08);
+  color: #1e3a5f;
+}
+
+.integrityStatus[data-integrity-status="disagree"] {
+border-color: rgba(100, 116, 139, 0.35);
+  background: rgba(100, 116, 139, 0.1);
+  color: #334155;
+}
+
+.integrityStatus[data-integrity-status="informational"] {
+border-color: rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.03);
+  color: #64748b;
+}
+
+.integrityCheckValues {
+display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 0.85rem;
+  margin: 0 0 0.45rem;
+}
+
+.integrityCheckValueRow {
+display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.integrityCheckValueRow dt {
+margin: 0;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.integrityCheckValueRow dd {
+margin: 0;
+  color: #0b1430;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.integrityCheckDescription {
+margin: 0;
+  color: #64748b;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.rawReport {
+background: #fff;
+  border: 0;
+  border-radius: 1rem;
+  padding: 1.5rem 1.6rem 1.35rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.08);
+  box-sizing: border-box;
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.rawReportAuthorityNote,
+.rawReportSourceTextNotice {
+margin: 0;
+  color: #64748b;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.rawReportSummary {
+display: grid;
+  gap: 0.85rem;
+  padding: 1rem 1.05rem;
+  border-radius: 0.85rem;
+  background: rgba(15, 23, 42, 0.03);
+  min-width: 0;
+}
+
+.rawReportSectionActions {
+display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.rawReportBlockList {
+display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.rawReportBlock {
+border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 0.85rem;
+  background: rgba(15, 23, 42, 0.02);
+  padding: 1rem 1.05rem;
+  min-width: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.rawReportBlockSummary {
+display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(10rem, 0.7fr) minmax(12rem, 0.9fr);
+  gap: 0.85rem 1rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.rawReportBlockIdentity {
+display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.rawReportBlockLabel {
+margin: 0;
+  color: #0b1430;
+  font-size: 0.95rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.rawReportBlockAuthority {
+margin: 0;
+  color: #64748b;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.rawReportBlockDescription {
+margin: 0;
+  color: #475569;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.rawReportBlockMeta {
+display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.rawReportBlockMetaRow {
+display: grid;
+  gap: 0.12rem;
+}
+
+.rawReportBlockMetaRow dt {
+margin: 0;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.rawReportBlockMetaRow dd {
+margin: 0;
+  color: #0b1430;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.rawReportBlockActions {
+display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.rawReportExpandButton {
+min-height: 2.75rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 0.65rem;
+  background: #fff;
+  color: #0b1430;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.rawReportExpandButton:focus-visible {
+outline: 2px solid rgba(8, 15, 42, 0.35);
+  outline-offset: 2px;
+}
+
+.rawReportError {
+margin: 0;
+  color: #64748b;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.rawReportJsonPanel {
+display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.rawReportJsonPanelNote {
+margin: 0;
+  color: #64748b;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.rawReportJsonPre {
+margin: 0;
+  max-height: 32rem;
+  overflow: auto;
+  padding: 0.95rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.03);
+  color: #0b1430;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  white-space: pre;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.rawReportJsonPre code {
+display: block;
+  min-width: min-content;
+  user-select: all;
+}
+
+@media (max-width: 68.75rem) {
+.pretentiousPage {
+padding: 1.25rem;
+}
+
+.pretentiousMetricsGrid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.categorySummaryMetricGrid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.categoryRowMetrics {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ledgerRowMetrics {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+
+}
+
+@media (max-width: 47.5rem) {
+.pretentiousPage {
+height: auto !important;
+    min-height: 100dvh !important;
+    overflow: visible !important;
+    overflow-x: hidden !important;
+    padding: 1rem !important;
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.pretentiousScroll {
+flex: none !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+.pretentiousHeader {
+gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.pretentiousHeaderTop {
+align-items: flex-start;
+    flex-direction: column;
+}
+
+.pretentiousPositionStatement {
+max-width: 100%;
+    padding: 0 0.15rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.pretentiousActions,
+  .reviewHeaderActions {
+width: 100%;
+    justify-content: flex-start;
+}
+
+.pretentiousActions .viewToggle,
+  .reviewHeaderActions .viewToggle {
+display: flex;
+    width: 100%;
+}
+
+.pretentiousActions .viewToggleButton,
+  .reviewHeaderActions .viewToggleButton {
+flex: 1 1 0;
+}
+
+.pretentiousNewAnalysisButton,
+  .reviewHeaderActions .newReviewButton {
+width: 100%;
+}
+
+.pretentiousIdentityGrid {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.pretentiousIdentityRow {
+display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+}
+
+.pretentiousHashRow {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.pretentiousCopyControl,
+  .pretentiousCopyAllButton {
+width: 100%;
+}
+
+.contractOverview {
+padding: 1.1rem 1rem 1rem;
+}
+
+.categorySummary {
+padding: 1.1rem 1rem 1rem;
+}
+
+.termsLedger {
+padding: 1.1rem 1rem 1rem;
+}
+
+.proofIntegrity {
+padding: 1.1rem 1rem 1rem;
+}
+
+.rawReport {
+padding: 1.1rem 1rem 1rem;
+}
+
+.rawReportBlockSummary {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.rawReportBlockActions {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.rawReportExpandButton,
+  .rawReportSectionActions .pretentiousCopyAllButton {
+width: 100%;
+}
+
+.categorySummaryMetricGrid {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.categoryRowMetrics {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.ledgerRowMetrics {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.ledgerRowIdentity {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.ledgerDetailGrid {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.ledgerDetailRow {
+display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+}
+
+.ledgerEvidenceMeta {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.ledgerExpandedActions .pretentiousCopyControl {
+width: 100%;
+}
+
+.ledgerVisibilityButtonGroup {
+flex-direction: column;
+}
+
+.ledgerVisibilityButton {
+width: 100%;
+}
+
+.engineProofHeader {
+flex-direction: column;
+    align-items: stretch;
+}
+
+.proofMetadataGrid {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.proofMetadataRow {
+display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+    margin-bottom: 0.55rem;
+}
+
+.proofMetadataDescription {
+grid-column: auto;
+}
+
+.integrityCheckValues {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.integrityCheckHeader {
+flex-direction: column;
+    align-items: flex-start;
+}
+
+.categoryDetailGrid {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.categoryDetailRow {
+display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+}
+
+
+}
+
+@media (max-width: 37.5rem) {
+.pretentiousPage {
+padding: 0.85rem !important;
+}
+
+.contractOverview {
+padding: 1rem 0.85rem 0.9rem;
+    border-radius: 0.85rem;
+}
+
+.pretentiousActions,
+  .reviewHeaderActions {
+flex-direction: column;
+    align-items: stretch;
+}
+
+
+}
+
+@media (max-width: 22.5rem) {
+.pretentiousMetricsGrid {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.pretentiousPage {
+padding: 0.7rem !important;
+}
+
+.pretentiousTitle {
+font-size: clamp(1.45rem, 7.5vw, 1.85rem);
+}
+
+
+}
+
+
+
+/* Jargonee-style Pretentious presentation
+   Presentation only: preserve all existing Contract Pretentious rows, sections,
+   disclosure behavior, data, and engine output. */
+.pretentiousPage {
+  background: #e8edf3;
+  color: #111827;
+}
+
+.pretentiousHeader {
+  width: min(1320px, 100%);
+  margin-bottom: 1rem;
+}
+
+.pretentiousTitle {
+  color: #111827;
+  font-family: var(--focus-ui-font);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.pretentiousScroll {
+  width: min(1320px, 100%);
+  gap: 0.75rem;
+  padding: 0.8rem;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  border-radius: 0.75rem;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(15, 23, 42, 0.018) 0,
+      rgba(15, 23, 42, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, rgba(255,255,255,0.45), rgba(15,23,42,0.025));
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.7),
+    0 14px 32px rgba(15, 23, 42, 0.08);
+}
+
+.contractOverview,
+.categorySummary,
+.termsLedger,
+.proofIntegrity,
+.rawReport {
+  border: 1px solid rgba(15, 23, 42, 0.28);
+  border-radius: 0.35rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.68), rgba(229,233,236,0.94));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.8),
+    0 1px 2px rgba(15, 23, 42, 0.08);
+  padding: 1rem 1.05rem;
+  gap: 0.9rem;
+}
+
+.pretentiousSectionHeading {
+  color: #111827;
+  font-family: var(--focus-ui-font);
+  font-size: 1.08rem;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+
+.pretentiousSectionLead,
+.categoryDescription,
+.proofPlaneLead,
+.rawReportAuthorityNote,
+.rawReportSourceTextNotice {
+  color: #475569;
+}
+
+.pretentiousMetricsGrid {
+  gap: 0.55rem;
+}
+
+.pretentiousMetricCard,
+.categorySummaryMetrics,
+.ledgerSummaryMetrics,
+.proofIntegritySummary,
+.rawReportSummary,
+.pretentiousSubsection,
+.proofMetadataGrid {
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  border-radius: 0.25rem;
+  background: rgba(255,255,255,0.48);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.75);
+}
+
+.pretentiousMetricCard {
+  padding: 0.75rem 0.8rem;
+}
+
+.pretentiousMetricLabel,
+.categorySummaryMetricRow dt,
+.categoryMetricLabel,
+.ledgerMetricLabel,
+.integrityCheckValueRow dt,
+.pretentiousIdentityLabel,
+.pretentiousHashLabel {
+  color: #64748b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pretentiousMetricValue,
+.categorySummaryMetricRow dd,
+.categoryMetricValue,
+.ledgerMetricValue,
+.pretentiousIdentityValue {
+  color: #111827;
+}
+
+.categoryRowList,
+.ledgerRowList,
+.integrityGroupList,
+.rawReportBlockList,
+.engineProofList {
+  gap: 0.55rem;
+}
+
+.categoryRow,
+.categoryTermRow,
+.ledgerRow,
+.integrityGroup,
+.engineProofRow,
+.integrityCheckRow,
+.rawReportBlock {
+  border: 1px solid rgba(15, 23, 42, 0.26);
+  border-radius: 0.25rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(226,230,233,0.9));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.78),
+    0 1px 1px rgba(15, 23, 42, 0.06);
+}
+
+.categoryRowButton,
+.categoryTermButton,
+.ledgerRowButton,
+.integrityGroupButton,
+.rawReportBlockButton {
+  min-height: 4rem;
+  padding: 0.7rem 0.8rem;
+}
+
+.categoryRowButton:hover,
+.categoryTermButton:hover,
+.ledgerRowButton:hover,
+.integrityGroupButton:hover,
+.rawReportBlockButton:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+.categoryLabel,
+.categoryTermName,
+.ledgerCanonicalTerm,
+.integrityGroupTitle,
+.engineProofLabel,
+.rawReportBlockTitle {
+  color: #111827;
+  font-weight: 760;
+}
+
+.categoryCode,
+.ledgerSequence,
+.ledgerMatchedText,
+.rawReportBlockMeta,
+.rawReportJsonPre,
+.engineProofValue {
+  color: #475569;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+.categoryPill,
+.integrityStatus {
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 0.2rem;
+  background: rgba(255,255,255,0.46);
+  color: #334155;
+}
+
+.categoryDisclosureBody,
+.ledgerDisclosureBody,
+.integrityGroupBody,
+.rawReportBlockBody {
+  border-top: 1px solid rgba(15, 23, 42, 0.14);
+  padding-top: 0.85rem;
+  background: rgba(255,255,255,0.24);
+}
+
+.categoryDetailGrid,
+.ledgerDetailGrid,
+.ledgerEvidenceMeta,
+.integrityCheckValues {
+  row-gap: 0;
+}
+
+.categoryDetailRow,
+.ledgerDetailRow {
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.categoryDetailRow:first-child,
+.ledgerDetailRow:first-child {
+  border-top: 0;
+}
+
+.categoryDetailRow dt,
+.categoryDetailRow dd,
+.ledgerDetailRow dt,
+.ledgerDetailRow dd {
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+.categoryDefinitionBlock,
+.ledgerEvidenceBlock {
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 0.2rem;
+  background: rgba(255,255,255,0.4);
+  padding: 0.8rem;
+}
+
+.pretentiousHashRow,
+.engineProofRow,
+.integrityCheckRow {
+  background: rgba(255,255,255,0.42);
+}
+
+.pretentiousCopyControl,
+.pretentiousCopyAllButton,
+.categoryTermVisibilityButton,
+.ledgerVisibilityButton,
+.rawReportExpandButton {
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  border-radius: 0.15rem;
+  background: rgba(255,255,255,0.52);
+  color: #111827;
+  box-shadow: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.rawReportJsonPre {
+  border-radius: 0.2rem;
+  background: rgba(248,250,252,0.72);
+  color: #111827;
+}
+
+@media (max-width: 47.5rem) {
+  .pretentiousScroll {
+    padding: 0.45rem;
+    border-radius: 0.45rem;
+  }
+
+  .contractOverview,
+  .categorySummary,
+  .termsLedger,
+  .proofIntegrity,
+  .rawReport {
+    padding: 0.85rem 0.75rem;
+  }
+
+  .categoryRowButton,
+  .categoryTermButton,
+  .ledgerRowButton,
+  .integrityGroupButton,
+  .rawReportBlockButton {
+    min-height: 0;
+    padding: 0.72rem 0.7rem;
+  }
+}

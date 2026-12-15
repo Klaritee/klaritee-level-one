@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-critical-red: hsl(var(--critical-red));
+}
+
+:root {
+  --focus-ui-font: var(--focus-terms-font), Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --jargonee-display-font: var(--focus-ui-font);
+  --background: 39 36% 95%;
+  --foreground: 30 5% 10%;
+  --border: 35 12% 89%;
+  --muted: 38 18% 92%;
+  --muted-foreground: 30 5% 43%;
+  --critical-red: 0 76% 50%;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: hsl(var(--border));
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--focus-ui-font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  textarea,
+  input {
+    font: inherit;
+  }
+}
