@@ -1,6 +1,8 @@
 # Known limitations
 
-Level One is a historical baseline, not a calibrated production release.
+## Early reference systems
+
+The four reference systems are a historical baseline, not a calibrated production release.
 
 - Checkpoint V0 uses compact formula and lexicon logic. It does not issue a cryptographic receipt.
 - Verify Reference is an early general document engine. Detector behavior varies by document type and has not been calibrated to the current Klaritee standards.
@@ -15,12 +17,20 @@ Level One is a historical baseline, not a calibrated production release.
 - `npm run test:fixture` sets the runtime directory with POSIX shell syntax. On Windows, run it from WSL or Git Bash.
 - Developers who add another corpus are responsible for its license, attribution, storage, and distribution terms.
 - Legal Knowledge Base filesystem paths resolve from the application working directory. Run it through the application scripts or set the deployment root to `apps/legal-knowledge-base`.
+
+For the reference systems, the intended use is straightforward: inspect the baseline, reproduce it, identify where it fails, and improve it.
+
+## Klaritee Focus
+
+These are operating requirements and scope boundaries of this release.
+
 - Klaritee Focus requires Node.js 24 or newer. On Node.js 22, PDF upload fails because the PDF reader uses `Promise.try`; text, DOCX, and Markdown work.
 - Klaritee Focus recognizes the 1,967 terms in its registry. A term outside the registry is not reported, and recognition is not a judgement of whether a clause is favourable.
 - Klaritee Focus without Clerk keys has no sign-in: anyone who can reach the server is the same local user and can manage its API keys.
 - The Focus built-in database (PGlite in `.focus-data/`) serves one server process at a time. For several processes or a deployment, set `DATABASE_URL`.
 - `DATABASE_URL` in Focus must be a Neon connection string. The Neon serverless driver sends statements over HTTPS and cannot connect to a standard PostgreSQL server.
 - The Focus Word add-in loads only from an HTTPS address that Word trusts. Over `http://localhost` the manifest downloads but Word does not load the task pane.
-- Findings are engineering output, not legal, financial, compliance, or professional advice.
 
-The intended use is straightforward: inspect the baseline, reproduce it, identify where it fails, and improve it.
+## All applications
+
+- Findings are engineering output, not legal, financial, compliance, or professional advice.

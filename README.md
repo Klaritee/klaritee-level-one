@@ -1,14 +1,21 @@
 # Klaritee Level One
 
-Klaritee Level One is an open-source release containing four early Klaritee reference systems and Klaritee Focus:
+Klaritee Level One is an open-source release of Klaritee Focus, Klaritee's contracts product, together with four early Klaritee reference systems.
+
+## Klaritee Focus
+
+Klaritee Focus is the contract workspace built on the Crane & Shoree engine. It recognizes legal terms in a contract, explains what each one means and why it matters, anchors every occurrence to exact character offsets, and issues SHA-256 hash receipts and reports. It includes the Chrome extension, the Word add-in, and an API with keys.
+
+Recognition is exact and binary against a validated, frozen registry of 1,967 terms (2,547 aliases across 21 categories). The registry is versioned and hash-sealed, and any change to what Focus recognizes is an explicit registry update. There are no probabilistic confidence thresholds or tuning curves. The same contract and engine version always produce byte-identical output. Focus ships with its determinism, registry-hash, category, benchmark-regression, extension, and Word add-in test suites (269 tests).
+
+## Early reference systems
 
 1. **Checkpoint V0** — the earliest local geometric text-analysis prototype.
 2. **Verify Reference** — the early document-verification application with selectable document types.
 3. **Contracts Reference** — the 43-detector Contract Lens inside Verify, with contract profiles, findings, maps, negotiation planning, and receipt output.
 4. **Legal Knowledge Base Reference** — the standalone TAP/CUAD legal-reference engine, runtime builder, query and matching APIs, and contract legal-baseline adapter.
-5. **Klaritee Focus** — the contract workspace built on the Crane & Shoree engine, which recognizes 1,967 legal terms in a contract, explains each one, anchors every occurrence to exact character offsets, and issues hash receipts and reports. It includes the Chrome extension, the Word add-in, and an API with keys.
 
-The four reference systems are intentionally early, uncalibrated systems. They are not the current Klaritee architecture, product tier, detector inventory, or calibration stack. Klaritee Focus is a term-recognition engine; it does not score documents.
+These four are intentionally early, uncalibrated systems. They are not the current Klaritee architecture, product tier, detector inventory, or calibration stack.
 
 ## Run locally
 
@@ -49,7 +56,7 @@ No account, database, hosted service, or LLM is required for the included analys
 
 ## Repeatability
 
-The Level One analysis paths are content-addressed and stateless. Identical normalized input and identical options produce identical serialized Verify and Contracts outputs, including stable run identifiers and receipt hashes. Runtime clock and timing values are deliberately fixed in this historical reference release so operational metadata cannot alter the bytes.
+The reference systems' analysis paths are content-addressed and stateless. Identical normalized input and identical options produce identical serialized Verify and Contracts outputs, including stable run identifiers and receipt hashes. Runtime clock and timing values are deliberately fixed in these historical reference systems so operational metadata cannot alter the bytes.
 
 Run the repeatability checks:
 

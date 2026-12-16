@@ -1,6 +1,6 @@
 # Source snapshots
 
-This repository was assembled from exact historical Klaritee source snapshots on December 10–11, 2026.
+The four reference systems were assembled from exact historical Klaritee source snapshots on December 10–11, 2026. Klaritee Focus was added on December 15, 2026; see its section below.
 
 | Level One application | Source | Source commit |
 | --- | --- | --- |
@@ -9,7 +9,7 @@ This repository was assembled from exact historical Klaritee source snapshots on
 | Legal Knowledge Base Reference | `Klaritee/legal-Knowledge-base` | `f1fdc3200531d2cb7373347142bba3662feb06c1` |
 | Klaritee Focus | `Klaritee/klaritee-focus` | `6fccea60e6a03a55b4ad29b9a0fd3376f94de14c` |
 
-Release-specific changes are intentionally narrow:
+Release-specific changes to the reference systems are intentionally narrow:
 
 - placed the applications in one repository;
 - removed account, database, and API-key requirements from the public analysis routes;
