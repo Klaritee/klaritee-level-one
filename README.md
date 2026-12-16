@@ -34,6 +34,11 @@ Open [http://localhost:3002](http://localhost:3002), paste or upload a contract,
 
 That's it — no sign-up, no API keys, and no database setup needed. Optional sign-in, external database setup, Chrome extension, Word add-in, and full technical architecture are documented in [apps/focus/README.md](apps/focus/README.md) and [apps/focus/SETUP.md](apps/focus/SETUP.md).
 
+### References
+
+- [focus.klaritee.com/replicate#assessment](https://focus.klaritee.com/replicate#assessment)
+- [focus.klaritee.com/specification](https://focus.klaritee.com/specification)
+
 ---
 
 ## Build your own deterministic legal tools (Reference Systems)

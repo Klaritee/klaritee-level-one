@@ -136,3 +136,8 @@ Focus is a standard Next.js application.
 - Set the Clerk keys before the build if you want sign-in.
 - The extension download and the Word manifest use the address in each request. Behind a proxy,
   make sure the original host reaches the app.
+
+## References
+
+- [focus.klaritee.com/replicate#assessment](https://focus.klaritee.com/replicate#assessment)
+- [focus.klaritee.com/specification](https://focus.klaritee.com/specification)
