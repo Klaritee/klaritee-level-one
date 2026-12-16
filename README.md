@@ -1,96 +1,95 @@
 # Klaritee Level One
 
-Klaritee Level One is an open-source release of Klaritee Focus, Klaritee's contracts product, together with four early Klaritee reference systems.
+Walking into a negotiation knowing every obligation, carve-out, and risk on the page changes how fast you move and how confidently you sign.
+
+Klaritee built deterministic contract and verification engines for people who want total clarity before they sign. When Klaritee flags a clause, you see the exact words on the page, get the same answer every time you run it, and walk away with a cryptographic receipt proving what was checked.
+
+Klaritee Level One brings that standard to your own machine. It ships Klaritee Focus, Klaritee's flagship deterministic contract engine, alongside four earlier Klaritee reference systems so lawyers, founders, executives, developers, and researchers can run it locally, inspect how every decision works, and build on top of it.
+
+---
 
 ## Klaritee Focus
 
-Klaritee Focus is the contract workspace built on the Crane & Shoree engine. It recognizes legal terms in a contract, explains what each one means and why it matters, anchors every occurrence to exact character offsets, and issues SHA-256 hash receipts and reports. It includes the Chrome extension, the Word add-in, and an API with keys.
+Klaritee Focus runs locally on your computer with zero AI. Paste text or upload a PDF, Word file, Markdown, or plain text to see every important term in seconds.
 
-Recognition is exact and binary against a validated, frozen registry of 1,967 terms (2,547 aliases across 21 categories). The registry is versioned and hash-sealed, and any change to what Focus recognizes is an explicit registry update. There are no probabilistic confidence thresholds or tuning curves. The same contract and engine version always produce byte-identical output. Focus ships with its determinism, registry-hash, category, benchmark-regression, extension, and Word add-in test suites (269 tests).
+For every legal term it flags, Klaritee Focus shows you the exact words on the page, gives you the definition, breaks it down in plain English, explains why it matters, and tells you what other words to look for nearby. It marks every spot each term appears so you see how clauses connect across the full agreement. Every check runs against a validated, frozen, hash-sealed registry of 1,967 legal terms (2,547 aliases across 21 categories), backed by 269 tests.
 
-## Early reference systems
+- **Same answer every time.** Run the same contract twice and get byte-identical output, sealed with SHA-256 cryptographic receipts you can keep on file and verify anytime.
+- **Every flag grounded in the text.** Each highlight anchors to the exact passage in your document, with nearby words called out so you catch exceptions and related language right away.
+- **Complete privacy on your machine.** Everything runs locally with zero AI, accounts, or cloud uploads. Your confidential agreements stay under your control.
+- **Ready everywhere you review contracts.** Run it in your browser, export reports (Executive Summary, Flagged Clauses, Certificate of Analysis, and an Annotated Redline Word doc), highlight terms on any webpage with the Chrome extension, review inside Microsoft Word, or connect through the local API.
 
-1. **Checkpoint V0** — the earliest local geometric text-analysis prototype.
-2. **Verify Reference** — the early document-verification application with selectable document types.
-3. **Contracts Reference** — the 43-detector Contract Lens inside Verify, with contract profiles, findings, maps, negotiation planning, and receipt output.
-4. **Legal Knowledge Base Reference** — the standalone TAP/CUAD legal-reference engine, runtime builder, query and matching APIs, and contract legal-baseline adapter.
+### Try Klaritee Focus in 60 seconds
 
-These four are intentionally early, uncalibrated systems. They are not the current Klaritee architecture, product tier, detector inventory, or calibration stack.
-
-## Run locally
-
-Requirements: Node.js 22+ and npm. Klaritee Focus requires Node.js 24+.
+Requires [Node.js 24+](https://nodejs.org/) and `npm`.
 
 ```bash
+git clone https://github.com/Klaritee/klaritee-level-one.git
+cd klaritee-level-one
 npm run install:all
-npm run dev:checkpoint
-```
-
-Checkpoint V0 opens at [http://localhost:3000](http://localhost:3000).
-
-In a separate terminal:
-
-```bash
-npm run dev:verify
-```
-
-Verify opens at [http://localhost:3001](http://localhost:3001). Select **Contracts** in the lens switcher to open the Contract Lens, or go directly to [http://localhost:3001/verify/lens/contract](http://localhost:3001/verify/lens/contract).
-
-In another terminal:
-
-```bash
-npm run dev:legal-knowledge-base
-```
-
-The Legal Knowledge Base API opens at [http://localhost:4001](http://localhost:4001). It serves the complete CUAD-derived TAP runtime. The first run rebuilds the runtime's reference shards from their committed normalized form and verifies all 632 runtime files; allow about 2.3 GB of free disk space.
-
-In another terminal:
-
-```bash
 npm run dev:focus
 ```
 
-Klaritee Focus opens at [http://localhost:3002](http://localhost:3002). Paste or upload a contract and run it. API keys, the Chrome extension, and the Word add-in work from the same address. Sign-in with Clerk and a Neon database are optional; see [apps/focus/SETUP.md](apps/focus/SETUP.md).
+Open [http://localhost:3002](http://localhost:3002), paste or upload a contract, and run it.
 
-No account, database, hosted service, or LLM is required for the included analysis paths. The Legal Knowledge Base supports optional API-key protection for deployments.
+That's it — no sign-up, no API keys, and no database setup needed. Optional sign-in, external database setup, Chrome extension, Word add-in, and full technical architecture are documented in [apps/focus/README.md](apps/focus/README.md) and [apps/focus/SETUP.md](apps/focus/SETUP.md).
 
-## Repeatability
+---
 
-The reference systems' analysis paths are content-addressed and stateless. Identical normalized input and identical options produce identical serialized Verify and Contracts outputs, including stable run identifiers and receipt hashes. Runtime clock and timing values are deliberately fixed in these historical reference systems so operational metadata cannot alter the bytes.
+## Build your own deterministic legal tools (Reference Systems)
 
-Run the repeatability checks:
+Alongside Klaritee Focus, this repository includes four earlier Klaritee systems so you can see how deterministic document analysis is built from the ground up — and adapt them into NDA screeners, contract-intake tools, obligation trackers, compliance checks, or legal-tech benchmarks.
+
+1. **Checkpoint V0** (`apps/checkpoint-v0`) — Our earliest local text-analysis prototype.
+2. **Verify Reference** (`apps/verify`) — Early document-verification workspace supporting multiple document types.
+3. **Contracts Reference** (`apps/verify`) — The 43-detector Contract Lens inside Verify, with contract profiles, findings, maps, negotiation planning, and receipts.
+4. **Legal Knowledge Base Reference** (`apps/legal-knowledge-base`) — Standalone legal-reference engine and API built on the CUAD v1 dataset.
+
+*Note: These four reference systems are early, uncalibrated baselines shared for transparency, learning, and community building. They do not represent Klaritee's current production tier or calibration stack. See [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) and [ORIGINS.md](ORIGINS.md) for full context.*
+
+### Run the reference systems
+
+Requires Node.js 22+ and `npm` (after `npm run install:all`):
+
+| Application | Command | URL |
+| --- | --- | --- |
+| Checkpoint V0 | `npm run dev:checkpoint` | [http://localhost:3000](http://localhost:3000) |
+| Verify & Contracts Reference | `npm run dev:verify` | [http://localhost:3001/verify/lens/contract](http://localhost:3001/verify/lens/contract) |
+| Legal Knowledge Base API | `npm run dev:legal-knowledge-base` | [http://localhost:4001](http://localhost:4001) *(allow ~2.3 GB disk space on first run)* |
+
+---
+
+## Verify repeatability yourself
+
+Every application in this repository is built to produce repeatable, verifiable output without external model calls. Run the full verification suite locally:
 
 ```bash
 npm test
 ```
 
-Klaritee Focus returns byte-identical output for the same contract and engine version, with `inputHash`, `registryHash`, `occurrencesHash`, and `deterministicOutputHash` receipts. Its tests run as part of `npm test`.
-
-Changing the input changes the content hash and may change the findings. Restoring the exact input restores the exact output for the same engine version and options.
-
-## Structure
-
-| Path | Purpose |
-| --- | --- |
-| `apps/checkpoint-v0` | Earliest local prototype |
-| `apps/verify` | Verify Reference and 43-detector Contracts Reference |
-| `apps/legal-knowledge-base` | Legal-reference API, TAP runtime builder, query, and matching engine |
-| `apps/focus` | Klaritee Focus: Crane & Shoree engine, contract workspace, reports, API, Chrome extension, Word add-in (AGPL-3.0) |
-| `KNOWN_LIMITATIONS.md` | Known constraints and starting points |
-| `ORIGINS.md` | Exact source snapshots and release changes |
-
-## Build
+To build all applications:
 
 ```bash
 npm run build
 ```
 
-The applications are built independently. For deployment, configure the project root as `apps/checkpoint-v0`, `apps/verify`, `apps/legal-knowledge-base`, or `apps/focus`.
+For deployment, set the project root to `apps/focus`, `apps/verify`, `apps/legal-knowledge-base`, or `apps/checkpoint-v0`.
+
+## Repository layout
+
+| Path | What's inside |
+| --- | --- |
+| [`apps/focus`](apps/focus/README.md) | **Klaritee Focus** — local contract workspace, reports, API, Chrome extension, and Word add-in (AGPL-3.0) |
+| [`apps/verify`](apps/verify) | Verify Reference and 43-detector Contracts Reference |
+| [`apps/legal-knowledge-base`](apps/legal-knowledge-base/README.md) | Standalone legal-reference API and CUAD-derived runtime |
+| [`apps/checkpoint-v0`](apps/checkpoint-v0/README.md) | Earliest local prototype |
+| [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md) | Scope boundaries and operating requirements |
+| [`ORIGINS.md`](ORIGINS.md) | Source snapshots and release history |
 
 ## License
 
-Apache License 2.0, except `apps/focus`. You may use, modify, and redistribute this code under the license terms. Klaritee names and marks are not granted for use as branding or endorsement.
+- **Klaritee Focus (`apps/focus`)** is licensed under the **GNU Affero General Public License v3.0** ([apps/focus/LICENSE](apps/focus/LICENSE)). If you run a modified version as a network service, AGPL-3.0 requires offering users the corresponding source.
+- **Everything else in this repository** is licensed under **Apache License 2.0** ([LICENSE](LICENSE)).
+- **Legal Knowledge Base runtime data** is derived from CUAD v1 by The Atticus Project under **CC BY 4.0** ([NOTICE](NOTICE)).
 
-Klaritee Focus (`apps/focus`) is licensed under the GNU Affero General Public License v3.0. See [apps/focus/LICENSE](apps/focus/LICENSE). If you run a modified version of Focus as a network service, the AGPL requires you to offer its users the corresponding source.
-
-The Legal Knowledge Base runtime data is derived from CUAD v1 by The Atticus Project and is licensed under CC BY 4.0. See [NOTICE](NOTICE).
+Klaritee names and marks are not granted for branding or endorsement. Findings are engineering output, not legal advice.
