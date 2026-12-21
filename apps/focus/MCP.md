@@ -60,7 +60,7 @@ Configure your MCP host to launch the compiled entry file directly with `node` u
 1. **Analyze once.** Call `focus_analyze_contract_text` or `focus_analyze_contract_file` and keep the returned `analysisId`.
 2. **Inspect the overview.** Review the SHA-256 receipts, total counts, per-category breakdown, and a preview of up to 20 recognized terms.
 3. **Query selectively.** Call `focus_query_analysis` with targeted filters: `term_index` by category, `term_details` for up to 20 term IDs, or `occurrences` by term ID, category, or offset range.
-4. **Page on demand.** Follow `nextCursor` only when additional items are needed — or when the user explicitly requests a full audit, complete export, or ledger reconstruction.
+4. **Page on demand.** Follow `nextCursor` only when additional items are needed, or when the user explicitly requests a full audit, complete export, or ledger reconstruction.
 5. **Verify independently.** Call `focus_verify_receipt` whenever you want fresh recomputation directly against the original source.
 6. **Release on completion.** Call `focus_release_analysis` to clear the analysis from connection memory.
 
@@ -124,7 +124,7 @@ Release connection memory when finished:
 { "name": "focus_release_analysis", "arguments": { "analysisId": "fa1_6843dc12..." } }
 ```
 
-Term IDs above are illustrative — always pass term IDs returned by the `term_index` view of the active analysis. Unrecognized IDs return `INVALID_TERM_ID`.
+Term IDs above are illustrative. Always pass term IDs returned by the `term_index` view of the active analysis. Unrecognized IDs return `INVALID_TERM_ID`.
 
 ### Exhaustive audit
 
@@ -166,7 +166,7 @@ Output (the overview, shared by both analyze tools):
 | `availableViews` | `["term_index", "term_details", "occurrences"]` |
 | `nextStep` | `{ tool: "focus_query_analysis", instructions }` |
 
-The overview stays lightweight and structural — receipts, counts, category totals, and a 20-term preview — leaving definitions and occurrence records on demand through `focus_query_analysis`.
+The overview stays lightweight and structural (receipts, counts, category totals, and a 20-term preview), leaving definitions and occurrence records on demand through `focus_query_analysis`.
 
 ### `focus_analyze_contract_file`
 
@@ -271,7 +271,7 @@ Each analysis stays in connection-scoped memory so an agent can execute multiple
 | Idle expiry | 30 minutes since last access, enforced on each call and via a 1-minute background sweep |
 | Re-analyzing identical input | Produces the same `analysisId` and refreshes the entry in place |
 | Lifecycle cleanup | Cleared on `focus_release_analysis`, connection close, `SIGINT`, or `SIGTERM` |
-| Persistence | Ephemeral in-memory storage only — zero disk writes, zero network traffic, zero log output |
+| Persistence | Ephemeral in-memory storage only: zero disk writes, zero network traffic, zero log output |
 
 Once the engine finishes, the store extracts the structural fields and copies each `matchedText` into an independent string before releasing the engine output and submitted text immediately (subject to standard JavaScript runtime garbage collection).
 
@@ -316,7 +316,7 @@ What each digest proves:
 - **Clean protocol transport:** `stdout` carries exclusively MCP protocol frames; console methods are silenced before analysis modules load so library warnings stay off the wire.
 - **Confidential diagnostics:** `stderr` emits only fixed-format operational records (event name, error class or code, and fixed context), keeping contract text, extracted text, file paths, filenames, environment values, and tool arguments out of logs.
 - **Zero content echo:** tool responses return structured term evidence and fixed refusal messages without echoing submitted contract text, paths, or filenames.
-- **Strict file sandboxing:** file tools accept absolute paths to regular files resolved via `realpath` inside configured allowed roots — one file per call, validated by real extension — blocking path traversal, symlink escapes, directories, devices, FIFOs, sockets, URLs, device paths, globs, and NUL bytes.
+- **Strict file sandboxing:** file tools accept absolute paths to regular files resolved via `realpath` inside configured allowed roots (one file per call, validated by real extension), blocking path traversal, symlink escapes, directories, devices, FIFOs, sockets, URLs, device paths, globs, and NUL bytes.
 - **Connection-isolated memory:** analyses stay private to their owning connection with uniform responses for unavailable IDs.
 
 ## 10. Errors
@@ -362,7 +362,7 @@ Compiles the server and its test suite into `.mcp-build/` and runs all 135 MCP t
 A few quick scope notes to keep in mind when wiring Focus into an agent pipeline:
 
 - **Engineering evidence, not legal advice:** Focus delivers deterministic term recognition, exact document offsets, registry definitions, and SHA-256 receipts. Risk scoring, severity ratings, approve/reject verdicts, negotiation recommendations, and legal conclusions stay in your own rules, workflow, or qualified counsel.
-- **Zero-AI runtime:** Every stage — extraction, matching, querying, and receipt verification — runs deterministically without a language model or outbound network traffic.
+- **Zero-AI runtime:** Every stage (extraction, matching, querying, and receipt verification) runs deterministically without a language model or outbound network traffic.
 - **Document formats:** PDF files require an embedded text layer (no OCR on scanned images). Legacy `.doc` files should be saved as `.docx`. File analysis handles one regular file per call inside configured allowed roots.
 - **Ephemeral session state:** Analyses live strictly in connection memory and reset when a connection closes or the server restarts. Responses carry exact `matchedText` per occurrence while omitting full raw contract text.
 - **Verification granularity:** Each page includes a `pageHash` for payload integrity and repeats the four analysis receipts; full cryptographic ledger proof comes from `focus_verify_receipt` or reassembling the complete `occurrences` view rather than per-page Merkle proofs.
