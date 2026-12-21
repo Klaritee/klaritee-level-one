@@ -79,8 +79,8 @@ to deploy Focus, use Neon:
    DATABASE_URL=postgresql://...
    ```
 
-Focus talks to Neon through Neon's serverless driver, which sends each statement over HTTPS. A
-standard PostgreSQL server that is not on Neon cannot be used through `DATABASE_URL`.
+Focus talks to Neon through Neon's serverless driver, which sends each statement over HTTPS;
+`DATABASE_URL` requires a Neon connection string rather than a standard TCP PostgreSQL endpoint.
 
 Only API keys are stored. Contracts and analysis results are never stored: they exist only in the
 request that produced them.
@@ -131,8 +131,8 @@ On a server, put Focus behind HTTPS and download the manifest from its HTTPS add
 Focus is a standard Next.js application.
 
 - Use Node.js 24 or newer.
-- Set `DATABASE_URL` to a Neon database. The built-in database writes to the local disk, which
-  serverless platforms do not keep.
+- Set `DATABASE_URL` to a Neon database. The built-in database writes to local disk, which
+  ephemeral serverless platforms discard between invocations.
 - Set the Clerk keys before the build if you want sign-in.
 - The extension download and the Word manifest use the address in each request. Behind a proxy,
   make sure the original host reaches the app.

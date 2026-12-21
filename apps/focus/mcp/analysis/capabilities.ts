@@ -76,7 +76,7 @@ export function buildCapabilities(allowedRoots: AllowedRootsState): FocusCapabil
     schemaVersion: SCHEMA_VERSION,
     server: { name: FOCUS_MCP_SERVER_NAME, version: FOCUS_MCP_SERVER_VERSION },
     purpose:
-      "Klaritee Focus gives an agent a deterministic first step. Call it before you reason, recommend, route, decide or act on a contract. It establishes the registered legal terms present, every exact occurrence with character offsets, the registered definitions and SHA-256 receipts. Retrieve only the evidence your task needs, so your next step stays traceable to this deterministic basis. Focus does not make the downstream decision.",
+      "Klaritee Focus gives an agent a deterministic first step before reasoning, routing, or acting on a contract. It establishes which registered legal terms are present, every exact occurrence with character offsets, registered definitions, and SHA-256 receipts so your agent can pull only the evidence its task needs and keep every downstream step traceable to verifiable facts.",
     versionAuthority:
       "The analysis runtime declares its version through the term registry: registryName, registryVersion and registryHash. No separate engine version is declared.",
     registry: getRegistryFacts(),

@@ -25,14 +25,14 @@ For the reference systems, the intended use is straightforward: inspect the base
 These are operating requirements and scope boundaries of this release.
 
 - Klaritee Focus requires Node.js 24 or newer. On Node.js 22, PDF upload fails because the PDF reader uses `Promise.try`; text, DOCX, and Markdown work.
-- Klaritee Focus recognizes the 1,967 terms in its registry. A term outside the registry is not reported, and recognition is not a judgement of whether a clause is favourable.
-- Klaritee Focus without Clerk keys has no sign-in: anyone who can reach the server is the same local user and can manage its API keys.
-- The Focus built-in database (PGlite in `.focus-data/`) serves one server process at a time. For several processes or a deployment, set `DATABASE_URL`.
-- `DATABASE_URL` in Focus must be a Neon connection string. The Neon serverless driver sends statements over HTTPS and cannot connect to a standard PostgreSQL server.
-- The Focus Word add-in loads only from an HTTPS address that Word trusts. Over `http://localhost` the manifest downloads but Word does not load the task pane.
-- The Focus MCP server keeps each analysis in memory for one connection only. An analysis is gone after it is released, after 30 idle minutes, when a fifth analysis pushes out the oldest, or when the connection closes. Analyze the contract again to get a new `analysisId`.
-- The Focus MCP server reads files only inside the folders listed in `KLARITEE_FOCUS_MCP_ALLOWED_ROOTS`. With the variable unset, file analysis is refused and text analysis still works.
-- The Focus MCP server accepts at most 8 MiB of text and 10 MB per file. Responses stay under fixed byte limits, but a very large input still needs memory and time to analyze. The limits count bytes, not model tokens.
+- Klaritee Focus reports matches against the 1,967 terms in its hash-sealed registry, providing structural term recognition rather than a judgment of clause favorability.
+- Klaritee Focus without Clerk keys runs in single-user local mode: anyone who can reach the server acts as the same local user and can manage its API keys.
+- The Focus built-in database (PGlite in `.focus-data/`) serves one server process at a time. For multiple processes or a hosted deployment, set `DATABASE_URL`.
+- `DATABASE_URL` in Focus requires a Neon connection string, as the Neon serverless driver sends statements over HTTPS rather than standard TCP PostgreSQL.
+- The Focus Word add-in requires a Word-trusted HTTPS origin to load the task pane (over `http://localhost`, only the manifest downloads).
+- The Focus MCP server keeps each analysis in memory for one connection only. An analysis clears after release, after 30 idle minutes, on LRU eviction past 4 active analyses, or when the connection closes; re-run analysis on the same input to regenerate the identical `analysisId`.
+- The Focus MCP server scopes file reads strictly to directories listed in `KLARITEE_FOCUS_MCP_ALLOWED_ROOTS`. When unset, text analysis and other tools run normally while file access remains off.
+- The Focus MCP server accepts up to 8 MiB of text and 10 MB per file. Responses stay within fixed UTF-8 byte ceilings rather than model-specific token counts, while large inputs still require proportional memory and runtime to analyze.
 
 ## All applications
 

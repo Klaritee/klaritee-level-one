@@ -90,8 +90,8 @@ Errors return `{ "error": "...", "code": "..." }`:
 | --- | --- | --- |
 | 400 | none | The request body has no contract text |
 | 401 | `UNAUTHORIZED` | No signed-in session and no API key (only when sign-in is turned on) |
-| 401 | `API_KEY_MALFORMED`, `API_KEY_INVALID`, `API_KEY_REVOKED` | The key is not in the expected format, is unknown, or was revoked |
-| 403 | `API_KEY_SCOPE_MISMATCH` | The key is not a contracts key |
+| 401 | `API_KEY_MALFORMED`, `API_KEY_INVALID`, `API_KEY_REVOKED` | Key format invalid, unknown, or revoked |
+| 403 | `API_KEY_SCOPE_MISMATCH` | Key scoped for a different API surface |
 | 503 | `API_KEYS_UNAVAILABLE` | The key store could not be reached |
 | 500 | `ENGINE_FAILURE` | The engine failed |
 
@@ -109,8 +109,9 @@ checked against the key store.
 
 ## MCP server
 
-Focus also runs as a local MCP server over stdio, so an MCP host can call it before an agent
-reasons or acts on a contract. Setup, tools and limits are in [MCP.md](MCP.md).
+Focus also runs locally as an MCP server over stdio, giving agents deterministic term recognition,
+exact offsets, registry definitions, and SHA-256 receipts before they reason or act on a contract.
+Setup, all six tools, schemas, and examples live in [MCP.md](MCP.md).
 
 ## Project layout
 

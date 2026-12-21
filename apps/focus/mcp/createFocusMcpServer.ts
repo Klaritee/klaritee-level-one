@@ -101,7 +101,7 @@ export function createFocusMcpServer(context: FocusMcpContext): McpServer {
     {
       capabilities: { tools: {} },
       instructions:
-        "Klaritee Focus gives you a deterministic first step before you reason or act on a contract. Call focus_analyze_contract_text or focus_analyze_contract_file first. It returns a bounded summary with an analysisId. Then call focus_query_analysis to retrieve only the terms and occurrences relevant to your task. Do not enumerate all pages unless the user requests exhaustive review. Call focus_release_analysis when the task is complete. Focus recognizes registered legal terms, maps every exact occurrence, supplies registered definitions and produces SHA-256 receipts. Term recognition is not a legal conclusion. Focus does not rate severity or risk, judge a contract safe or unsafe, approve or reject, recommend remediation or negotiation, or give legal advice.",
+        "Klaritee Focus gives you a deterministic first step before you reason or act on a contract. Call focus_analyze_contract_text or focus_analyze_contract_file first for a bounded summary and analysisId, then call focus_query_analysis to retrieve only the terms and occurrences relevant to your task (paging deeper only when exhaustive review is requested). Call focus_release_analysis when the task is complete. Focus delivers deterministic term recognition, exact character offsets, registered definitions, and SHA-256 receipts as verifiable engineering evidence for your downstream workflow.",
     },
   );
 
@@ -111,7 +111,7 @@ export function createFocusMcpServer(context: FocusMcpContext): McpServer {
     previousOnClose?.();
   };
 
-  /** Path security, then shared extraction. Never returns the path, filename or text to the caller. */
+  /** Path security, then shared extraction. Keeps the path, filename and text private. */
   async function readFileText(path: string): Promise<FileTextResult> {
     const file = await readContractFile(path, context.allowedRoots, context.reportFault);
     if (!file.ok) return { ok: false, error: file.error };
@@ -135,7 +135,7 @@ export function createFocusMcpServer(context: FocusMcpContext): McpServer {
   }
 
   const ANALYZE_GUIDANCE =
-    "Call this first to obtain deterministic structural evidence before reasoning or acting. This returns a bounded summary: analysisId, SHA-256 receipts, counts, category counts and a preview of at most 20 recognized terms. Use focus_query_analysis to retrieve only the terms and occurrences relevant to the task. The analyzed text is not returned. Term recognition is not a legal conclusion, and no severity, risk, verdict, recommendation or legal advice is produced.";
+    "Call this first to obtain deterministic structural evidence before reasoning or acting. This returns a bounded summary: analysisId, SHA-256 receipts, counts, category counts and a preview of at most 20 recognized terms. Use focus_query_analysis to retrieve only the terms and occurrences relevant to the task. Responses return structured evidence and receipts only, keeping the submitted contract text private.";
 
   server.registerTool(
     "focus_analyze_contract_text",
@@ -157,7 +157,7 @@ export function createFocusMcpServer(context: FocusMcpContext): McpServer {
     "focus_analyze_contract_file",
     {
       title: "Analyze a contract file with Klaritee Focus",
-      description: `${ANALYZE_GUIDANCE} Input: the absolute path of one local PDF, DOCX, TXT or Markdown file, at most 10 MB, inside a directory listed in KLARITEE_FOCUS_MCP_ALLOWED_ROOTS. Offsets refer to the text extracted from the file. The path, the filename and the extracted text are neither returned nor retained.`,
+      description: `${ANALYZE_GUIDANCE} Input: the absolute path of one local PDF, DOCX, TXT or Markdown file, at most 10 MB, inside a directory listed in KLARITEE_FOCUS_MCP_ALLOWED_ROOTS. Offsets refer to the text extracted from the file. Paths, filenames and extracted text remain private and unretained.`,
       inputSchema: analyzeFileInputSchema,
       outputSchema: analysisOverviewSchema,
       annotations: { ...FOCUS_TOOL_ANNOTATIONS, title: "Analyze a contract file with Klaritee Focus" },
@@ -193,7 +193,7 @@ export function createFocusMcpServer(context: FocusMcpContext): McpServer {
     {
       title: "Verify a Klaritee Focus receipt",
       description:
-        "Independently verify a Focus receipt. Runs the engine fresh on the supplied source, a text or one file inside an allowed root, and compares the four recomputed hashes (inputHash, registryHash, occurrencesHash, deterministicOutputHash) with the expected hashes. Stored analyses are never consulted. Returns each expected and recomputed hash, a per-field match and verified = true only when all four match. The text and the path are not returned.",
+        "Independently verify a Focus receipt. Runs the engine fresh on the supplied source, a text or one file inside an allowed root, and compares the four recomputed hashes (inputHash, registryHash, occurrencesHash, deterministicOutputHash) with the expected hashes. Every check recomputes directly from the source, returning expected and recomputed hashes, a per-field match, and verified = true when all four match while keeping submitted text and file paths private.",
       inputSchema: verifyReceiptInputSchema,
       outputSchema: verifyReceiptOutputSchema,
       annotations: { ...FOCUS_TOOL_ANNOTATIONS, title: "Verify a Klaritee Focus receipt" },
@@ -242,7 +242,7 @@ export function createFocusMcpServer(context: FocusMcpContext): McpServer {
     {
       title: "Klaritee Focus capabilities",
       description:
-        "Describe the Focus MCP server: the intended agent workflow, registry identity and hashes, term and alias counts, supported formats, input limits, page and response byte ceilings, analysis-state policy, allowed-roots status, receipt and page-hash meaning, proof limits, and what Focus does and does not provide. Takes no arguments.",
+        "Describe the Focus MCP server: the intended agent workflow, registry identity and hashes, term and alias counts, supported formats, input limits, page and response byte ceilings, analysis-state policy, allowed-roots status, receipt and page-hash semantics, verification scope, and server boundaries. Takes no arguments.",
       inputSchema: capabilitiesInputSchema,
       outputSchema: capabilitiesOutputSchema,
       annotations: { ...FOCUS_TOOL_ANNOTATIONS, title: "Klaritee Focus capabilities" },
