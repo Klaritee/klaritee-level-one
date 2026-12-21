@@ -14,6 +14,7 @@ import type {
   ContractTermEntry,
   ContractTermOccurrence,
 } from "../terms/types";
+import { compareOccurrencesWithinTerm, compareTermOrder } from "./termOrder";
 
 // Local, dependency-free reading-order comparator. Duplicated (kept tiny) so
 // the presentation layer stays free of the matcher's node:crypto dependency and
@@ -24,12 +25,6 @@ const compareReadingOrder = (a: ContractTermOccurrence, b: ContractTermOccurrenc
   a.matchPriority - b.matchPriority ||
   a.termId.localeCompare(b.termId) ||
   a.aliasId.localeCompare(b.aliasId) ||
-  a.occurrenceId.localeCompare(b.occurrenceId);
-
-// Within-group occurrence order: startOffset asc, endOffset desc, occurrenceId asc.
-const compareWithinGroup = (a: ContractTermOccurrence, b: ContractTermOccurrence): number =>
-  a.startOffset - b.startOffset ||
-  b.endOffset - a.endOffset ||
   a.occurrenceId.localeCompare(b.occurrenceId);
 
 // ── Highlight segments ──────────────────────────────────────────────────────
@@ -128,7 +123,9 @@ export type ContractTermGroup = {
  * Group the occurrence ledger by termId for display, preserving every
  * occurrence. Definition content is joined from the registry by termId (never
  * inferred from matched text). Groups are ordered by first appearance in the
- * document: firstStartOffset asc, then canonicalTerm asc, then termId asc.
+ * document: firstStartOffset asc, then canonicalTerm asc, then termId asc. Both
+ * orders come from ./termOrder, the single definition shared with the MCP term
+ * index.
  */
 export function buildTermGroups(
   occurrences: readonly ContractTermOccurrence[],
@@ -144,7 +141,7 @@ export function buildTermGroups(
   const entryById = new Map(entries.map((entry) => [entry.termId, entry]));
 
   const groups: ContractTermGroup[] = [...byTermId.entries()].map(([termId, bucket]) => {
-    const sorted = [...bucket].sort(compareWithinGroup);
+    const sorted = [...bucket].sort(compareOccurrencesWithinTerm);
     const entry = entryById.get(termId);
     return {
       termId,
@@ -160,12 +157,7 @@ export function buildTermGroups(
     };
   });
 
-  return groups.sort(
-    (a, b) =>
-      a.firstStartOffset - b.firstStartOffset ||
-      a.canonicalTerm.localeCompare(b.canonicalTerm) ||
-      a.termId.localeCompare(b.termId),
-  );
+  return groups.sort(compareTermOrder);
 }
 
 // ── Flat term list (retained for the server action's result shape) ──────────

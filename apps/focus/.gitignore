@@ -44,6 +44,9 @@ next-env.d.ts
 # test build output
 /.test-build/
 
+# compiled local MCP adapter and its compiled tests (npm run build:mcp)
+/.mcp-build/
+
 # built-in local database (API keys when DATABASE_URL is not set)
 /.focus-data/
 

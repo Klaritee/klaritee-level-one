@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "target": "ES2022",
+    "module": "node16",
+    "moduleResolution": "node16",
+    "outDir": ".mcp-build",
+    "rootDir": ".",
+    "incremental": false,
+    "allowJs": false,
+    "sourceMap": false,
+    "declaration": false,
+    "plugins": [],
+    "paths": {
+      "@electric-sql/pglite": ["./node_modules/@electric-sql/pglite/dist/index.d.cts"]
+    },
+    "types": ["node"]
+  },
+  "include": ["mcp/**/*.ts"],
+  "exclude": ["node_modules", ".next", ".test-build", ".mcp-build"]
+}

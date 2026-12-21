@@ -30,6 +30,9 @@ These are operating requirements and scope boundaries of this release.
 - The Focus built-in database (PGlite in `.focus-data/`) serves one server process at a time. For several processes or a deployment, set `DATABASE_URL`.
 - `DATABASE_URL` in Focus must be a Neon connection string. The Neon serverless driver sends statements over HTTPS and cannot connect to a standard PostgreSQL server.
 - The Focus Word add-in loads only from an HTTPS address that Word trusts. Over `http://localhost` the manifest downloads but Word does not load the task pane.
+- The Focus MCP server keeps each analysis in memory for one connection only. An analysis is gone after it is released, after 30 idle minutes, when a fifth analysis pushes out the oldest, or when the connection closes. Analyze the contract again to get a new `analysisId`.
+- The Focus MCP server reads files only inside the folders listed in `KLARITEE_FOCUS_MCP_ALLOWED_ROOTS`. With the variable unset, file analysis is refused and text analysis still works.
+- The Focus MCP server accepts at most 8 MiB of text and 10 MB per file. Responses stay under fixed byte limits, but a very large input still needs memory and time to analyze. The limits count bytes, not model tokens.
 
 ## All applications
 

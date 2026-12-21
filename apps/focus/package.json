@@ -11,13 +11,16 @@
     "build": "next build",
     "start": "next start -p 3002",
     "lint": "eslint",
-    "test": "node scripts/run-tests.mjs",
+    "test": "node scripts/run-tests.mjs && node scripts/run-mcp-tests.mjs",
     "test:crane": "node scripts/run-tests.mjs",
+    "build:mcp": "node scripts/run-mcp-tests.mjs --build-only",
+    "test:mcp": "node scripts/run-mcp-tests.mjs",
     "package:extension": "node scripts/package-browser-extension.mjs"
   },
   "dependencies": {
     "@clerk/nextjs": "^7.9.4",
     "@electric-sql/pglite": "^0.3.16",
+    "@modelcontextprotocol/server": "^2.6.0",
     "@neondatabase/serverless": "^1.0.2",
     "lucide-react": "^1.8.0",
     "mammoth": "^1.12.0",
@@ -25,9 +28,11 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "server-only": "^0.0.1",
-    "unpdf": "^1.6.0"
+    "unpdf": "^1.6.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/office-js": "^1.0.610",

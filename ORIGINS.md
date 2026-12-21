@@ -31,7 +31,7 @@ The underlying detector and scoring implementations otherwise retain their histo
 ## Klaritee Focus
 
 Klaritee Focus was added on December 15, 2026, as files without its Git history. The Crane & Shoree
-engine (`src/craneShoree`, 79 files) is byte-identical to the source commit. Release changes:
+engine (`src/craneShoree`, 79 files) was byte-identical to the source commit at that release. Release changes:
 
 - licensed `apps/focus` under AGPL-3.0;
 - removed billing, pricing, Stripe, usage metering, and document fingerprinting, with their routes, settings panels, and migrations 001–007;
@@ -47,3 +47,13 @@ engine (`src/craneShoree`, 79 files) is byte-identical to the source commit. Rel
 - required Node.js 24, whose `Promise.try` the PDF reader needs;
 - added local-mode, built-in-database, extension, and Word-manifest tests, and a repeated-run byte-identity test for the API;
 - replaced the README and added SETUP.md.
+
+### MCP server (December 21, 2026)
+
+This release adds a local MCP server to Klaritee Focus. Changes:
+
+- added the MCP server in `apps/focus/mcp` with six tools, documented in `apps/focus/MCP.md`.
+- moved file-to-text conversion from the upload route into `lib/documentExtraction`, so the upload route and the MCP server share one implementation. The route's responses are unchanged.
+- moved the term ordering rule into `src/craneShoree/presentation/termOrder.ts`, so the grouped term view and the MCP term index share one definition. Group and occurrence order are unchanged, and tests compare them with the previous ordering.
+- added `@modelcontextprotocol/server` and `zod` 4.6.7 as runtime dependencies and `@modelcontextprotocol/client` as a development dependency.
+- made `npm test` run the MCP tests after the existing Focus tests.

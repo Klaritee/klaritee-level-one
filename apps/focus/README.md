@@ -107,6 +107,11 @@ checked against the key store.
 | `GET /downloads/klaritee-extension.zip` | The Chrome extension, set to this server's address |
 | `GET /word-addin/manifest.xml` | The Word add-in manifest, set to this server's address |
 
+## MCP server
+
+Focus also runs as a local MCP server over stdio, so an MCP host can call it before an agent
+reasons or acts on a contract. Setup, tools and limits are in [MCP.md](MCP.md).
+
 ## Project layout
 
 | Path | Contents |
@@ -116,6 +121,7 @@ checked against the key store.
 | `src/wordAddin` | Mapping engine occurrences onto Word document ranges |
 | `app` | Next.js pages and API routes |
 | `components` | Workspace and results interface |
+| `lib/documentExtraction` | Turning an uploaded PDF, DOCX, TXT or MD file into plain text, shared by the upload route and the MCP server |
 | `lib/auth` | Optional sign-in: Clerk when configured, a single local user otherwise |
 | `lib/apiKeys` | API keys |
 | `lib/database` | The built-in database |
@@ -124,6 +130,7 @@ checked against the key store.
 | `word-addin` | Word add-in manifest template |
 | `migrations` | PostgreSQL schema for API keys |
 | `tests` | Engine, API-key, extension, Word add-in and release tests |
+| `mcp` | The local MCP server, its tools and its tests. See [MCP.md](MCP.md) |
 
 ## Commands
 
@@ -132,7 +139,9 @@ checked against the key store.
 | `npm run dev` | Development server on port 3002 |
 | `npm run build` | Production build |
 | `npm start` | Production server on port 3002 |
-| `npm test` | Compiles `src/` and `tests/` and runs every test on the Node test runner |
+| `npm test` | Runs the complete engine, API, extraction and MCP suite on the Node test runner. It compiles and runs `src/` and `tests/`, then compiles and runs `mcp/tests` |
+| `npm run build:mcp` | Compiles the MCP server into `.mcp-build/` |
+| `npm run test:mcp` | Compiles and runs only the MCP tests |
 | `npm run lint` | ESLint |
 | `npm run package:extension` | Writes `dist/klaritee-extension.zip`. Add `-- --origin https://your-server` to point it at another server |
 
