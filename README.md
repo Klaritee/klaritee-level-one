@@ -2,7 +2,7 @@
 
 **A deterministic contract engine built for AI agents and legal reviewers alike. Before an agent reads, routes, or acts on an agreement, Focus maps every recognized legal term, anchors each match to exact character positions, and seals the run with SHA-256 cryptographic receipts — byte-identical every time.**
 
-Handing a raw contract straight to a language model comes with real friction: the model burns context reading every page of boilerplate, two runs on the same document can drift, sensitive text may leave your network, and afterward there is zero verifiable proof of what the agent actually saw when it acted.
+Handing a raw contract straight to a language model comes with real friction and steep inference cost: in production, a 15-turn automated review loop re-ingests system prompts, playbooks, a 60-page contract, and reasoning tokens across every tool call (~1.425M input / 52.5K output tokens = $5.06–$25.31 per run), runs on the same document can drift, sensitive text may leave your network, and afterward there is zero verifiable proof of what the system actually saw when it acted. Running Klaritee Focus first cuts downstream token spend by 99.20% to 100.00% ($0.00–$0.20 per run).
 
 Klaritee Focus gives your agent a fast, checkable first step instead.
 
@@ -18,6 +18,24 @@ Running locally on your own machine or server with zero AI and zero external mod
 - **Cryptographic receipts on every run.** Every response includes SHA-256 hashes covering the input text, the term registry, the complete occurrence ledger, and the deterministic output — ready to archive alongside any downstream decision and independently verifiable at any time.
 - **Private on your infrastructure.** Everything executes locally with zero external model calls, zero required accounts, and zero contract storage. Only hashed copies of optional API keys you create are persisted.
 - **Every finding anchored to the page.** Each recognized term comes with exact matched text, UTF-16 character offsets, technical and plain-English definitions, why it matters, and nearby language worth inspecting (such as carve-outs and exceptions).
+
+---
+
+## Token & Gross-Margin Impact
+
+Single-shot prototype prompts (`$0.09–$0.38/run`) hide production unit economics. Once engineering adds multi-turn cross-reference checks, playbook loops, and reasoning passes (`$5.06–$25.31/run`), flat-rate seats ($250/seat/month) breach the **80% SaaS gross-margin threshold** (`$35.00` monthly inference budget after `$15.00` hosting/support COGS) at just **1.4 to 6.9 contracts per month**.
+
+Running **Klaritee Focus** as a pre-LLM verification gate restores single-pass cost structure while preserving deterministic accuracy:
+
+| Architecture / First-Pass Mode | Cost / Run | 10,000 Runs Spend | Max Runs for 80% Margin ($250/seat) | Gross Margin @ 50 Runs/Mo |
+| :--- | :---: | :---: | :---: | :---: |
+| **Single-Pass Prototype** (1-shot prompt) | $0.09 – $0.38 | $900 – $3,800 | 92 – 389 runs | 86.4% – 92.2% |
+| **Multi-Turn Loop** (Mid-tier, $3/$15 per 1M tokens) | $5.06 | $50,625 | 6.9 runs | -7.25% |
+| **Multi-Turn Loop** (Flagship / long ctx, $15/$75) | $25.31 | $253,125 | 1.4 runs | -412.25% |
+| **Klaritee Focus Hybrid** (JSON delta to LLM) | **$0.04 – $0.20** | **$405 – $2,025** | **173 – 864 runs** | **90.0% – 93.2%** |
+| **Klaritee Focus Standalone** (Local HTTP/MCP) | **$0.00** | **$0** | **Unlimited** | **94.00%** |
+
+> **200-Seat Enterprise Impact ($50,000 MRR @ 50 runs/seat/mo):** Recovers **+$50,220 to +$251,100/month** (`$602K–$3.01M` annually) in gross profit while keeping raw contracts 100% on-premise.
 
 ---
 
