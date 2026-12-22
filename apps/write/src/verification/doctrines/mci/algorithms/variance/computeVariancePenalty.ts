@@ -1,0 +1,1 @@
+export function computeVariancePenalty(input: { start: number; middle: number; end: number; }): number { const mean = (input.start + input.middle + input.end) / 3; const variance = ((input.start - mean) ** 2 + (input.middle - mean) ** 2 + (input.end - mean) ** 2) / 3; return Math.sqrt(variance); }

@@ -1,0 +1,17 @@
+import type { RpiRelationship, RpiPurpose, RpiEdgeType } from '../core/edgeTypes';
+export type CoreSignalStrength = number;
+export type CorePenaltyStrength = number;
+export type RAInputs = { roleSpecificLanguagePresence: CoreSignalStrength; actorLevelAddressingPresence: CoreSignalStrength; decisionParticipantRecognition: CoreSignalStrength; antiSegmentationSpecificity: CoreSignalStrength; genericLeadPenalty: CorePenaltyStrength; wrongRoleAssumptionPenalty: CorePenaltyStrength; };
+export type CAInputs = { operationalRealityAlignment: CoreSignalStrength; situationalConstraintRecognition: CoreSignalStrength; domainContextSpecificity: CoreSignalStrength; contextPrecisionPresence: CoreSignalStrength; genericCategoryPenalty: CorePenaltyStrength; contextFlatteningPenalty: CorePenaltyStrength; };
+export type PRInputs = { authorityAcknowledgment: CoreSignalStrength; constraintAcknowledgment: CoreSignalStrength; responsibilityRecognition: CoreSignalStrength; decisionRespectPresence: CoreSignalStrength; authorityMismatchPenalty: CorePenaltyStrength; senderOverpositionPenalty: CorePenaltyStrength; };
+export type NPInputs = { nonAssumptiveLanguagePresence: CoreSignalStrength; appropriateDetailLevel: CoreSignalStrength; dignifiedTonePresence: CoreSignalStrength; antiPatronizingSpecificity: CoreSignalStrength; condescensionPenalty: CorePenaltyStrength; overExplainingPenalty: CorePenaltyStrength; };
+export type TSInputs = { antiTargetLanguagePresence: CoreSignalStrength; actorTreatmentPresence: CoreSignalStrength; nonFunnelFramingPresence: CoreSignalStrength; nonProspectAddressingPresence: CoreSignalStrength; targetLanguagePenalty: CorePenaltyStrength; segmentLikeTreatmentPenalty: CorePenaltyStrength; };
+export type SFInputs = { senderCenteringDensity: CorePenaltyStrength; selfPromotionalWeight: CorePenaltyStrength; senderNarrativeDominance: CorePenaltyStrength; readerMarginalizationPenalty: CorePenaltyStrength; };
+export type FLInputs = { genericAudienceFraming: CorePenaltyStrength; situationalOversimplification: CorePenaltyStrength; categoryFlatteningDensity: CorePenaltyStrength; roleReductionPenalty: CorePenaltyStrength; };
+export type MIInputs = { roleMismatch: CorePenaltyStrength; authorityMisread: CorePenaltyStrength; contextMisread: CorePenaltyStrength; readerPositionMismatchPenalty: CorePenaltyStrength; };
+export type RPTInputs = { RA: number; CA: number; PR: number; NP: number; TS: number; };
+export type PCPInputs = { roleDeficit: number; contextDeficit: number; powerDeficit: number; toneDeficit: number; suppressionDeficit: number; };
+export type PRCInputs = { rpiEarly: number; rpiLate: number; };
+export type PHInputs = { earlyMispositioning: number; persistenceFactor: number; };
+export type PDVInputs = { rpiStart: number; rpiEnd: number; unitCount: number; };
+export type RpiAlgorithmInputs = { RA: RAInputs; CA: CAInputs; PR: PRInputs; NP: NPInputs; TS: TSInputs; SF: SFInputs; FL: FLInputs; MI: MIInputs; RPT?: Partial<RPTInputs>; PCP?: Partial<PCPInputs>; PRC?: Partial<PRCInputs>; PH?: Partial<PHInputs>; PDV?: Partial<PDVInputs>; relationship: RpiRelationship; purpose: RpiPurpose; edgeType?: RpiEdgeType; };

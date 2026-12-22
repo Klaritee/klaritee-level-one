@@ -1,0 +1,1 @@
+export function buildStructuralMaps(input: { sentences: string[]; askZones: number[]; valueZones: number[]; contextAnchors: number[]; }) { return { sentenceCount: input.sentences.length, askZones: input.askZones, valueZones: input.valueZones, contextAnchors: input.contextAnchors }; }

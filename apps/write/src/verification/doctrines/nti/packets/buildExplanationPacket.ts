@@ -1,0 +1,1 @@
+export function buildExplanationPacket(args: { doctrineExplanation: string; improvementGuidance: string[]; tensionShiftSummary: string; }) { return { doctrineExplanation: args.doctrineExplanation, improvementGuidance: args.improvementGuidance, tensionShiftSummary: args.tensionShiftSummary }; }

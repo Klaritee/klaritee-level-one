@@ -1,0 +1,2 @@
+import { FVR_THRESHOLDS } from '../../contracts/thresholds';
+export function computeFvrClassification(fvr: number): 'high efficiency' | 'acceptable' | 'inefficient' | 'rejection likely' { if (fvr < FVR_THRESHOLDS.HIGH_EFFICIENCY_MAX) return 'high efficiency'; if (fvr <= FVR_THRESHOLDS.ACCEPTABLE_MAX) return 'acceptable'; if (fvr <= FVR_THRESHOLDS.INEFFICIENT_MAX) return 'inefficient'; return 'rejection likely'; }

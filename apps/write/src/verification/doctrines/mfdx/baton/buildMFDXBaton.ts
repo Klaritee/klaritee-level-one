@@ -1,0 +1,2 @@
+import type { MfdxDoctrineOutput } from '../contracts/outputs';
+export function buildMFDXBaton(output: MfdxDoctrineOutput) { return { doctrineId: 'MFDX', doctrineVersion: '2026.1.0', intentDensityState: output.intentDensity, meaningFrictionState: output.meaningFriction, differentialState: output.mfdx, doctrineReasonCodeRefs: output.doctrineReasonCodes, qualifiedAbsenceRefs: [] as string[], contradictionRefs: [] as string[], witnessDigest: null, reasoningDigest: null, receiptDigestRefs: null, resolutionClass: output.resolutionClass }; }

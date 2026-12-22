@@ -1,0 +1,1 @@
+export function computeEscrowIntegrity(input: { batonIntegrityPassed: boolean; traceIntegrityPassed: boolean; canonicalHashMatch: boolean; }) { return Math.max(0, Math.min(1, (input.batonIntegrityPassed ? 0.34 : 0) + (input.traceIntegrityPassed ? 0.33 : 0) + (input.canonicalHashMatch ? 0.33 : 0))); }

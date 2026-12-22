@@ -1,0 +1,5 @@
+export type FvrEvidenceState = 'PRESENT' | 'ABSENT_EXPECTED' | 'ABSENT_ACCEPTABLE' | 'MISALIGNED' | 'SUPPRESSED' | 'FRAGMENTED' | 'CONFLICTING' | 'INSUFFICIENT_SCOPE';
+export type FvrTruthState = 'TRUE' | 'FALSE' | 'BLOCKED';
+export type FvrResolutionClass = 'HIGH_EFFICIENCY' | 'ACCEPTABLE' | 'INEFFICIENT' | 'REJECTION_LIKELY' | 'BLOCKED';
+export type FvrVariableOutput = { variableId: 'TF' | 'CF' | 'EF' | 'RF' | 'DF' | 'IV' | 'RV' | 'OV' | 'UV' | 'FRICTION' | 'VALUE' | 'FVT' | 'DELTA' | 'TRADEOFF' | 'EFFICIENCY_PRESSURE'; score: number; evidenceState: FvrEvidenceState; truthState: FvrTruthState; reasonCodes: string[]; explanation: string; batonContribution: Record<string, unknown>; };
+export type FvrDoctrineOutput = { doctrineId: 'FVR'; friction: number; value: number; fvr: number; band: string; doctrineTruthState: FvrTruthState; resolutionClass: FvrResolutionClass; doctrineReasonCodes: string[]; variables: Record<string, FvrVariableOutput>; baton: Record<string, unknown>; explanation: string; audit: Record<string, unknown>; };

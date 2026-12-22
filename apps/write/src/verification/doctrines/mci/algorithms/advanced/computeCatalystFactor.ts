@@ -1,0 +1,1 @@
+export function computeCatalystFactor(input: { closureCoherence: number; backtraceStability: number; forwardProjectionStability: number; actionBend: number; }) { return Math.max(0, Math.min(1, input.closureCoherence * 0.30 + input.backtraceStability * 0.20 + input.forwardProjectionStability * 0.20 + input.actionBend * 0.30)); }

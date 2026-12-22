@@ -1,0 +1,2 @@
+import { buildMTETrace } from '../algorithms/advanced/buildMTETrace';
+export function buildAuditPacket(args: { score: number; tensor: { clarity: number; reciprocity: number; continuity: number; emotion: number; action: number; position: number; tension: number; efficiency: number; }; dominantDeficit: string; replayStability: number; escrowIntegrity: number; catalystFactor: number; }) { return buildMTETrace(args); }

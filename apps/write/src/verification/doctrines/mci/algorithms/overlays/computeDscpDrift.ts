@@ -1,0 +1,1 @@
+export function computeDscpDrift(input: { ILS: number; MFDX: number; ESG: number; RPI: number; }) { const netMeaning = Math.max(0, Math.min(1, (input.MFDX + 1) / 2)); const syntheticDrift = Math.max(0, (1 - input.ESG) + (1 - input.RPI) - netMeaning); return Math.max(0, Math.min(1, (input.ILS * 0.45) + (syntheticDrift * 0.55))); }

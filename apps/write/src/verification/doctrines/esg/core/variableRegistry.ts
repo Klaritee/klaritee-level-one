@@ -1,0 +1,17 @@
+export const ESG_VARIABLE_REGISTRY = {
+  EP: { label: 'Emotional Precision', role: 'CORE', direction: 'HIGHER_IS_BETTER' },
+  SF: { label: 'Situational Fit', role: 'CORE', direction: 'HIGHER_IS_BETTER' },
+  RMA: { label: 'Reader Mirror Accuracy', role: 'CORE', direction: 'HIGHER_IS_BETTER' },
+  NST: { label: 'Non-Synthetic Tone', role: 'CORE', direction: 'HIGHER_IS_BETTER' },
+  GE: { label: 'Generic Emotion Density', role: 'SUPPORTING', direction: 'HIGHER_IS_WORSE' },
+  EM: { label: 'Emotional Mismatch', role: 'SUPPORTING', direction: 'HIGHER_IS_WORSE' },
+  EI: { label: 'Emotional Inflation', role: 'SUPPORTING', direction: 'HIGHER_IS_WORSE' },
+  EST: { label: 'Emotional Specificity Tensor', role: 'ADVANCED', direction: 'MIXED' },
+  DED: { label: 'Dominant Emotional Deficit', role: 'ADVANCED', direction: 'HIGHER_IS_WORSE' },
+  ECP: { label: 'Emotional Cascade Probability', role: 'ADVANCED', direction: 'HIGHER_IS_WORSE' },
+  ERC: { label: 'Emotional Recovery Coefficient', role: 'ADVANCED', direction: 'HIGHER_IS_BETTER' },
+  EH: { label: 'Emotional Hysteresis', role: 'ADVANCED', direction: 'HIGHER_IS_WORSE' },
+  EGV: { label: 'Emotional Gradient Vector', role: 'ADVANCED', direction: 'MIXED' },
+  DELTA: { label: 'ESG Delta', role: 'ADVANCED', direction: 'MIXED' },
+  TRADEOFF: { label: 'Emotional Tradeoff Detector', role: 'ADVANCED', direction: 'HIGHER_IS_WORSE' },
+} as const;

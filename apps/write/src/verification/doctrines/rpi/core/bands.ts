@@ -1,0 +1,9 @@
+export type RpiBandKey = 'MISPOSITIONED' | 'WEAK_POSITIONING' | 'ACCEPTABLE' | 'STRONG_ALIGNMENT' | 'PRECISION_POSITIONING';
+export type RpiBand = { key: RpiBandKey; min: number; max: number; label: string; behavioralMeaning: string; likelyReaderOutcome: string; doctrineExplanation: string; };
+export const RPI_BANDS: RpiBand[] = [
+  { key: 'MISPOSITIONED', min: 0.0, max: 0.20, label: 'Mispositioned', behavioralMeaning: 'Reader role is incorrect, reduced, or degraded.', likelyReaderOutcome: 'Disengagement due to subtle disrespect or obvious misfit.', doctrineExplanation: 'The message reshapes the reader into a convenient abstraction.' },
+  { key: 'WEAK_POSITIONING', min: 0.20, max: 0.40, label: 'Weak Positioning', behavioralMeaning: 'Partial positional accuracy with meaningful distortion.', likelyReaderOutcome: 'Reader feels slightly off-positioned or generically framed.', doctrineExplanation: 'The message treats the reader with partial fit but insufficient integrity.' },
+  { key: 'ACCEPTABLE', min: 0.40, max: 0.60, label: 'Acceptable', behavioralMeaning: 'Structurally correct but not precise.', likelyReaderOutcome: 'The reader can tolerate the message, but it is not fully aligned.', doctrineExplanation: 'Positioning is lawful but not maximally accurate.' },
+  { key: 'STRONG_ALIGNMENT', min: 0.60, max: 0.80, label: 'Strong Alignment', behavioralMeaning: 'Reader is properly positioned with good contextual fit.', likelyReaderOutcome: 'Reader feels respected as an actual actor in a real situation.', doctrineExplanation: 'The message recognizes role, context, power, and tone with strong integrity.' },
+  { key: 'PRECISION_POSITIONING', min: 0.80, max: 1.00, label: 'Precision Positioning', behavioralMeaning: 'Reader is treated exactly as they exist.', likelyReaderOutcome: 'The message lands with high trust and positional accuracy.', doctrineExplanation: 'The reader is neither flattened nor manipulated into a sender-serving role.' },
+];

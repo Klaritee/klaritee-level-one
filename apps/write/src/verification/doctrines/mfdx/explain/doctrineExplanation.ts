@@ -1,0 +1,2 @@
+import type { MfdxDoctrineOutput } from '../contracts/outputs';
+export function doctrineExplanation(output: MfdxDoctrineOutput): string { return [`MFDX score: ${output.mfdx.toFixed(2)} (${output.band}).`, `Intent density: ${output.intentDensity.toFixed(2)}, Meaning friction: ${output.meaningFriction.toFixed(2)}.`, `Primary doctrine reasons: ${output.doctrineReasonCodes.join(', ') || 'none'}.`].join(' '); }

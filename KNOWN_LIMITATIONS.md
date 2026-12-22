@@ -34,6 +34,28 @@ These are operating requirements and scope boundaries of this release.
 - The Focus MCP server scopes file reads strictly to directories listed in `KLARITEE_FOCUS_MCP_ALLOWED_ROOTS`. When unset, text analysis and other tools run normally while file access remains off.
 - The Focus MCP server accepts up to 8 MiB of text and 10 MB per file. Responses stay within fixed UTF-8 byte ceilings rather than model-specific token counts, while large inputs still require proportional memory and runtime to analyze.
 
+## Klaritee Writing Engine
+
+These are operating requirements and scope boundaries of this release.
+
+- The Writing Engine is built and tested on Node.js 24 and declares Node.js 24 or newer. Its
+  determinism check also passes on Node.js 22.
+- The release serves one API route, `POST /api/write-analyze`. The single-doctrine and `/v1/drafts`
+  endpoints of the private hosted service are not part of it.
+- Determinism covers identical text after outer whitespace is trimmed. Any other difference in the
+  text, including line endings or Unicode normalization, is a different input with different hashes.
+- This release contains no calibration studies. Bands, weights, and thresholds are the engine's own
+  deterministic values, and its results describe writing structure rather than predict outcomes.
+- `WRITE_ENGINE_KEY` is one shared key. The route has no per-user keys and no rate limiting. The
+  workspace page sends no key, so with a key set the page returns `Unauthorized`.
+- Request bodies are limited to 1 MB.
+- As in the source repository, test files are compiled for Jest without type checking. Strict type
+  checking covers the engine and the application. Eight type errors exist in four copied test
+  files, and they do not affect any test result.
+- The copied engine and test files are unchanged, so ESLint reports 77 warnings in them (52 in `src`,
+  25 in `tests`): `any` types, unused variables, `require` calls, and one unused directive. Release
+  code has none.
+
 ## All applications
 
 - Findings are engineering output, not legal, financial, compliance, or professional advice.

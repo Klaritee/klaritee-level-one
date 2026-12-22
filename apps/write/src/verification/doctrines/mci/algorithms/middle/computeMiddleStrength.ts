@@ -1,0 +1,1 @@
+export function computeMiddleStrength(input: { middleContinuity: number; middleEmotion: number; middleMomentum: number; }): number { return (input.middleContinuity * 0.35 + input.middleEmotion * 0.30 + input.middleMomentum * 0.35); }

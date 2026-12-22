@@ -1,0 +1,1 @@
+export function computeServiceFunctionality(input: { OGC: number; FVR: number; RATH: number; }) { const efficiency = Math.max(0, Math.min(1, 1 / (1 + input.FVR))); return Math.max(0, Math.min(1, (input.OGC * 0.35) + (efficiency * 0.35) + (input.RATH * 0.30))); }

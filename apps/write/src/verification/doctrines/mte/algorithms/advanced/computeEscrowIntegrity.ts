@@ -1,0 +1,2 @@
+import { clamp01 } from '../../math/clamp01';
+export function computeEscrowIntegrity(input: { batonIntegrityPassed: boolean; traceIntegrityPassed: boolean; upstreamCount: number; expectedUpstreamCount: number; }) { const ratio = input.expectedUpstreamCount <= 0 ? 0 : input.upstreamCount / input.expectedUpstreamCount; const gates = (input.batonIntegrityPassed ? 0.5 : 0) + (input.traceIntegrityPassed ? 0.5 : 0); return clamp01((ratio * 0.50) + (gates * 0.50)); }

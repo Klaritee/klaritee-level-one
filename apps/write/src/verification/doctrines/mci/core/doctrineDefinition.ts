@@ -1,0 +1,1 @@
+export const MCI_DOCTRINE_DEFINITION = { id: 'MCI', label: 'Meaning Curvature Index', definition: 'Measures how meaning evolves across the message trajectory.', purpose: 'Determine whether a message gets stronger or weaker as it progresses.', canonicalPosition: 'Narrative geometry doctrine in DMA-v2.', canonicalLaw: 'Meaning must bend toward action, not away from it.' };

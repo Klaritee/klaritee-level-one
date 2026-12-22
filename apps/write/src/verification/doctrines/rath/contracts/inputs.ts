@@ -1,0 +1,1 @@
+export type RathAlgorithmInputs = { doctrines: { RTI: number; OGC: number; CTS: number; ESG: number; RPI: number; NTI: number; }; previousRath?: number; purpose: 'NUDGE' | 'FOLLOW_UP' | 'PROPOSAL' | 'PRICING' | 'RESOURCE' | 'RECONNECT'; edgeType?: 'LOW_COMMITMENT' | 'HIGH_COMMITMENT' | 'NONE'; };

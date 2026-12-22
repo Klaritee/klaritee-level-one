@@ -1,0 +1,5 @@
+export type NtiEvidenceState = 'PRESENT' | 'ABSENT_EXPECTED' | 'ABSENT_ACCEPTABLE' | 'MISALIGNED' | 'SUPPRESSED' | 'FRAGMENTED' | 'CONFLICTING' | 'INSUFFICIENT_SCOPE';
+export type NtiTruthState = 'TRUE' | 'FALSE' | 'BLOCKED';
+export type NtiResolutionClass = 'HIGH_INTEGRITY' | 'STRONG' | 'PARTIAL' | 'WEAK' | 'FLAT' | 'BLOCKED';
+export type NtiVariableOutput = { variableId: 'TP' | 'TR' | 'TM' | 'TD' | 'RS' | 'FT' | 'TF' | 'TS' | 'NTT' | 'DTD' | 'TCP' | 'TRC' | 'TH' | 'TC' | 'DELTA' | 'TRADEOFF'; score: number; evidenceState: NtiEvidenceState; truthState: NtiTruthState; reasonCodes: string[]; explanation: string; batonContribution: Record<string, unknown>; };
+export type NtiDoctrineOutput = { doctrineId: 'NTI'; ntiBase: number; ntiFinal: number; band: string; doctrineTruthState: NtiTruthState; resolutionClass: NtiResolutionClass; doctrineReasonCodes: string[]; variables: Record<string, NtiVariableOutput>; baton: Record<string, unknown>; explanation: string; audit: Record<string, unknown>; };

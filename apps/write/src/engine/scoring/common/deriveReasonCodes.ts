@@ -1,0 +1,1 @@
+export function deriveReasonCodes(scores: Record<string, number>, thresholds: Record<string, { code: string; trigger: (v: number) => boolean }>): string[] { const codes: string[] = []; for (const [key, threshold] of Object.entries(thresholds)) { if (scores[key] !== undefined && threshold.trigger(scores[key])) codes.push(threshold.code); } return codes; }

@@ -1,0 +1,1 @@
+export function computeForwardProjectionStability(input: { forwardReplayPassed: boolean; canonicalHashMatch: boolean; batonIntegrityPassed: boolean; }) { return Math.max(0, Math.min(1, (input.forwardReplayPassed ? 0.40 : 0) + (input.canonicalHashMatch ? 0.35 : 0) + (input.batonIntegrityPassed ? 0.25 : 0))); }

@@ -3,13 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "install:all": "npm ci --prefix apps/checkpoint-v0 && npm ci --prefix apps/verify && npm ci --prefix apps/legal-knowledge-base && npm ci --prefix apps/focus",
+    "install:all": "npm ci --prefix apps/checkpoint-v0 && npm ci --prefix apps/verify && npm ci --prefix apps/legal-knowledge-base && npm ci --prefix apps/focus && npm ci --prefix apps/write",
     "dev:checkpoint": "npm --prefix apps/checkpoint-v0 run dev",
     "dev:verify": "npm --prefix apps/verify run dev -- -p 3001",
     "dev:legal-knowledge-base": "npm --prefix apps/legal-knowledge-base run dev",
     "dev:focus": "npm --prefix apps/focus run dev",
-    "build": "npm --prefix apps/checkpoint-v0 run build && npm --prefix apps/verify run build && npm --prefix apps/legal-knowledge-base run build && npm --prefix apps/focus run build",
-    "test": "npm --prefix apps/verify test -- --ci && npm --prefix apps/legal-knowledge-base test && npm --prefix apps/focus test"
+    "dev:write": "npm --prefix apps/write run dev",
+    "build": "npm --prefix apps/checkpoint-v0 run build && npm --prefix apps/verify run build && npm --prefix apps/legal-knowledge-base run build && npm --prefix apps/focus run build && npm --prefix apps/write run build",
+    "test": "npm --prefix apps/verify test -- --ci && npm --prefix apps/legal-knowledge-base test && npm --prefix apps/focus test && npm --prefix apps/write test"
   },
   "engines": {
     "node": ">=22"

@@ -1,0 +1,1 @@
+export function computeEndStrength(input: { endAction: number; endResolution: number; endDirection: number; }): number { return (input.endAction * 0.40 + input.endResolution * 0.30 + input.endDirection * 0.30); }

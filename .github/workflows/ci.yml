@@ -79,3 +79,29 @@ jobs:
         working-directory: apps/focus
       - run: npm run build
         working-directory: apps/focus
+
+  write:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/write/package-lock.json
+      - run: npm ci
+        working-directory: apps/write
+      - run: npm run assert:public-boundary
+        working-directory: apps/write
+      - run: npm run verify:release
+        working-directory: apps/write
+      - run: npm run lint
+        working-directory: apps/write
+      - run: npm run typecheck
+        working-directory: apps/write
+      - run: npm test
+        working-directory: apps/write
+      - run: npm run test:determinism
+        working-directory: apps/write
+      - run: npm run build
+        working-directory: apps/write

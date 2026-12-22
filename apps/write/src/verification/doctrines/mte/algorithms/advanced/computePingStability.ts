@@ -1,0 +1,1 @@
+export function computePingStability(input: { replayPassed: boolean; byteIdentical: boolean; canonicalHashMatch: boolean; }) { return input.replayPassed && input.byteIdentical && input.canonicalHashMatch ? 1 : 0; }

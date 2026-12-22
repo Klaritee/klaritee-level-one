@@ -1,0 +1,4 @@
+export const RATH_DOCTRINE_ID = 'RATH' as const;
+export const RATH_DOCTRINE_VERSION = '2026.1.0' as const;
+export const RATH_WEIGHTS = { RTI: 0.30, OGC: 0.25, CTS: 0.15, ESG: 0.10, RPI: 0.10, NTI: 0.10 } as const;
+export const RATH_THRESHOLDS = { PASSIVE_MAX: 0.40, ATTENTION_MAX: 0.60, CONSIDERATION_MAX: 0.75, ACTIVATION_MIN: 0.750001, RTI_CAP_TRIGGER: 0.40, RTI_CAP_MAX: 0.60 } as const;

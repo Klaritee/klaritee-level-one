@@ -1,0 +1,1 @@
+export function buildMFDXTrace(input: { mfdx: number; intentDensity: number; meaningFriction: number; classification: string; }) { return { mfdx: input.mfdx, intentDensity: input.intentDensity, meaningFriction: input.meaningFriction, classification: input.classification }; }

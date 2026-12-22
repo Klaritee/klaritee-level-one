@@ -1,0 +1,5 @@
+import { buildMTEBaton } from './buildMTEBaton';
+export type MteToMfdxBridge = { transferState: number; clarityState: number; reciprocityState: number; continuityState: number; emotionState: number; actionState: number; positionState: number; tensionState: number; efficiencyState: number; doctrineReasonCodeRefs: string[]; resolutionClass: string; };
+export function buildMFDXBridge(baton: ReturnType<typeof buildMTEBaton>, output: { contributions: { clarity: number; reciprocity: number; continuity: number; emotion: number; action: number; position: number; tension: number; efficiency: number; }; }): MteToMfdxBridge {
+  return { transferState: baton.transferState, clarityState: output.contributions.clarity, reciprocityState: output.contributions.reciprocity, continuityState: output.contributions.continuity, emotionState: output.contributions.emotion, actionState: output.contributions.action, positionState: output.contributions.position, tensionState: output.contributions.tension, efficiencyState: output.contributions.efficiency, doctrineReasonCodeRefs: baton.doctrineReasonCodeRefs, resolutionClass: baton.resolutionClass };
+}

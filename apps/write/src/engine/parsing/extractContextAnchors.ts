@@ -1,0 +1,1 @@
+export function extractContextAnchors(sentences: string[]): number[] { const contextTerms = /following up|as discussed|per our|regarding|based on|given the/i; return sentences.map((s, i) => contextTerms.test(s) ? i : -1).filter(i => i >= 0); }

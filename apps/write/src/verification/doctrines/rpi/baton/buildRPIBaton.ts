@@ -1,0 +1,4 @@
+import type { RpiDoctrineOutput } from '../contracts/outputs';
+export function buildRPIBaton(output: RpiDoctrineOutput) {
+  return { doctrineId: 'RPI', doctrineVersion: '2026.1.0', roleAccuracyState: output.variables.RA.score, contextAlignmentState: output.variables.CA.score, powerRespectState: output.variables.PR.score, nonPatronizingState: output.variables.NP.score, targetSuppressionState: output.variables.TS.score, selfFramingBiasState: output.variables.SF.score, flatteningState: output.variables.FL.score, misidentificationState: output.variables.MI.score, doctrineReasonCodeRefs: output.doctrineReasonCodes, qualifiedAbsenceRefs: [] as string[], contradictionRefs: [] as string[], witnessDigest: null, reasoningDigest: null, receiptDigestRefs: null, resolutionClass: output.resolutionClass };
+}

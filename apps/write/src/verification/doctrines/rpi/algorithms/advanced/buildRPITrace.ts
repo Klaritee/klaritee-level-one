@@ -1,0 +1,1 @@
+export function buildRPITrace(input: { score: number; tensor: { role: number; context: number; authority: number; tone: number; suppression: number; }; dominantDeficit: string; }) { return { score: input.score, tensor: input.tensor, dominant_deficit: input.dominantDeficit }; }

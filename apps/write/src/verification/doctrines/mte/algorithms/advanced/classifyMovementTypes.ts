@@ -1,0 +1,1 @@
+export function classifyMovementTypes(delta: number) { if (delta > 0.20) return 'TRANSFER_SURGE'; if (delta > 0.05) return 'TRANSFER_GAIN'; if (delta < -0.20) return 'TRANSFER_COLLAPSE'; if (delta < -0.05) return 'TRANSFER_DECAY'; return 'STABLE'; }

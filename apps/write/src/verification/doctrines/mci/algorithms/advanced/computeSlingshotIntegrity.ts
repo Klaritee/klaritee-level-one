@@ -1,0 +1,1 @@
+export function computeSlingshotIntegrity(input: { backtraceStability: number; forwardProjectionStability: number; pingStability: number; escrowIntegrity: number; }) { return Math.max(0, Math.min(1, input.backtraceStability * 0.30 + input.forwardProjectionStability * 0.30 + input.pingStability * 0.20 + input.escrowIntegrity * 0.20)); }

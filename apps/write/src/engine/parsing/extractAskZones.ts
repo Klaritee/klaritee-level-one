@@ -1,0 +1,1 @@
+export function extractAskZones(sentences: string[]): number[] { const askTerms = /reply|approve|confirm|schedule|review|decide|submit|sign/i; return sentences.map((s, i) => askTerms.test(s) ? i : -1).filter(i => i >= 0); }

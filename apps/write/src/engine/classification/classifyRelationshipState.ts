@@ -1,0 +1,1 @@
+export function classifyRelationshipState(text: string): 'cold' | 'warm' | 'active' | 'established' { const t = text.toLowerCase(); if (/as discussed|per our|our ongoing/.test(t)) return 'established'; if (/following up|per our call/.test(t)) return 'active'; if (/we met|referred by/.test(t)) return 'warm'; return 'cold'; }

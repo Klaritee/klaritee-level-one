@@ -1,0 +1,1 @@
+export type MteAuditPacket = { score: number; tensor: { clarity: number; reciprocity: number; continuity: number; emotion: number; action: number; position: number; tension: number; efficiency: number; }; dominant_deficit: string; replay_stability: number; escrow_integrity: number; catalyst_factor: number; };

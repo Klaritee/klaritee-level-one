@@ -1,0 +1,1 @@
+export function classifyMessageTemperature(text: string): 'cool' | 'warm' | 'hot' { const t = text.toLowerCase(); if (/urgent|critical|p0|outage|emergency/.test(t)) return 'hot'; if (/concerned|worried|pressure|deadline/.test(t)) return 'warm'; return 'cool'; }

@@ -1,0 +1,4 @@
+import type { NtiDoctrineOutput } from '../contracts/outputs';
+export function buildNTIBaton(output: NtiDoctrineOutput) {
+  return { doctrineId: 'NTI', doctrineVersion: '2026.1.0', tensionPresenceState: output.variables.TP.score, tensionRelevanceState: output.variables.TR.score, tensionMomentumState: output.variables.TM.score, tensionDirectionState: output.variables.TD.score, resolutionStructureState: output.variables.RS.score, falseTensionState: output.variables.FT.score, fragmentationState: output.variables.TF.score, suppressionState: output.variables.TS.score, doctrineReasonCodeRefs: output.doctrineReasonCodes, qualifiedAbsenceRefs: [] as string[], contradictionRefs: [] as string[], witnessDigest: null, reasoningDigest: null, receiptDigestRefs: null, resolutionClass: output.resolutionClass };
+}

@@ -1,0 +1,11 @@
+export const CTS_THRESHOLDS = {
+  CC_LOW: 0.40,
+  RM_LOW: 0.40,
+  DTC_LOW: 0.40,
+  TC_LOW: 0.40,
+  CR_HIGH: 0.55,
+  GC_HIGH: 0.50,
+  SP_LOW: 0.35,
+  CONTINUITY_DEBT_ELEVATED: 0.55,
+  CONTINUITY_DEBT_SEVERE: 0.75,
+} as const;

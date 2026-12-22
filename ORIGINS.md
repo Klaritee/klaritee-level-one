@@ -8,6 +8,7 @@ The four reference systems were assembled from exact historical Klaritee source 
 | Verify Reference and Contracts Reference | `Klaritee/klaritee-verify` | `1ca90624d67c6bd5fa0f8267aa2807735bcc11d6` |
 | Legal Knowledge Base Reference | `Klaritee/legal-Knowledge-base` | `f1fdc3200531d2cb7373347142bba3662feb06c1` |
 | Klaritee Focus | `Klaritee/klaritee-focus` | `6fccea60e6a03a55b4ad29b9a0fd3376f94de14c` |
+| Klaritee Writing Engine | `Klaritee/klaritee-writing-engine` | `1795bd0e60250e7a09e5f5e8d6c4d18ce47a5527` |
 
 Release-specific changes to the reference systems are intentionally narrow:
 
@@ -57,3 +58,44 @@ This release adds a local MCP server to Klaritee Focus. Changes:
 - moved the term ordering rule into `src/craneShoree/presentation/termOrder.ts`, so the grouped term view and the MCP term index share one definition. Group and occurrence order are unchanged, and tests compare them with the previous ordering.
 - added `@modelcontextprotocol/server` and `zod` 4.6.7 as runtime dependencies and `@modelcontextprotocol/client` as a development dependency.
 - made `npm test` run the MCP tests after the existing Focus tests.
+
+## Klaritee Writing Engine
+
+The Klaritee Writing Engine was added in `apps/write` as files without its Git history, from
+`Klaritee/klaritee-writing-engine` at `1795bd0e60250e7a09e5f5e8d6c4d18ce47a5527`. The engine
+source at that commit is identical to the earlier commit `799ff5c`, because the two later commits
+changed only the Replication Edition.
+
+Of the 1,610 files at that commit, 1,225 are copied byte for byte. `apps/write/RELEASE_MANIFEST.json`
+records the SHA-256 of each, and `npm run verify:release` checks them. Release changes:
+
+- licensed `apps/write` under AGPL-3.0.
+- excluded the Replication Edition (78 files): the edition seal, serialized issuance, the paid
+  specification, and its documents.
+- excluded the private hosted Express server and its routes (22 files in `src/api` and `src/index.ts`),
+  the single-doctrine ILS lab endpoints (3 files), the admin lab pages and sandbox (3 files in
+  `src/focus/admin`) with the page that documents them, the internal diagnostic output (33 files in
+  `docs/adversarial-diagnostic`), the Vercel deployment files (4 files), and one investigation script.
+- excluded 212 empty or one-byte placeholder files that nothing imports.
+- excluded `src/domain/types/expectation.ts` and `src/verification/adversarial/adversarialRunner.ts`,
+  which fail strict type checking at the source commit and which nothing imports.
+- kept the eight text-to-input converters in `src/focus/admin/*-lab/` and the ILS lab runner and
+  fixtures at their original paths, because the relay and an ILS test import them. The folder name
+  comes from the source repository and is unrelated to Klaritee Focus.
+- excluded the 16 test files (100 tests) that test the private Express server. The other 143 test
+  files (1,575 tests) are included unchanged and pass.
+- replaced the source package, TypeScript, Next.js, and ignore configuration with release versions,
+  kept the Jest configuration byte for byte, and pinned dependencies to the versions in the source
+  lockfile.
+- served the existing response pipeline, `handleWriteAnalyze`, at `POST /api/write-analyze` through
+  `lib/writeAnalyzeHttp.ts`. The response body is unchanged. The adapter keeps the source service's
+  optional `WRITE_ENGINE_KEY` bearer gate and 1 MB body limit, and returns JSON errors for invalid JSON,
+  oversized bodies, and engine failures.
+- moved the workspace page from `/write` to `/`, read audit fields without `any`, and added a Findings
+  panel that highlights a finding-family span only when its offsets reproduce its excerpt exactly.
+- moved the server to port 3003 and required Node.js 24.
+- ran `dev`, `build`, and `start` through `scripts/next.mjs`, which turns off Next.js usage telemetry so the application makes no outside network call.
+- added 26 release tests for the HTTP route and finding spans, a repeat-run byte-identity check
+  against committed hashes, release-manifest verification, and a public-boundary guard.
+- replaced the README and added SETUP.md.
+

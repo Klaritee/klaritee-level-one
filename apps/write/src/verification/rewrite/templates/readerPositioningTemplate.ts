@@ -1,0 +1,1 @@
+export function readerPositioningTemplate(input: { responsibility: string; framing: string; }) { return `For someone managing ${input.responsibility}, the relevant issue is usually ${input.framing}.`; }

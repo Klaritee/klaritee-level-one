@@ -1,0 +1,17 @@
+import type { NtiPurpose, NtiRelationship, NtiEdgeType } from '../core/edgeTypes';
+export type CoreSignalStrength = number;
+export type CorePenaltyStrength = number;
+export type TPInputs = { transitionIndicatorPresence: CoreSignalStrength; problemOpportunityFraming: CoreSignalStrength; decisionPointPresence: CoreSignalStrength; stakesIntroductionPresence: CoreSignalStrength; noTensionPenalty: CorePenaltyStrength; inertOpeningPenalty: CorePenaltyStrength; };
+export type TRInputs = { readerSituationAlignment: CoreSignalStrength; contextMatchedTension: CoreSignalStrength; relevantDecisionLinkage: CoreSignalStrength; readerSpecificPressureAlignment: CoreSignalStrength; irrelevantTensionPenalty: CorePenaltyStrength; genericPressurePenalty: CorePenaltyStrength; };
+export type TMInputs = { sentenceToSentencePressureContinuity: CoreSignalStrength; escalationConsistency: CoreSignalStrength; forwardPressureSustainment: CoreSignalStrength; transitionCarryoverPresence: CoreSignalStrength; momentumDropPenalty: CorePenaltyStrength; staticMiddlePenalty: CorePenaltyStrength; };
+export type TDInputs = { outcomeDirectionPresence: CoreSignalStrength; nextStepVectorPresence: CoreSignalStrength; destinationClarityPresence: CoreSignalStrength; narrativeAimPresence: CoreSignalStrength; weakDirectionPenalty: CorePenaltyStrength; circularityPenalty: CorePenaltyStrength; };
+export type RSInputs = { clearResolutionPresence: CoreSignalStrength; actionImplicationPresence: CoreSignalStrength; closureToMotionPresence: CoreSignalStrength; resolutionSpecificityPresence: CoreSignalStrength; unresolvedTensionPenalty: CorePenaltyStrength; noResolutionPenalty: CorePenaltyStrength; };
+export type FTInputs = { artificialUrgencyDensity: CorePenaltyStrength; manufacturedStakesDensity: CorePenaltyStrength; falseScarcityPenalty: CorePenaltyStrength; forcedPressurePenalty: CorePenaltyStrength; };
+export type TFInputs = { introducedButDroppedTension: CorePenaltyStrength; scatteredPressureDensity: CorePenaltyStrength; brokenThreadPenalty: CorePenaltyStrength; unresolvedBranchPenalty: CorePenaltyStrength; };
+export type TSInputs = { avoidedStakesDensity: CorePenaltyStrength; politenessNeutralizationDensity: CorePenaltyStrength; tensionDeflectionPenalty: CorePenaltyStrength; lowConsequenceSuppressionPenalty: CorePenaltyStrength; };
+export type NTTInputs = { TP: number; TR: number; TM: number; TD: number; RS: number; };
+export type TCPInputs = { presenceDeficit: number; relevanceDeficit: number; momentumDeficit: number; directionDeficit: number; structureDeficit: number; };
+export type TRCInputs = { ntiEarly: number; ntiLate: number; };
+export type THInputs = { weakOpening: number; persistenceFactor: number; };
+export type TCInputs = { ntiStart: number; ntiEnd: number; unitCount: number; };
+export type NtiAlgorithmInputs = { TP: TPInputs; TR: TRInputs; TM: TMInputs; TD: TDInputs; RS: RSInputs; FT: FTInputs; TF: TFInputs; TS: TSInputs; NTT?: Partial<NTTInputs>; TCP?: Partial<TCPInputs>; TRC?: Partial<TRCInputs>; TH?: Partial<THInputs>; TC?: Partial<TCInputs>; purpose: NtiPurpose; relationship: NtiRelationship; edgeType?: NtiEdgeType; };

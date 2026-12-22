@@ -1,0 +1,9 @@
+export type EvidenceState =
+  | 'PRESENT'
+  | 'ABSENT_EXPECTED'
+  | 'ABSENT_ACCEPTABLE'
+  | 'MISALIGNED'
+  | 'SUPPRESSED'
+  | 'FRAGMENTED'
+  | 'CONFLICTING'
+  | 'INSUFFICIENT_SCOPE';

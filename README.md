@@ -113,6 +113,7 @@ Requires Node.js 22+ and `npm` after `npm run install:all`:
 | Path | What's inside |
 | --- | --- |
 | [`apps/focus`](apps/focus/README.md) | **Klaritee Focus:** deterministic contract engine, local API, MCP server, reports, Chrome extension, and Word add-in (AGPL-3.0) |
+| [`apps/write`](apps/write/README.md) | **Klaritee Writing Engine:** deterministic twelve-doctrine writing-verification engine, browser workspace, and local API (AGPL-3.0) |
 | [`apps/verify`](apps/verify) | Verify Reference and 43-detector Contracts Reference |
 | [`apps/legal-knowledge-base`](apps/legal-knowledge-base/README.md) | Standalone legal-reference API and CUAD-derived runtime |
 | [`apps/checkpoint-v0`](apps/checkpoint-v0/README.md) | Earliest local prototype |
@@ -122,6 +123,7 @@ Requires Node.js 22+ and `npm` after `npm run install:all`:
 ## License
 
 - **Klaritee Focus (`apps/focus`)** is licensed under the **GNU Affero General Public License v3.0** ([apps/focus/LICENSE](apps/focus/LICENSE)). Running a modified version as a network service requires offering its users the corresponding source code under AGPL-3.0.
+- **Klaritee Writing Engine (`apps/write`)** is licensed under the **GNU Affero General Public License v3.0** ([apps/write/LICENSE](apps/write/LICENSE)). Running a modified version as a network service requires offering its users the corresponding source code under AGPL-3.0.
 - **Everything else in this repository** is licensed under the **Apache License 2.0** ([LICENSE](LICENSE)).
 - **Legal Knowledge Base runtime data** derives from CUAD v1 by The Atticus Project under **CC BY 4.0** ([NOTICE](NOTICE)).
 

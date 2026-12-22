@@ -1,0 +1,5 @@
+export type RpiEvidenceState = 'PRESENT' | 'ABSENT_EXPECTED' | 'ABSENT_ACCEPTABLE' | 'MISALIGNED' | 'SUPPRESSED' | 'FRAGMENTED' | 'CONFLICTING' | 'INSUFFICIENT_SCOPE';
+export type RpiTruthState = 'TRUE' | 'FALSE' | 'BLOCKED';
+export type RpiResolutionClass = 'PRECISE' | 'STRONG' | 'ACCEPTABLE' | 'WEAK' | 'MISPOSITIONED' | 'BLOCKED';
+export type RpiVariableOutput = { variableId: 'RA' | 'CA' | 'PR' | 'NP' | 'TS' | 'SF' | 'FL' | 'MI' | 'RPT' | 'DPD' | 'PCP' | 'PRC' | 'PH' | 'PDV' | 'DELTA' | 'TRADEOFF'; score: number; evidenceState: RpiEvidenceState; truthState: RpiTruthState; reasonCodes: string[]; explanation: string; batonContribution: Record<string, unknown>; };
+export type RpiDoctrineOutput = { doctrineId: 'RPI'; rpiBase: number; rpiFinal: number; band: string; doctrineTruthState: RpiTruthState; resolutionClass: RpiResolutionClass; doctrineReasonCodes: string[]; variables: Record<string, RpiVariableOutput>; baton: Record<string, unknown>; explanation: string; audit: Record<string, unknown>; };

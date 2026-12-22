@@ -1,0 +1,1 @@
+export function computeSabrinaDiscipline(input: { CTS: number; RTI: number; MFDX: number; }) { const netMeaning = Math.max(0, Math.min(1, (input.MFDX + 1) / 2)); return Math.max(0, Math.min(1, (input.CTS * 0.40) + (input.RTI * 0.30) + (netMeaning * 0.30))); }

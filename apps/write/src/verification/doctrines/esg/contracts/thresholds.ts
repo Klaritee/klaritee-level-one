@@ -1,0 +1,11 @@
+export const ESG_THRESHOLDS = {
+  EP_HIGH: 0.70,
+  SF_HIGH: 0.65,
+  RMA_HIGH: 0.60,
+  NST_HIGH: 0.65,
+  GE_HIGH: 0.50,
+  EM_HIGH: 0.45,
+  EI_HIGH: 0.45,
+  ECP_ELEVATED: 0.55,
+  ECP_SEVERE: 0.75,
+} as const;

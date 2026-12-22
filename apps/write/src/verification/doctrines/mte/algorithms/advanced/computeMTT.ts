@@ -1,0 +1,2 @@
+import { clamp01 } from '../../math/clamp01';
+export function computeMTT(input: { clarity: number; reciprocity: number; continuity: number; emotion: number; action: number; position: number; tension: number; efficiency: number; }) { return { clarity: clamp01(input.clarity), reciprocity: clamp01(input.reciprocity), continuity: clamp01(input.continuity), emotion: clamp01(input.emotion), action: clamp01(input.action), position: clamp01(input.position), tension: clamp01(input.tension), efficiency: clamp01(input.efficiency) }; }

@@ -1,0 +1,1 @@
+export function buildExplanationPacket(args: { doctrineExplanation: string; improvementGuidance: string[]; efficiencyShiftSummary: string; }) { return { doctrineExplanation: args.doctrineExplanation, improvementGuidance: args.improvementGuidance, efficiencyShiftSummary: args.efficiencyShiftSummary }; }

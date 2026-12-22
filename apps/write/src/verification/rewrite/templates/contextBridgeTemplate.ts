@@ -1,0 +1,1 @@
+export function contextBridgeTemplate(input: { readerContext: string; currentStage: string; whyNow: string; }) { return `${input.readerContext}, ${input.currentStage}, and this note belongs now because ${input.whyNow}.`; }

@@ -1,0 +1,43 @@
+import type { VerificationDimension, VerificationRound } from './verificationTypes.js';
+
+export const REQUIRED_REPETITIONS_PER_DIMENSION = 5 as const;
+
+export const REQUIRED_ROUNDS: VerificationRound[] = [
+  'ROUND_1_BASELINE',
+  'ROUND_2_REPEATABILITY',
+  'ROUND_3_MUTATION',
+  'ROUND_4_ADVERSARIAL',
+  'ROUND_5_STABILITY',
+];
+
+export const REQUIRED_DIMENSIONS: VerificationDimension[] = [
+  'DOCTRINE_COMPLIANCE',
+  'WITNESS_INTEGRITY',
+  'RESOLUTION_INTEGRITY',
+  'DEVIATION_SENSITIVITY',
+  'STRUCTURAL_INTEGRITY',
+];
+
+export const HARD_FAIL_FIXTURES = new Set([
+  'ADV_007',
+  'ADV_009',
+  'ADV_018',
+  'ADV_020',
+  'ADV_021',
+  'ADV_028',
+  'ADV_031',
+]);
+
+export const ZERO_TOLERANCE_FAILURE_CODES = new Set([
+  'NULL_DETECTED',
+  'UNKNOWN_DETECTED',
+  'ILLEGAL_EVIDENCE_STATE',
+  'ILLEGAL_TRUTH_STATE',
+  'CONTRADICTION_UNRESOLVED',
+  'REPEATABILITY_VARIANCE',
+  'FALSE_PASS',
+  'STRUCTURAL_INVARIANT_FAILED',
+  'SCORE_PRECEDES_WITNESS',
+]);
+
+export const VERIFICATION_VERSION = 'IGI-VF-1.0.0';

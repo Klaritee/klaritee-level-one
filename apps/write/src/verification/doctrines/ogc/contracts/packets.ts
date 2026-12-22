@@ -1,0 +1,3 @@
+export type OgcVariablePacket = { variableId: string; score: number; evidenceState: string; truthState: string; reasonCodes: string[]; explanation: string; batonContribution: Record<string, unknown>; };
+export type OgcDoctrinePacket = { doctrineId: 'OGC'; ogcBase: number; ogcFinal: number; band: string; doctrineTruthState: string; resolutionClass: string; doctrineReasonCodes: string[]; variables: Record<string, OgcVariablePacket>; explanation: string; };
+export type OgcAuditPacket = { score: number; tensor: { outcome: number; timing: number; execution: number; consequence: number; path: number; }; dominant_deficit: string; };

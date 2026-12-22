@@ -1,0 +1,2 @@
+import { MFDX_FRICTION_WEIGHTS } from '../../core/constants';
+export function computeMeaningFriction(input: { GE: number; SF: number; ILS: number; EP: number; toneArtificiality: number; contextReset: number; }): number { return input.GE * MFDX_FRICTION_WEIGHTS.GE + input.SF * MFDX_FRICTION_WEIGHTS.SF + input.ILS * MFDX_FRICTION_WEIGHTS.ILS + input.EP * MFDX_FRICTION_WEIGHTS.EP + input.toneArtificiality * MFDX_FRICTION_WEIGHTS.TONE_ARTIFICIALITY + input.contextReset * MFDX_FRICTION_WEIGHTS.CONTEXT_RESET; }

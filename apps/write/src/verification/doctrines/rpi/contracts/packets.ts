@@ -1,0 +1,3 @@
+export type RpiVariablePacket = { variableId: string; score: number; evidenceState: string; truthState: string; reasonCodes: string[]; explanation: string; batonContribution: Record<string, unknown>; };
+export type RpiDoctrinePacket = { doctrineId: 'RPI'; rpiBase: number; rpiFinal: number; band: string; doctrineTruthState: string; resolutionClass: string; doctrineReasonCodes: string[]; variables: Record<string, RpiVariablePacket>; explanation: string; };
+export type RpiAuditPacket = { score: number; tensor: { role: number; context: number; authority: number; tone: number; suppression: number; }; dominant_deficit: string; };

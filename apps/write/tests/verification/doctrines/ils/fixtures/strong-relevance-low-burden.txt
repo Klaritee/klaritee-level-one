@@ -1,0 +1,1 @@
+Following up on your Q2 launch blocker: we can ship the integration patch by Thursday. If this timing works, reply "approve" and I will lock implementation and send the exact rollout checklist.

@@ -1,0 +1,1 @@
+export function buildRATHTrace(input: { rath: number; gateApplied: boolean; activationProbability: number; }) { return { rath: input.rath, gate_applied: input.gateApplied, activation_probability: input.activationProbability }; }

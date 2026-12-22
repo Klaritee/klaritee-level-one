@@ -1,0 +1,1 @@
+export function buildFVRTrace(input: { fvr: number; friction: number; value: number; classification: string; }) { return { FVR: input.fvr, friction: input.friction, value: input.value, classification: input.classification }; }

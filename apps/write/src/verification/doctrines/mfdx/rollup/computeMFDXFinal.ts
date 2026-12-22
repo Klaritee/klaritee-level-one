@@ -1,0 +1,2 @@
+import { MFDX_ESCALATORS } from '../core/constants';
+export function computeMFDXFinal(input: { base: number; edgeType?: 'HEAVY_MESSAGE' | 'CONTEXT_BREAK' | 'NONE'; friction: number; }) { let result = input.base; if (input.edgeType === 'HEAVY_MESSAGE') result -= MFDX_ESCALATORS.HEAVY_MESSAGE_PENALTY; if (input.edgeType === 'CONTEXT_BREAK') result -= MFDX_ESCALATORS.CONTEXT_BREAK_PENALTY; if (input.friction >= 0.60 && result > -0.10) result = Math.min(result, MFDX_ESCALATORS.FRICTION_DOMINANT_CAP); return Math.max(-1, Math.min(1, result)); }

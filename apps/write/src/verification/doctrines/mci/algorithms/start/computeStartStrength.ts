@@ -1,0 +1,1 @@
+export function computeStartStrength(input: { openingClarity: number; openingRelevance: number; openingTension: number; }): number { return (input.openingClarity * 0.40 + input.openingRelevance * 0.35 + input.openingTension * 0.25); }

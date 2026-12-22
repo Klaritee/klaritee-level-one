@@ -1,0 +1,1 @@
+export function classifyMovementTypes(delta: number) { if (delta > 0.20) return 'TENSION_INTRODUCTION'; if (delta > 0.05) return 'STRONGER_ALIGNMENT'; if (delta < -0.20) return 'ARTIFICIAL_PRESSURE'; if (delta < -0.05) return 'UNRESOLVED_TENSION'; return 'STABLE'; }

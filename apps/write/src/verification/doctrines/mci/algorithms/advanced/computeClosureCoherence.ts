@@ -1,0 +1,1 @@
+export function computeClosureCoherence(input: { CTS: number; MTE: number; RATH: number; MFDX: number; RPI: number; }) { const netMeaning = Math.max(0, Math.min(1, (input.MFDX + 1) / 2)); return Math.max(0, Math.min(1, input.CTS * 0.24 + input.MTE * 0.24 + input.RATH * 0.18 + netMeaning * 0.18 + input.RPI * 0.16)); }

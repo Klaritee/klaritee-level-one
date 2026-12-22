@@ -1,0 +1,1 @@
+export function computeTrajectoryIntegrity(input: { start: number; middle: number; end: number; }): number { if (input.end >= input.start && input.middle >= input.start * 0.8) return Math.max(0, Math.min(1, input.end)); return Math.max(0, Math.min(1, input.end * 0.5)); }

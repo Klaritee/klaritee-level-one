@@ -1,0 +1,3 @@
+export type NtiVariablePacket = { variableId: string; score: number; evidenceState: string; truthState: string; reasonCodes: string[]; explanation: string; batonContribution: Record<string, unknown>; };
+export type NtiDoctrinePacket = { doctrineId: 'NTI'; ntiBase: number; ntiFinal: number; band: string; doctrineTruthState: string; resolutionClass: string; doctrineReasonCodes: string[]; variables: Record<string, NtiVariablePacket>; explanation: string; };
+export type NtiAuditPacket = { score: number; tensor: { presence: number; relevance: number; momentum: number; direction: number; structure: number; }; dominant_deficit: string; };

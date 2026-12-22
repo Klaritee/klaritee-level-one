@@ -1,0 +1,57 @@
+{
+  "ask-with-deadline": {
+    "responseSha256": "27d71d0fa89a4bb1089fbf226d8986ab8c9448c0a82f57e7778fa348473851d0",
+    "sourceInputHash": "bca2fc12fbbf024f684bb593dafd0cf9ea9299815b6c4ac6c72d38c21f2adf5d",
+    "canonicalChainHash": "4a88afcc6b1f2c8dc898fa3fb3d7ad4d517743eff7ac2a817896039e15f7f10a",
+    "canonicalBatonLineageHash": "15fac999f5bb23974fe669910da0f279a2cf80b05e6024d3bd5e358f867a53b1",
+    "canonicalTextHash": "bca2fc12fbbf024f684bb593dafd0cf9ea9299815b6c4ac6c72d38c21f2adf5d",
+    "sentenceReceiptHash": "056e37a56958c83e950262419a972c052959e874271d920921efd1ec699fd066",
+    "replayVerificationPassed": "true",
+    "deterministic": "true"
+  },
+  "outreach-self-focused": {
+    "responseSha256": "82c1e60d044720f52459107d1f1546977ac7327fccc50f7db7a457d12c20e02f",
+    "sourceInputHash": "4b070c7a166b9498f2e7f0b0a785cfb5a497b24e614930b8a3a65cf544c679c4",
+    "canonicalChainHash": "854641165c83ced7fc154e482c44d6187af1c9fdb1cc0112c0c5bac5e1408ceb",
+    "canonicalBatonLineageHash": "e7ac9b6825e140a78f82c0748dec4983d8da01d8d3de1b7a609b5aca7057b202",
+    "canonicalTextHash": "4b070c7a166b9498f2e7f0b0a785cfb5a497b24e614930b8a3a65cf544c679c4",
+    "sentenceReceiptHash": "7a10de1a0188c3db728c43f8932477347928da0c66fb41481496ea90844fc32d",
+    "replayVerificationPassed": "true",
+    "deterministic": "true"
+  },
+  "status-update-with-figures": {
+    "responseSha256": "95e44dc8b2112c2b7a88729f2af97461145945e4ab57d6e5e80ca757b3e31172",
+    "sourceInputHash": "5d5836654c3c8ed94a0b05294eda1245656b13223b84375b74f325304be9307e",
+    "canonicalChainHash": "d5a87ff0d4617694e83a9b4b743ed3bee6b9428e74ba6f594b24f1fd5c2d3deb",
+    "canonicalBatonLineageHash": "48db1fee6ed4c3bb31c79b9836c326ac838c42a60ee43e229199850c2ce91fed",
+    "canonicalTextHash": "5d5836654c3c8ed94a0b05294eda1245656b13223b84375b74f325304be9307e",
+    "sentenceReceiptHash": "21d8e2b91a31cf1a29dabc7c5adc8ed423786796f6bec21cb0532c98bcce4202",
+    "replayVerificationPassed": "true",
+    "deterministic": "true"
+  },
+  "request-without-ask": {
+    "responseSha256": "b426c031d2436dc6c32ef8f01838aebc16d20f79327616c157672243c26b0884",
+    "sourceInputHash": "06706ee3c374183ad6f5c05bf648a8cfc0e32d3182c8b928a7faea4cc2bd76b3",
+    "canonicalChainHash": "c6bbb194409aa951072cef822b8fc2f8d6bb134ac72c0ad6e3375bbd3ac39d8b",
+    "canonicalBatonLineageHash": "138e0e3f861ea33322ee369f81606802c0f248c9c9607c849a99f183f95dfe40",
+    "canonicalTextHash": "06706ee3c374183ad6f5c05bf648a8cfc0e32d3182c8b928a7faea4cc2bd76b3",
+    "sentenceReceiptHash": "fe17ab3b0420753a05a8df58fa22f2787dfe8d487d8b897cbc0c7d4d199256d0",
+    "replayVerificationPassed": "true",
+    "deterministic": "true"
+  },
+  "multi-paragraph-proposal": {
+    "responseSha256": "d0a6858eb7b0a4fda78af3de816c36862ed10cb42b8802e4761a743c007023b3",
+    "sourceInputHash": "9781ae1cd66ed87eb72789bf0459324f0c435836657f6263aee200e08944721c",
+    "canonicalChainHash": "5c9924c010c837b89ec0483eb01ddd1ac657d4e369f7e3278f2f0df710cdb4fc",
+    "canonicalBatonLineageHash": "85e042290722443989b5a018a5453935ff9aaa198ae0a15a6517ce923c5cb341",
+    "canonicalTextHash": "9781ae1cd66ed87eb72789bf0459324f0c435836657f6263aee200e08944721c",
+    "sentenceReceiptHash": "049ffd2ff93c75d27f8f17e5da7c169698bc2461a1dbe54fa94a59d968e6e672",
+    "replayVerificationPassed": "true",
+    "deterministic": "true"
+  },
+  "acknowledgment-only": {
+    "responseSha256": "c229105493f3026a97899750997d134e607ff8c1060be7a4a42c186c8ed506ad",
+    "sourceInputHash": "b51b46b18e2b4e828476b0b13b7977581d5df38dfef11ac5f56253dc3f9f2cb1",
+    "claimabilityReceiptHash": "78b55a1e268538518ba164275297119b38cdd56e0a8944e3942e07c4d721dd7a"
+  }
+}

@@ -1,0 +1,2 @@
+import { clamp01 } from '../../math/clamp01';
+export function computeMCIProxy(input: { action: number; tension: number; continuity: number; endStrength: number; startStrength: number; variancePenalty: number; }) { const curvature = (input.endStrength - input.startStrength) - input.variancePenalty; const proxy = (input.action * input.tension * 0.60) + (input.continuity * 0.40) + curvature; return clamp01(proxy); }

@@ -1,0 +1,1 @@
+export function deriveBand(score: number, bands: Array<{ key: string; min: number; max: number }>): string { const match = bands.find(b => score >= b.min && score <= b.max); return match?.key ?? 'UNKNOWN'; }

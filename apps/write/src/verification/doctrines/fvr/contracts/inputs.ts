@@ -1,0 +1,14 @@
+import type { FvrPurpose, FvrRelationship, FvrEdgeType } from '../core/edgeTypes';
+export type CoreSignalStrength = number;
+export type CorePenaltyStrength = number;
+export type TFInputs = { readingTimeDemand: CorePenaltyStrength; schedulingDemand: CorePenaltyStrength; turnaroundDemand: CorePenaltyStrength; pacingBurden: CorePenaltyStrength; };
+export type CFInputs = { conceptualDensity: CorePenaltyStrength; ambiguityLoad: CorePenaltyStrength; interpretationBurden: CorePenaltyStrength; multiConceptCompressionBurden: CorePenaltyStrength; };
+export type EFInputs = { stepsRequired: CorePenaltyStrength; operationalCoordinationBurden: CorePenaltyStrength; setupBurden: CorePenaltyStrength; followThroughBurden: CorePenaltyStrength; };
+export type RFInputs = { socialExposureRisk: CorePenaltyStrength; reputationalRisk: CorePenaltyStrength; relationalOverreachRisk: CorePenaltyStrength; awkwardnessPenalty: CorePenaltyStrength; };
+export type DFInputs = { decisionScopeBurden: CorePenaltyStrength; choiceComplexity: CorePenaltyStrength; unclearDecisionFrame: CorePenaltyStrength; commitmentAmbiguityPenalty: CorePenaltyStrength; };
+export type IVInputs = { newInformationPresence: CoreSignalStrength; clarityGainPresence: CoreSignalStrength; usefulSpecificityPresence: CoreSignalStrength; signalDensityPresence: CoreSignalStrength; };
+export type RVInputs = { readerNeedAlignment: CoreSignalStrength; contextualFit: CoreSignalStrength; situationalRelevance: CoreSignalStrength; roleMatchedValuePresence: CoreSignalStrength; };
+export type OVInputs = { outcomeClarity: CoreSignalStrength; resolutionValue: CoreSignalStrength; progressionValue: CoreSignalStrength; actionBenefitPresence: CoreSignalStrength; };
+export type UVInputs = { uncertaintyReduction: CoreSignalStrength; decisionConfidenceGain: CoreSignalStrength; ambiguityRemoval: CoreSignalStrength; nextStepPredictabilityGain: CoreSignalStrength; };
+export type FVTInputs = { friction: number; value: number; };
+export type FvrAlgorithmInputs = { TF: TFInputs; CF: CFInputs; EF: EFInputs; RF: RFInputs; DF: DFInputs; IV: IVInputs; RV: RVInputs; OV: OVInputs; UV: UVInputs; FVT?: Partial<FVTInputs>; purpose: FvrPurpose; relationship: FvrRelationship; edgeType?: FvrEdgeType; };

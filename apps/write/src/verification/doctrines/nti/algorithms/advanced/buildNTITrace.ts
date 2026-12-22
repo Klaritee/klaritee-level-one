@@ -1,0 +1,1 @@
+export function buildNTITrace(input: { score: number; tensor: { presence: number; relevance: number; momentum: number; direction: number; structure: number; }; dominantDeficit: string; }) { return { score: input.score, tensor: input.tensor, dominant_deficit: input.dominantDeficit }; }

@@ -1,0 +1,9 @@
+export type NtiBandKey = 'FLAT' | 'WEAK_TENSION' | 'PARTIAL_TENSION' | 'STRONG_TENSION' | 'HIGH_INTEGRITY_TENSION';
+export type NtiBand = { key: NtiBandKey; min: number; max: number; label: string; behavioralMeaning: string; likelyReaderOutcome: string; doctrineExplanation: string; };
+export const NTI_BANDS: NtiBand[] = [
+  { key: 'FLAT', min: 0.0, max: 0.20, label: 'Flat', behavioralMeaning: 'No meaningful forward pressure is created.', likelyReaderOutcome: 'Reader feels no reason to move.', doctrineExplanation: 'The message is inert and ends where it began.' },
+  { key: 'WEAK_TENSION', min: 0.20, max: 0.40, label: 'Weak Tension', behavioralMeaning: 'Minor signal exists, but no sustained movement.', likelyReaderOutcome: 'Reader notices a hint of pressure but can ignore it easily.', doctrineExplanation: 'Tension is gestured toward but not structurally maintained.' },
+  { key: 'PARTIAL_TENSION', min: 0.40, max: 0.60, label: 'Partial Tension', behavioralMeaning: 'Some movement exists, but it is incomplete.', likelyReaderOutcome: 'Reader may feel some pressure, but direction or resolution is incomplete.', doctrineExplanation: 'The message creates some forward pressure without fully resolving it into motion.' },
+  { key: 'STRONG_TENSION', min: 0.60, max: 0.80, label: 'Strong Tension', behavioralMeaning: 'Clear forward pressure is created and sustained.', likelyReaderOutcome: 'Reader feels a credible reason to continue or act.', doctrineExplanation: 'The message introduces, maintains, and directs meaningful tension.' },
+  { key: 'HIGH_INTEGRITY_TENSION', min: 0.80, max: 1.00, label: 'High Integrity Tension', behavioralMeaning: 'Movement is structured and feels inevitable.', likelyReaderOutcome: 'Reader experiences strong, lawful forward pressure with a clear next step.', doctrineExplanation: 'Tension is relevant, sustained, directional, and properly resolved.' },
+];

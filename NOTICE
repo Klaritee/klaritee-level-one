@@ -3,8 +3,8 @@ Copyright 2025-2026 Klaritee
 
 Created by Victor Akpan, founder of Klaritee.
 
-This distribution contains Klaritee Focus and historical Klaritee reference
-implementations. Klaritee names and marks are not licensed for branding or
+This distribution contains Klaritee Focus, the Klaritee Writing Engine, and
+historical Klaritee reference implementations. Klaritee names and marks are not licensed for branding or
 endorsement.
 
 Klaritee Focus
@@ -16,6 +16,15 @@ repository. The full license text is in apps/focus/LICENSE.
 apps/focus/app/fonts/ contains Instrument Sans, Copyright 2022 The Instrument
 Sans Project Authors, licensed under the SIL Open Font License 1.1. See
 apps/focus/app/fonts/instrument-sans-OFL.txt.
+
+Klaritee Writing Engine
+
+apps/write/ is licensed under the GNU Affero General Public License, version 3
+(AGPL-3.0-only), not the Apache License 2.0 that covers the rest of this
+repository. The full license text is in apps/write/LICENSE.
+
+Klaritee names, marks, seals, and trade dress are reserved. Neither the
+AGPL-3.0 nor the Apache License 2.0 grants any right to use them.
 
 Legal Knowledge Base data
 

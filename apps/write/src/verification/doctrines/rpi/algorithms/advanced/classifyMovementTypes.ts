@@ -1,0 +1,1 @@
+export function classifyMovementTypes(delta: number) { if (delta > 0.20) return 'ROLE_ALIGNMENT_GAIN'; if (delta > 0.05) return 'CONTEXT_PRECISION_GAIN'; if (delta < -0.20) return 'MISIDENTIFICATION'; if (delta < -0.05) return 'FLATTENING'; return 'STABLE'; }

@@ -1,0 +1,18 @@
+export const OGC_VARIABLE_REGISTRY = {
+  OV: { label: 'Outcome Visibility', role: 'CORE', direction: 'HIGHER_IS_BETTER' },
+  TR: { label: 'Timing Relevance', role: 'CORE', direction: 'HIGHER_IS_BETTER' },
+  DE: { label: 'Decision Ease', role: 'CORE', direction: 'HIGHER_IS_BETTER' },
+  CF: { label: 'Consequence Framing', role: 'CORE', direction: 'HIGHER_IS_BETTER' },
+  PS: { label: 'Path Simplicity', role: 'CORE', direction: 'HIGHER_IS_BETTER' },
+  AP: { label: 'Ask Proportionality', role: 'SUPPORTING', direction: 'HIGHER_IS_BETTER' },
+  AM: { label: 'Action Momentum', role: 'SUPPORTING', direction: 'HIGHER_IS_BETTER' },
+  OF: { label: 'Outcome Fit', role: 'SUPPORTING', direction: 'HIGHER_IS_BETTER' },
+  OGT: { label: 'Outcome Gravity Tensor', role: 'ADVANCED', direction: 'MIXED' },
+  DGD: { label: 'Dominant Gravity Deficit', role: 'ADVANCED', direction: 'HIGHER_IS_WORSE' },
+  GCP: { label: 'Gravity Cascade Probability', role: 'ADVANCED', direction: 'HIGHER_IS_WORSE' },
+  GRC: { label: 'Gravity Recovery Coefficient', role: 'ADVANCED', direction: 'HIGHER_IS_BETTER' },
+  GH: { label: 'Gravity Hysteresis', role: 'ADVANCED', direction: 'HIGHER_IS_WORSE' },
+  AC: { label: 'Action Curve', role: 'ADVANCED', direction: 'MIXED' },
+  DELTA: { label: 'OGC Delta', role: 'ADVANCED', direction: 'MIXED' },
+  TRADEOFF: { label: 'Action Tradeoff Detector', role: 'ADVANCED', direction: 'HIGHER_IS_WORSE' },
+} as const;

@@ -1,0 +1,1 @@
+export function classifyDraftClass(wordCount: number): 'micro' | 'short' | 'standard' | 'extended' { if (wordCount <= 25) return 'micro'; if (wordCount <= 75) return 'short'; if (wordCount <= 200) return 'standard'; return 'extended'; }

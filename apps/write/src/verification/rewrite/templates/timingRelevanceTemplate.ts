@@ -1,0 +1,1 @@
+export function timingRelevanceTemplate(input: { currentCondition: string; action: string; consequence: string; }) { return `Given ${input.currentCondition}, ${input.action} matters now because ${input.consequence}.`; }

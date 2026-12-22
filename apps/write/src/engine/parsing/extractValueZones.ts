@@ -1,0 +1,1 @@
+export function extractValueZones(sentences: string[]): number[] { const valueTerms = /resolve|fix|save|reduce|improve|unblock|outcome|benefit/i; return sentences.map((s, i) => valueTerms.test(s) ? i : -1).filter(i => i >= 0); }
