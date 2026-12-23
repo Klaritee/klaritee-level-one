@@ -21,6 +21,9 @@ registries, reason codes, sentence pools, and finding-family templates are the o
 [RELEASE_MANIFEST.json](RELEASE_MANIFEST.json) lists the SHA-256 of every engine file, and
 `npm run verify:release` proves your copy still matches.
 
+For what the engine is good for, where it is not calibrated yet, and how teams use its headless JSON
+in production workflows and ML training or evaluation pipelines, see [OVERVIEW.md](OVERVIEW.md).
+
 ## Run it
 
 Requirements: [Node.js](https://nodejs.org/) 24 or newer, and npm.
@@ -70,13 +73,13 @@ with its reason codes, classifier metrics, and a claimability receipt.
 
 ## The twelve doctrines
 
-The relay runs in this fixed order. Each doctrine hands a baton to the next. Each definition is quoted
-exactly from the doctrine's own definition file in `src/verification/doctrines/<id>/core/`.
+The relay runs in this fixed order. Each doctrine hands a baton to the next. Each definition is taken
+from the doctrine's own definition file in `src/verification/doctrines/<id>/core/`.
 
 | Order | Doctrine | Definition |
 | --- | --- | --- |
 | 1 | ILS, Interpretive Load Surface | ILS quantifies interpretive burden a reader must absorb to recover intent. |
-| 2 | RTI, Reciprocity Tension Index | Measures the balance of reciprocity in communication exchanges — whether the message creates fair value exchange or applies extractive pressure. |
+| 2 | RTI, Reciprocity Tension Index | Measures the balance of reciprocity in communication exchanges: whether the message creates fair value exchange or applies extractive pressure. |
 | 3 | CTS, Continuity Transfer Score | Measures whether a message preserves, carries forward, and advances existing reality rather than resetting or ignoring it. |
 | 4 | ESG, Emotional Specificity Gradient | Measures the degree to which a message expresses precise, situation-aligned emotional relevance rather than generic, reusable emotional language. |
 | 5 | OGC, Outcome Gravity Coefficient | Measures the degree to which a message creates a credible, situation-aligned pull toward action. |
